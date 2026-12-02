@@ -10,6 +10,10 @@ Name | Type | Description | Notes
 **protocol** | [**EndpointTestProtocol**](EndpointTestProtocol.md) |  | [optional] 
 **is_enabled** | **bool** | Indicates if test is enabled. | [optional] [default to True]
 **tcp_probe_mode** | [**TestProbeMode**](TestProbeMode.md) |  | [optional] 
+**agent_selector_type** | [**EndpointTestPatchAgentSelectorType**](EndpointTestPatchAgentSelectorType.md) |  | [optional] 
+**agents** | **List[str]** | Replacement agent UUIDs. Only valid for specific-agents. | [optional] 
+**tag_ids** | **List[str]** | Replacement tag IDs, resolved in the caller&#39;s account group. Only valid for agent-tags, or an existing tag selector when the type is omitted. | [optional] 
+**max_machines** | **int** | Maximum number of agents executing the test, subject to the account&#39;s scheduled or dynamic test limit. | [optional] 
 **port** | **int** | Target port. | [optional] [default to 49153]
 **server** | **str** | Target domain name or IP address. | [optional] 
 

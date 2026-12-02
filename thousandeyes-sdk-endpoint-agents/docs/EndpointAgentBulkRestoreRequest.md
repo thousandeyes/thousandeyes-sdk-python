@@ -1,0 +1,30 @@
+# EndpointAgentBulkRestoreRequest
+
+Agent IDs submitted for bulk restoration.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**agent_ids** | **List[str]** | Explicit agent IDs to restore, processed once per distinct ID. | 
+
+## Example
+
+```python
+from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_bulk_restore_request import EndpointAgentBulkRestoreRequest
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of EndpointAgentBulkRestoreRequest from a JSON string
+endpoint_agent_bulk_restore_request_instance = EndpointAgentBulkRestoreRequest.from_json(json)
+# print the JSON string representation of the object
+print(EndpointAgentBulkRestoreRequest.to_json())
+
+# convert the object into a dict
+endpoint_agent_bulk_restore_request_dict = endpoint_agent_bulk_restore_request_instance.to_dict()
+# create an instance of EndpointAgentBulkRestoreRequest from a dict
+endpoint_agent_bulk_restore_request_from_dict = EndpointAgentBulkRestoreRequest.from_dict(endpoint_agent_bulk_restore_request_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

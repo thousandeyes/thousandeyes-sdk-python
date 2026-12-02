@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 Create AWS flow logs monitoring integration
 
-Creates a new AWS flow logs monitoring integration.
+Creates a new AWS flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -112,7 +112,7 @@ Name | Type | Description  | Notes
 
 Create AWS inventory monitoring integration
 
-Creates a new AWS inventory monitoring integration.
+Creates a new AWS inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -199,7 +199,7 @@ Name | Type | Description  | Notes
 
 Create Azure flow logs monitoring integration
 
-Creates a new Azure flow logs monitoring integration.
+Creates a new Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -286,7 +286,7 @@ Name | Type | Description  | Notes
 
 Create Azure inventory monitoring integration
 
-Creates a new Azure inventory monitoring integration.
+Creates a new Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -373,7 +373,7 @@ Name | Type | Description  | Notes
 
 Delete AWS integration
 
-Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -456,7 +456,7 @@ void (empty response body)
 
 Delete Azure integration
 
-Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -539,7 +539,7 @@ void (empty response body)
 
 List AWS integrations
 
-Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -622,7 +622,7 @@ Name | Type | Description  | Notes
 
 List Azure integrations
 
-Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -705,7 +705,7 @@ Name | Type | Description  | Notes
 
 Get AWS flow logs monitoring IAM policies
 
-Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -786,7 +786,7 @@ Name | Type | Description  | Notes
 
 Get AWS inventory monitoring IAM policies
 
-Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
+Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -867,7 +867,7 @@ Name | Type | Description  | Notes
 
 Get AWS integration
 
-Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -952,7 +952,7 @@ Name | Type | Description  | Notes
 
 Get Azure integration
 
-Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -1037,7 +1037,7 @@ Name | Type | Description  | Notes
 
 Update Azure flow logs monitoring integration
 
-Updates an existing Azure flow logs monitoring integration.
+Updates an existing Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 
@@ -1126,7 +1126,7 @@ Name | Type | Description  | Notes
 
 Update Azure inventory monitoring integration
 
-Updates an existing Azure inventory monitoring integration.
+Updates an existing Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
 ### Example
 

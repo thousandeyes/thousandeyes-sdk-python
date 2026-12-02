@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **last_seen** | **datetime** | The last time the agent checked-in. | [optional] [readonly] 
 **status** | [**Status**](Status.md) |  | [optional] 
 **deleted** | **bool** |  | [optional] [readonly] 
+**deleted_at** | **datetime** | Date and time when the agent was deleted. Omitted for active agents or when the deletion timestamp is unavailable.  | [optional] [readonly] 
 **version** | **str** | Version of the agent software running. | [optional] [readonly] 
 **target_version** | **str** | The latest available version of the agent. This field is populated only if expand includes &#x60;targetVersion&#x60;. | [optional] [readonly] 
 **created_at** | **datetime** |  | [optional] [readonly] 
