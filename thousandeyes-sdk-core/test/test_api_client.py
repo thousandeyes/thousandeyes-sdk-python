@@ -160,3 +160,12 @@ def test_sanitize_for_serialization(api_client):
     assert sanitized['date'] == '2023-01-01'
     assert sanitized['list'] == [1, 2, 3]
     assert sanitized['dict'] == {'key': 'value'}
+
+
+def test_sanitize_for_serialization_writes_aware_datetimes_in_utc(api_client):
+    utc = datetime.datetime(2023, 1, 1, 12, 30, tzinfo=datetime.timezone.utc)
+    offset = datetime.datetime(
+        2023, 1, 1, 18, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    sanitized = api_client.sanitize_for_serialization(
+        {'utc': utc, 'offset': offset, 'date': datetime.date(2023, 1, 1)})
+    assert sanitized == {'utc': '2023-01-01T12:30:00Z', 'offset': '2023-01-01T12:30:00Z', 'date': '2023-01-01'}
