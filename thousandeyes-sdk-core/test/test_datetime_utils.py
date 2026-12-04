@@ -24,7 +24,16 @@ class _NoOffset(tzinfo):
     (datetime(2026, 12, 1, 15, 30, 0, tzinfo=timezone(timedelta(hours=5, minutes=30))), "2026-12-01T10:00:00Z"),
     (datetime(2026, 12, 1, 23, 30, 0, tzinfo=timezone(timedelta(hours=-5))), "2026-12-02T04:30:00Z"),
     (datetime(2026, 12, 1, 10, 0, 0), "2026-12-01T10:00:00"),
-    (datetime(2023, 1, 1, 10, 0, 0, 123456, tzinfo=_NoOffset()), "2023-01-01T10:00:00.123456"),
+    pytest.param(datetime(2023, 1, 1, 10, 0, 0, 123456, tzinfo=_NoOffset()), "2023-01-01T10:00:00.123456",
+                 id="tzinfo-without-offset-is-naive"),
+    pytest.param(datetime(1, 1, 1, 0, 0, 0, tzinfo=timezone.utc), "0001-01-01T00:00:00Z",
+                 id="year-1-four-digits"),
+    pytest.param(datetime(999, 12, 31, 23, 59, 59, 5, tzinfo=timezone.utc), "0999-12-31T23:59:59.000005Z",
+                 id="year-999-four-digits"),
+    pytest.param(datetime(9999, 12, 31, 23, 59, 59, tzinfo=timezone.utc), "9999-12-31T23:59:59Z",
+                 id="year-9999"),
+    pytest.param(datetime(1, 1, 1, 0, 0, 0, tzinfo=timezone(timedelta(hours=5, minutes=30))),
+                 "0001-01-01T00:00:00+05:30", id="range-edge-keeps-offset"),
 ])
 def test_format_datetime(value, expected):
     assert format_datetime(value) == expected
