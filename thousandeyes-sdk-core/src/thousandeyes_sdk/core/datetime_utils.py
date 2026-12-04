@@ -21,9 +21,11 @@ def format_datetime(value: datetime) -> str:
 
     Aware values are converted to UTC and written as ``YYYY-MM-DDTHH:MM:SS[.ffffff]Z``.
     The API rejects offsets written without a colon (``+0000``), which is what ``strftime("%z")`` produces.
-    Naive values carry no zone, so they are written as they are instead of guessing one.
+    Naive values carry no zone, so they are written as they are instead of guessing one. A datetime is naive when
+    ``utcoffset()`` is ``None``, which also covers a ``tzinfo`` that cannot provide an offset; checking only
+    ``tzinfo is None`` would let ``astimezone()`` guess the machine's local zone and shift the time.
     """
-    if value.tzinfo is None:
+    if value.utcoffset() is None:
         return value.isoformat()
     utc = value.astimezone(timezone.utc)
     text = utc.strftime("%Y-%m-%dT%H:%M:%S")
