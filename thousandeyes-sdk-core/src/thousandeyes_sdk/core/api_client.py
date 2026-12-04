@@ -29,6 +29,7 @@ from pydantic import SecretStr
 from thousandeyes_sdk.core import rest
 from thousandeyes_sdk.core.api_response import ApiResponse, T as ApiResponseT
 from thousandeyes_sdk.core.configuration import Configuration
+from thousandeyes_sdk.core.datetime_utils import format_datetime
 from thousandeyes_sdk.core.exceptions import (
     ApiValueError,
     ApiException
@@ -328,8 +329,7 @@ class ApiClient:
         If obj is SecretStr, return obj.get_secret_value()
         If obj is str, int, long, float, bool, return directly.
         If obj is datetime.datetime, datetime.date
-            convert to string in iso8601 format.
-        If obj is list, sanitize each element in the list.
+            convert to string in iso8601 format. Aware datetimes are written in UTC with a `Z` suffix. each element in the list.
         If obj is dict, return the dict.
         If obj is OpenAPI model, return the properties dict.
 
@@ -352,7 +352,9 @@ class ApiClient:
             return tuple(
                 self.sanitize_for_serialization(sub_obj) for sub_obj in obj
             )
-        elif isinstance(obj, (datetime.datetime, datetime.date)):
+        elif isinstance(obj, datetime.datetime):
+            return format_datetime(obj)
+        elif isinstance(obj, datetime.date):
             return obj.isoformat()
 
         elif isinstance(obj, dict):
