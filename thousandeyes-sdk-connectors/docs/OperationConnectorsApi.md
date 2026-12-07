@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 Retrieve connectors assigned to an operation
 
-Returns a list of connectors assigned to a specific operation.
+Returns a list of connectors assigned to a specific operation. For type opentelemetry, returns zero or one Connector ID. Requires IntegrationsRead.
 
 ### Example
 
@@ -65,9 +65,9 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **type** | **str**| The operation type. | 
- **id** | **str**| The operation ID. | 
- **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] 
+ **type** | **str**| The operation type. |
+ **id** | **str**| The operation ID. |
+ **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional]
 
 ### Return type
 
@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 
 Assign connectors to an operation
 
-Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For type opentelemetry, [connectorId] replaces the zero-or-one assignment and [] unassigns. Operations and Connectors may exist independently. Enabled intent is unchanged. Reject busy/incompatible/account-mismatched Connectors with 400 instead of moving them from another Operation. Customers cannot assign, replace or unassign a Connector on a partner-managed Operation (403), even with IntegrationsUpdate.
 
 ### Example
 
@@ -154,11 +154,11 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **type** | **str**| The operation type. | 
- **id** | **str**| The operation ID. | 
- **request_body** | [**List[str]**](str.md)| List of connector IDs to assign to the operation. | 
+ **type** | **str**| The operation type. |
+ **id** | **str**| The operation ID. |
+ **request_body** | [**List[str]**](str.md)| List of connector IDs to assign to the operation. |
  **confirm_disabled_objects** | **bool**| Confirmation to disable affected objects (for example, tests) for credential-vault operations. | [optional] [default to False]
- **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] 
+ **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional]
 
 ### Return type
 
@@ -185,4 +185,3 @@ Name | Type | Description  | Notes
 **500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
