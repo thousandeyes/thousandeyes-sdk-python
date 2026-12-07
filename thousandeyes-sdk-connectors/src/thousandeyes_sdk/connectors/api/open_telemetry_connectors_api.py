@@ -65,7 +65,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnector:
         """Create OpenTelemetry Connector
 
-        Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Creates a OpenTelemetry connector.
 
         :param open_telemetry_connector: (required)
         :type open_telemetry_connector: OpenTelemetryConnector
@@ -142,7 +142,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnector]:
         """Create OpenTelemetry Connector
 
-        Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Creates a OpenTelemetry connector.
 
         :param open_telemetry_connector: (required)
         :type open_telemetry_connector: OpenTelemetryConnector
@@ -219,7 +219,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Create OpenTelemetry Connector
 
-        Creates an independent destination; assign it separately to an Operation. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Creates a OpenTelemetry connector.
 
         :param open_telemetry_connector: (required)
         :type open_telemetry_connector: OpenTelemetryConnector
@@ -372,7 +372,7 @@ class OpenTelemetryConnectorsApi:
     ) -> None:
         """Delete OpenTelemetry Connector
 
-        Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -449,7 +449,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[None]:
         """Delete OpenTelemetry Connector
 
-        Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -526,7 +526,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Delete OpenTelemetry Connector
 
-        Deletes this Connector and its association, leaving the Operation and its enabled intent intact. A surviving unassociated Operation does not deliver data. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -665,7 +665,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnector:
         """Retrieve OpenTelemetry Connector
 
-        Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the OpenTelemetry connector specified by ID.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -742,7 +742,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnector]:
         """Retrieve OpenTelemetry Connector
 
-        Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the OpenTelemetry connector specified by ID.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -819,7 +819,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Retrieve OpenTelemetry Connector
 
-        Returns the Connector with configured secrets/header values masked as *****. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the OpenTelemetry connector specified by ID.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -958,7 +958,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnectors:
         """List OpenTelemetry Connectors
 
-        Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns a list of OpenTelemetry connectors.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1031,7 +1031,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnectors]:
         """List OpenTelemetry Connectors
 
-        Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns a list of OpenTelemetry connectors.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1104,7 +1104,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """List OpenTelemetry Connectors
 
-        Lists Connectors in the selected account group, including unassociated resources. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns a list of OpenTelemetry connectors.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1238,7 +1238,7 @@ class OpenTelemetryConnectorsApi:
     ) -> Assignments:
         """List assigned Operation IDs
 
-        Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the IDs of operations assigned to the connector.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1315,7 +1315,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[Assignments]:
         """List assigned Operation IDs
 
-        Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the IDs of operations assigned to the connector.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1392,7 +1392,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """List assigned Operation IDs
 
-        Returns zero or one assigned Operation ID. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the IDs of operations assigned to the connector.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1533,7 +1533,7 @@ class OpenTelemetryConnectorsApi:
     ) -> Assignments:
         """Replace assigned Operation
 
-        Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1614,7 +1614,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[Assignments]:
         """Replace assigned Operation
 
-        Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1695,7 +1695,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Replace assigned Operation
 
-        Replaces the zero-or-one assignment; [] unassigns. Operations and Connectors may exist independently. Reject an Operation already assigned elsewhere instead of moving it. Assignment changes preserve enabled intent. Customers cannot change associations on partner-managed Operations (403). Compatibility, account and busy-resource validation failures return 400. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1856,7 +1856,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnector:
         """Update OpenTelemetry Connector
 
-        Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Updates the OpenTelemetry connector specified by ID.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1937,7 +1937,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnector]:
         """Update OpenTelemetry Connector
 
-        Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Updates the OpenTelemetry connector specified by ID.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -2018,7 +2018,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Update OpenTelemetry Connector
 
-        Updates the existing Connector using the public Connector replacement and masked-secret rules. With unchanged authentication type, exact ***** restores stored secret values; literals replace them. Missing original secrets cannot be restored. Do not rely on omitted credentials to retain stored values. Header mask restoration matches exact names and occurrences; ambiguous partial masking of repeated names is rejected. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Updates the OpenTelemetry connector specified by ID.
 
         :param id: The connector ID. (required)
         :type id: str

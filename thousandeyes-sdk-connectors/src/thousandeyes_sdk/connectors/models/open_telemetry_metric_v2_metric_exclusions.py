@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class OpenTelemetryMetricV2MetricExclusions(BaseModel):
     """
-    Metric names excluded from export, using this data model's generated catalog. Omitted/null/[] means no exclusions.
+    Metric names to exclude. An empty list excludes no metrics.
     """ # noqa: E501
     exclude: Optional[List[V2MetricFilterName]] = None
     __properties: ClassVar[List[str]] = ["exclude"]

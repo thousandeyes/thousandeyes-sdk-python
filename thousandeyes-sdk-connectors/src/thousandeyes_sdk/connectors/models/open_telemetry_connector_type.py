@@ -19,7 +19,7 @@ from typing_extensions import Self
 
 class OpenTelemetryConnectorType(str, Enum):
     """
-    Connector resource type.
+    The connector type.
     """
 
     """

@@ -29,17 +29,17 @@ from typing_extensions import Self
 
 class OpenTelemetryConnector(BaseModel):
     """
-    OTLP destination. May exist without an Operation and may be associated with at most one Operation. PUT follows existing public Connector replacement, validation and masked-secret rules. With unchanged authentication type, exact ***** masks retain corresponding stored secrets; literal values replace them. Omission does not universally preserve credentials, and changing methods does not carry secrets across methods. Deletion removes this Connector and its association, leaving the Operation and its enabled intent intact.
+    An OpenTelemetry connector. Supports at most one assigned operation.
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="Server-assigned resource ID. Input values are ignored.")
-    last_modified_date: Optional[StrictInt] = Field(default=None, description="Last modification time as a Unix timestamp in milliseconds.", alias="lastModifiedDate")
+    id: Optional[StrictStr] = Field(default=None, description="The unique ID of the resource.")
+    last_modified_date: Optional[StrictInt] = Field(default=None, description="The date when the resource was last modified (Unix timestamp in milliseconds).", alias="lastModifiedDate")
     links: Optional[OpenTelemetryMetricV1OperationLinks] = Field(default=None, alias="_links")
     type: OpenTelemetryConnectorType
     name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
-    target: Annotated[str, Field(min_length=1, strict=True, max_length=700)] = Field(description="HTTP: exact final HTTPS ingestion URL, including any required path; signal-specific paths are not appended. gRPC: HTTPS host and optional port with no path. Existing URL validation also applies.")
+    target: Annotated[str, Field(min_length=1, strict=True, max_length=700)] = Field(description="The HTTPS ingestion URL. HTTP uses the complete URL without appending a path. gRPC requires a host and optional port, with no path.")
     transport: OpenTelemetryTransport
     authentication: Optional[OpenTelemetryConnectorAuthentication] = None
-    headers: Optional[List[OpenTelemetryConnectorHeader]] = Field(default=None, description="Optional custom headers. Represent repeated names as separate entries. Current release limitation: only the last value per case-insensitive name is forwarded. Custom Authorization takes precedence over configured authentication. Header values are masked on read.")
+    headers: Optional[List[OpenTelemetryConnectorHeader]] = Field(default=None, description="Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent.")
     __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "type", "name", "target", "transport", "authentication", "headers"]
 
     @field_validator('target')

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** | Header name. Matching for authorization precedence is case-insensitive. Existing restrictions reject host, :authority, connection, content-length, transfer-encoding, upgrade, forwarded, thousandeyesuser and names prefixed x-forwarded- or x-thousandeyes-, ignoring case and surrounding whitespace. |
-**value** | **str** | String header value. Reads are masked. Preserve a stored value with ***** under the existing exact-name/occurrence matching rules; ambiguous partially masked repeated names are rejected. |
+**name** | **str** | The header name. |
+**value** | **str** | The header value. Returned as *****. Use ***** to retain the stored value for the same name and occurrence. Ambiguous masked entries are rejected. |
 
 ## Example
 

@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | Configured authentication method. |
-**token** | **str** | Bearer token; returned masked. On same-type update, ***** retains the stored secret. |
+**type** | **str** | The authentication method. |
+**token** | **str** | The bearer token. Returned as *****. Use ***** to retain the current token when updating. |
 
 ## Example
 

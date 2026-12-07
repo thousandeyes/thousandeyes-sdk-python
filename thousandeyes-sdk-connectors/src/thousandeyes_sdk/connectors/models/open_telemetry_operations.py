@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class OpenTelemetryOperations(BaseModel):
     """
-    Complete accessible account-group collection, including disabled and unassociated Operations. Unpaginated; no continuation links.
+    A list of OpenTelemetry operations.
     """ # noqa: E501
     items: Optional[List[OpenTelemetryOperation]] = None
     links: Optional[SelfLinks] = Field(default=None, alias="_links")

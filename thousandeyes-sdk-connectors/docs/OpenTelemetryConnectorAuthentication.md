@@ -1,19 +1,19 @@
 # OpenTelemetryConnectorAuthentication
 
-Optional configured authentication. Omit on create for no configured method. Custom Authorization headers take precedence for delivery, matched case-insensitively. Existing public Connector validation and masked-secret update semantics apply; omission is not a secret-preservation token.
+The authentication settings. Custom Authorization headers take precedence. Masked values retain the corresponding secret when the authentication method is unchanged.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | Configured authentication method. |
+**type** | **str** | The authentication method. |
 **username** | **str** |  |
-**password** | **str** | Password; returned masked. On same-type update, ***** retains the stored secret. Supply a literal to replace it. |
-**token** | **str** | Bearer token; returned masked. On same-type update, ***** retains the stored secret. |
+**password** | **str** | The password. Returned as *****. Use ***** to retain the current password when updating. |
+**token** | **str** | The bearer token. Returned as *****. Use ***** to retain the current token when updating. |
 **oauth_client_id** | **str** |  |
-**oauth_client_secret** | **str** | Client secret; returned masked. On same-type update, ***** retains the stored secret. |
-**oauth_token_url** | **str** | OAuth token endpoint. Existing Connector URL validation accepts HTTP or HTTPS. |
-**scope** | **str** | Optional space-separated OAuth scopes. | [optional]
+**oauth_client_secret** | **str** | The client secret. Returned as *****. Use ***** to retain the current secret when updating. |
+**oauth_token_url** | **str** | The OAuth token URL. Supports HTTP and HTTPS. |
+**scope** | **str** | Space-separated OAuth scopes. | [optional]
 
 ## Example
 

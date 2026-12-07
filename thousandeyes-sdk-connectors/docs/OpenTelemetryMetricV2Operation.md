@@ -1,22 +1,22 @@
 # OpenTelemetryMetricV2Operation
 
-OpenTelemetry Operation configuration and read-only state. Create and PUT require name, enabled, signal, dataModelVersion and input.sources. PUT fully replaces writable configuration; omitted/null optional settings reset as on create. Unknown and read-only request properties are ignored recursively. On PUT, signal and dataModelVersion must match the existing resource or the request returns 400. Changing either requires a new Operation.
+An OpenTelemetry operation.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Server-assigned resource ID. Input values are ignored. | [optional] [readonly]
-**last_modified_date** | **int** | Last modification time as a Unix timestamp in milliseconds. | [optional] [readonly]
+**id** | **str** | The unique ID of the resource. | [optional] [readonly]
+**last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
 **links** | [**OpenTelemetryMetricV1OperationLinks**](OpenTelemetryMetricV1OperationLinks.md) |  | [optional]
-**name** | **str** | Operation name. Must contain non-whitespace characters and be at most 255 characters after trimming; existing account-scoped uniqueness rules apply. |
-**enabled** | **bool** | Configured enabled intent, independent of status. An unassociated Operation can remain enabled but does not deliver data. Assignment changes do not change this value. |
-**signal** | **str** | OpenTelemetry signal. Fixed at creation. |
-**data_model_version** | **str** | Data model version fixed at creation; not a concurrency revision. |
+**name** | **str** | The operation name, up to 255 characters after trimming. |
+**enabled** | **bool** | Whether the operation is enabled. Unassigned operations do not export data. |
+**signal** | **str** | The OpenTelemetry signal. Cannot be changed after creation. |
+**data_model_version** | **str** | The data model version. Cannot be changed after creation. |
 **type** | [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional]
 **input** | [**OpenTelemetryMetricV2Input**](OpenTelemetryMetricV2Input.md) |  |
 **processors** | [**OpenTelemetryMetricV2Processors**](OpenTelemetryMetricV2Processors.md) |  | [optional]
-**status** | [**OperationStatus**](OperationStatus.md) | Last-reported delivery/connectivity status. Independent of enabled intent and not an instantaneous delivery guarantee. | [optional] [readonly]
+**status** | [**OperationStatus**](OperationStatus.md) | The delivery status, independent of whether the operation is enabled. | [optional] [readonly]
 
 ## Example
 

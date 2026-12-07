@@ -27,7 +27,7 @@ OPENTELEMETRYCONNECTORAUTHENTICATION_ONE_OF_SCHEMAS = ["OpenTelemetryBasicAuthen
 
 class OpenTelemetryConnectorAuthentication(BaseModel):
     """
-    Optional configured authentication. Omit on create for no configured method. Custom Authorization headers take precedence for delivery, matched case-insensitively. Existing public Connector validation and masked-secret update semantics apply; omission is not a secret-preservation token.
+    The authentication settings. Custom Authorization headers take precedence. Masked values retain the corresponding secret when the authentication method is unchanged.
     """
     # data type: OpenTelemetryBasicAuthentication
     oneof_schema_1_validator: Optional[OpenTelemetryBasicAuthentication] = None

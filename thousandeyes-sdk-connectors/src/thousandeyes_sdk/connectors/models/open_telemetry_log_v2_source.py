@@ -19,7 +19,7 @@ from typing_extensions import Self
 
 class OpenTelemetryLogV2Source(str, Enum):
     """
-    Enabled source. Values are specific to this signal and data model version.
+    The data sources available for this signal and data model version.
     """
 
     """

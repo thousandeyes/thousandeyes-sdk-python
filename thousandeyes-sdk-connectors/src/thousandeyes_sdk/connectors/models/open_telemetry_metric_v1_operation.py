@@ -29,19 +29,19 @@ from typing_extensions import Self
 
 class OpenTelemetryMetricV1Operation(BaseModel):
     """
-    OpenTelemetry Operation configuration and read-only state. Create and PUT require name, enabled, signal, dataModelVersion and input.sources. PUT fully replaces writable configuration; omitted/null optional settings reset as on create. Unknown and read-only request properties are ignored recursively. On PUT, signal and dataModelVersion must match the existing resource or the request returns 400. Changing either requires a new Operation.
+    An OpenTelemetry operation.
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="Server-assigned resource ID. Input values are ignored.")
-    last_modified_date: Optional[StrictInt] = Field(default=None, description="Last modification time as a Unix timestamp in milliseconds.", alias="lastModifiedDate")
+    id: Optional[StrictStr] = Field(default=None, description="The unique ID of the resource.")
+    last_modified_date: Optional[StrictInt] = Field(default=None, description="The date when the resource was last modified (Unix timestamp in milliseconds).", alias="lastModifiedDate")
     links: Optional[OpenTelemetryMetricV1OperationLinks] = Field(default=None, alias="_links")
-    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Operation name. Must contain non-whitespace characters and be at most 255 characters after trimming; existing account-scoped uniqueness rules apply.")
-    enabled: StrictBool = Field(description="Configured enabled intent, independent of status. An unassociated Operation can remain enabled but does not deliver data. Assignment changes do not change this value.")
-    signal: StrictStr = Field(description="OpenTelemetry signal. Fixed at creation.")
-    data_model_version: StrictStr = Field(description="Data model version fixed at creation; not a concurrency revision.", alias="dataModelVersion")
+    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The operation name, up to 255 characters after trimming.")
+    enabled: StrictBool = Field(description="Whether the operation is enabled. Unassigned operations do not export data.")
+    signal: StrictStr = Field(description="The OpenTelemetry signal. Cannot be changed after creation.")
+    data_model_version: StrictStr = Field(description="The data model version. Cannot be changed after creation.", alias="dataModelVersion")
     type: Optional[OpenTelemetryOperationType] = None
     input: OpenTelemetryMetricV1Input
     processors: Optional[OpenTelemetryMetricV1Processors] = None
-    status: Optional[OperationStatus] = Field(default=None, description="Last-reported delivery/connectivity status. Independent of enabled intent and not an instantaneous delivery guarantee.")
+    status: Optional[OperationStatus] = Field(default=None, description="The delivery status, independent of whether the operation is enabled.")
     __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "name", "enabled", "signal", "dataModelVersion", "type", "input", "processors", "status"]
 
     @field_validator('name')

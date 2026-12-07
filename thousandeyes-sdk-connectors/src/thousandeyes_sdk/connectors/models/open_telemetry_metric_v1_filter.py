@@ -26,7 +26,7 @@ from typing_extensions import Self
 
 class OpenTelemetryMetricV1Filter(BaseModel):
     """
-    Existing filter capabilities for this signal/version. Omitted/null children and lists impose no corresponding restriction. Metric exclusions are supported only for metric Operations.
+    Filters for the selected signal and data model version.
     """ # noqa: E501
     attributes_filter: Optional[OpenTelemetryMetricV1AttributeExclusions] = Field(default=None, alias="attributesFilter")
     test_types_filter: Optional[OpenTelemetryTestTypesFilter] = Field(default=None, alias="testTypesFilter")

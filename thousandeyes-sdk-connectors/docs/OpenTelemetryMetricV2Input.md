@@ -1,12 +1,12 @@
 # OpenTelemetryMetricV2Input
 
-Input configuration. Empty selectors are accepted; a selected source only produces data when its required selectors and other eligibility conditions match.
+The sources and selectors for the operation.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | Complete explicit source selection. Required and nonempty on create and PUT; no default sources are inferred. |
+**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | The sources to export. At least one source is required. |
 **selectors** | [**OpenTelemetrySelectors**](OpenTelemetrySelectors.md) |  | [optional]
 
 ## Example

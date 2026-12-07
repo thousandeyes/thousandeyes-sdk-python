@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class OpenTelemetryEndpointAgentSelectors(BaseModel):
     """
-    Endpoint-agent tags for local-network data. Empty selections select no agents.
+    Selects endpoint agents by tag for local-network data.
     """ # noqa: E501
     tag_ids: Optional[List[Annotated[str, Field(min_length=1, strict=True)]]] = Field(default=None, alias="tagIds")
     __properties: ClassVar[List[str]] = ["tagIds"]

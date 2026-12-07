@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class OpenTelemetryMetricV2Processors(BaseModel):
     """
-    Optional processing. Omitted/null settings and empty objects configure no corresponding filters, replacing any previous settings on PUT.
+    Processing applied to exported telemetry.
     """ # noqa: E501
     filter: Optional[OpenTelemetryMetricV2Filter] = None
     __properties: ClassVar[List[str]] = ["filter"]

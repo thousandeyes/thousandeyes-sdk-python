@@ -1,6 +1,6 @@
 # OpenTelemetryConnectors
 
-OTLP Connectors in the selected account group.
+A list of OpenTelemetry connectors.
 
 ## Properties
 

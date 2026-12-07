@@ -1,6 +1,6 @@
 # OpenTelemetryConnectorType
 
-Connector resource type.
+The connector type.
 
 ## Properties
 

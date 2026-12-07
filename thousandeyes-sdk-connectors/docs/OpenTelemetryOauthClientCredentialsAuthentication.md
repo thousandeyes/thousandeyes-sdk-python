@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | Configured authentication method. |
+**type** | **str** | The authentication method. |
 **oauth_client_id** | **str** |  |
-**oauth_client_secret** | **str** | Client secret; returned masked. On same-type update, ***** retains the stored secret. |
-**oauth_token_url** | **str** | OAuth token endpoint. Existing Connector URL validation accepts HTTP or HTTPS. |
-**scope** | **str** | Optional space-separated OAuth scopes. | [optional]
+**oauth_client_secret** | **str** | The client secret. Returned as *****. Use ***** to retain the current secret when updating. |
+**oauth_token_url** | **str** | The OAuth token URL. Supports HTTP and HTTPS. |
+**scope** | **str** | Space-separated OAuth scopes. | [optional]
 
 ## Example
 

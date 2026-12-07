@@ -26,9 +26,9 @@ from typing_extensions import Self
 
 class OpenTelemetryMetricV1Input(BaseModel):
     """
-    Input configuration. Empty selectors are accepted; a selected source only produces data when its required selectors and other eligibility conditions match.
+    The sources and selectors for the operation.
     """ # noqa: E501
-    sources: Annotated[List[OpenTelemetryMetricV1Source], Field(min_length=1)] = Field(description="Complete explicit source selection. Required and nonempty on create and PUT; no default sources are inferred.")
+    sources: Annotated[List[OpenTelemetryMetricV1Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required.")
     selectors: Optional[OpenTelemetrySelectors] = None
     __properties: ClassVar[List[str]] = ["sources", "selectors"]
 

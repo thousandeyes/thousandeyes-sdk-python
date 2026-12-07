@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class SplunkHecConnectors(BaseModel):
     """
-    Splunk HEC Connectors in the selected account group.
+    A list of Splunk HEC connectors.
     """ # noqa: E501
     items: Optional[List[SplunkHecConnector]] = None
     links: Optional[SelfLinks] = Field(default=None, alias="_links")

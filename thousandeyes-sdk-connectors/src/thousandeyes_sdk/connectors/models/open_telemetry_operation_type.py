@@ -19,7 +19,7 @@ from typing_extensions import Self
 
 class OpenTelemetryOperationType(str, Enum):
     """
-    OpenTelemetry Operation resource type.
+    The operation type.
     """
 
     """

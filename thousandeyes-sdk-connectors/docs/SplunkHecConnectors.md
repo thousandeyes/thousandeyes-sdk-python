@@ -1,6 +1,6 @@
 # SplunkHecConnectors
 
-Splunk HEC Connectors in the selected account group.
+A list of Splunk HEC connectors.
 
 ## Properties
 

@@ -1,6 +1,6 @@
 # OpenTelemetryOperationType
 
-OpenTelemetry Operation resource type.
+The operation type.
 
 ## Properties
 

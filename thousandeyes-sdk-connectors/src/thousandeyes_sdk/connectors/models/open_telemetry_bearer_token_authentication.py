@@ -25,8 +25,8 @@ class OpenTelemetryBearerTokenAuthentication(BaseModel):
     """
     OpenTelemetryBearerTokenAuthentication
     """ # noqa: E501
-    type: StrictStr = Field(description="Configured authentication method.")
-    token: StrictStr = Field(description="Bearer token; returned masked. On same-type update, ***** retains the stored secret.")
+    type: StrictStr = Field(description="The authentication method.")
+    token: StrictStr = Field(description="The bearer token. Returned as *****. Use ***** to retain the current token when updating.")
     __properties: ClassVar[List[str]] = ["type", "token"]
 
     @field_validator('type')

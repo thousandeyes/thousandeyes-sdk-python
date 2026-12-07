@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** |  |
-**token** | **str** | HEC token; returned masked. On same-type update, ***** retains the stored token; a literal replaces it. |
+**token** | **str** | The HEC token. Returned as *****. Use ***** to retain the current token when updating. |
 
 ## Example
 

@@ -25,11 +25,11 @@ class OpenTelemetryOauthClientCredentialsAuthentication(BaseModel):
     """
     OpenTelemetryOauthClientCredentialsAuthentication
     """ # noqa: E501
-    type: StrictStr = Field(description="Configured authentication method.")
+    type: StrictStr = Field(description="The authentication method.")
     oauth_client_id: StrictStr = Field(alias="oauthClientId")
-    oauth_client_secret: StrictStr = Field(description="Client secret; returned masked. On same-type update, ***** retains the stored secret.", alias="oauthClientSecret")
-    oauth_token_url: StrictStr = Field(description="OAuth token endpoint. Existing Connector URL validation accepts HTTP or HTTPS.", alias="oauthTokenUrl")
-    scope: Optional[StrictStr] = Field(default=None, description="Optional space-separated OAuth scopes.")
+    oauth_client_secret: StrictStr = Field(description="The client secret. Returned as *****. Use ***** to retain the current secret when updating.", alias="oauthClientSecret")
+    oauth_token_url: StrictStr = Field(description="The OAuth token URL. Supports HTTP and HTTPS.", alias="oauthTokenUrl")
+    scope: Optional[StrictStr] = Field(default=None, description="Space-separated OAuth scopes.")
     __properties: ClassVar[List[str]] = ["type", "oauthClientId", "oauthClientSecret", "oauthTokenUrl", "scope"]
 
     @field_validator('type')

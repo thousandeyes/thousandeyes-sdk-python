@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class OpenTelemetryTestSelectors(BaseModel):
     """
-    Within this test domain, explicit IDs and tests matching any supplied tag are combined and deduplicated. Empty selections select no tests. Omitted/null lists are empty on create and replacement PUT.
+    Selects tests by ID or by any matching tag. Empty selections match no tests.
     """ # noqa: E501
     test_ids: Optional[List[Annotated[str, Field(min_length=1, strict=True)]]] = Field(default=None, alias="testIds")
     tag_ids: Optional[List[Annotated[str, Field(min_length=1, strict=True)]]] = Field(default=None, alias="tagIds")

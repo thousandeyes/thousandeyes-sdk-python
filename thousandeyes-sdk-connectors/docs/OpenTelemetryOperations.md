@@ -1,6 +1,6 @@
 # OpenTelemetryOperations
 
-Complete accessible account-group collection, including disabled and unassociated Operations. Unpaginated; no continuation links.
+A list of OpenTelemetry operations.
 
 ## Properties
 

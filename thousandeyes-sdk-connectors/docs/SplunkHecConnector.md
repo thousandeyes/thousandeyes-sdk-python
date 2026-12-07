@@ -1,21 +1,21 @@
 # SplunkHecConnector
 
-Splunk HEC destination for an independent OpenTelemetry Operation. At most one Operation may be associated. Existing public Connector replacement, validation and masked-token update semantics apply. Deletion removes only this Connector and the association, leaving the Operation intact.
+A Splunk HEC connector. Supports at most one assigned operation.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** | Server-assigned resource ID. Input values are ignored. | [optional] [readonly]
-**last_modified_date** | **int** | Last modification time as a Unix timestamp in milliseconds. | [optional] [readonly]
+**id** | **str** | The unique ID of the resource. | [optional] [readonly]
+**last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
 **links** | [**OpenTelemetryMetricV1OperationLinks**](OpenTelemetryMetricV1OperationLinks.md) |  | [optional]
 **type** | [**SplunkHecConnectorType**](SplunkHecConnectorType.md) |  |
 **name** | **str** |  |
-**target** | **str** | Final HTTPS HEC ingestion endpoint, subject to existing Connector URL validation. |
+**target** | **str** | The HTTPS HEC ingestion URL. |
 **authentication** | [**SplunkHecTokenAuthentication**](SplunkHecTokenAuthentication.md) |  |
-**source** | **str** | Optional source override. Effective default when omitted on create is ThousandEyesOTel. | [optional]
-**source_type** | **str** | Optional source type override. Effective default when omitted on create is ThousandEyesOTel. | [optional]
-**index** | **str** | Optional index override. Omission on create supplies no explicit index override. | [optional]
+**source** | **str** | The event source. Defaults to ThousandEyesOTel. | [optional]
+**source_type** | **str** | The event source type. Defaults to ThousandEyesOTel. | [optional]
+**index** | **str** | The destination index. | [optional]
 
 ## Example
 

@@ -64,7 +64,7 @@ class OpenTelemetryOperationsApi:
     ) -> OpenTelemetryOperation:
         """Create OpenTelemetry Operation
 
-        Creates an independent Operation with a server-generated ID. Requires explicit nonempty input.sources; empty selectors are accepted. Unknown/read-only input properties are ignored recursively. Supports metric v1/v2 and log/trace v2. If a create response is lost or times out, reconcile using list/GET and compare candidate configuration before retrying. Existing name uniqueness and SDK mutation retries can produce an already-exists error after an earlier successful create. A matching name alone does not prove request identity; no idempotency/replay-key guarantee is provided. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Creates an OpenTelemetry operation.
 
         :param open_telemetry_operation: (required)
         :type open_telemetry_operation: OpenTelemetryOperation
@@ -141,7 +141,7 @@ class OpenTelemetryOperationsApi:
     ) -> ApiResponse[OpenTelemetryOperation]:
         """Create OpenTelemetry Operation
 
-        Creates an independent Operation with a server-generated ID. Requires explicit nonempty input.sources; empty selectors are accepted. Unknown/read-only input properties are ignored recursively. Supports metric v1/v2 and log/trace v2. If a create response is lost or times out, reconcile using list/GET and compare candidate configuration before retrying. Existing name uniqueness and SDK mutation retries can produce an already-exists error after an earlier successful create. A matching name alone does not prove request identity; no idempotency/replay-key guarantee is provided. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Creates an OpenTelemetry operation.
 
         :param open_telemetry_operation: (required)
         :type open_telemetry_operation: OpenTelemetryOperation
@@ -218,7 +218,7 @@ class OpenTelemetryOperationsApi:
     ) -> RESTResponseType:
         """Create OpenTelemetry Operation
 
-        Creates an independent Operation with a server-generated ID. Requires explicit nonempty input.sources; empty selectors are accepted. Unknown/read-only input properties are ignored recursively. Supports metric v1/v2 and log/trace v2. If a create response is lost or times out, reconcile using list/GET and compare candidate configuration before retrying. Existing name uniqueness and SDK mutation retries can produce an already-exists error after an earlier successful create. A matching name alone does not prove request identity; no idempotency/replay-key guarantee is provided. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Creates an OpenTelemetry operation.
 
         :param open_telemetry_operation: (required)
         :type open_telemetry_operation: OpenTelemetryOperation
@@ -371,7 +371,7 @@ class OpenTelemetryOperationsApi:
     ) -> None:
         """Delete OpenTelemetry Operation
 
-        Deletes the Operation and its association, leaving its Connector intact. Returns 204 on success and 404 when missing. Customer attempts on partner-managed Operations return 403. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Deletes the OpenTelemetry operation specified by ID. The associated connector is retained.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -448,7 +448,7 @@ class OpenTelemetryOperationsApi:
     ) -> ApiResponse[None]:
         """Delete OpenTelemetry Operation
 
-        Deletes the Operation and its association, leaving its Connector intact. Returns 204 on success and 404 when missing. Customer attempts on partner-managed Operations return 403. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Deletes the OpenTelemetry operation specified by ID. The associated connector is retained.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -525,7 +525,7 @@ class OpenTelemetryOperationsApi:
     ) -> RESTResponseType:
         """Delete OpenTelemetry Operation
 
-        Deletes the Operation and its association, leaving its Connector intact. Returns 204 on success and 404 when missing. Customer attempts on partner-managed Operations return 403. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Deletes the OpenTelemetry operation specified by ID. The associated connector is retained.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -664,7 +664,7 @@ class OpenTelemetryOperationsApi:
     ) -> OpenTelemetryOperation:
         """Retrieve OpenTelemetry Operation
 
-        Returns the full Operation configuration and read-only state. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the OpenTelemetry operation specified by ID.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -741,7 +741,7 @@ class OpenTelemetryOperationsApi:
     ) -> ApiResponse[OpenTelemetryOperation]:
         """Retrieve OpenTelemetry Operation
 
-        Returns the full Operation configuration and read-only state. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the OpenTelemetry operation specified by ID.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -818,7 +818,7 @@ class OpenTelemetryOperationsApi:
     ) -> RESTResponseType:
         """Retrieve OpenTelemetry Operation
 
-        Returns the full Operation configuration and read-only state. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns the OpenTelemetry operation specified by ID.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -957,7 +957,7 @@ class OpenTelemetryOperationsApi:
     ) -> OpenTelemetryOperations:
         """List OpenTelemetry Operations
 
-        Returns complete accessible Operations in the selected account group, including disabled and unassociated resources. The list is unpaginated. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns all OpenTelemetry operations in the account group, including disabled and unassigned operations.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1030,7 +1030,7 @@ class OpenTelemetryOperationsApi:
     ) -> ApiResponse[OpenTelemetryOperations]:
         """List OpenTelemetry Operations
 
-        Returns complete accessible Operations in the selected account group, including disabled and unassociated resources. The list is unpaginated. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns all OpenTelemetry operations in the account group, including disabled and unassigned operations.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1103,7 +1103,7 @@ class OpenTelemetryOperationsApi:
     ) -> RESTResponseType:
         """List OpenTelemetry Operations
 
-        Returns complete accessible Operations in the selected account group, including disabled and unassociated resources. The list is unpaginated. Requires IntegrationsRead; account-group and source access checks also apply.
+        Returns all OpenTelemetry operations in the account group, including disabled and unassigned operations.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1238,7 +1238,7 @@ class OpenTelemetryOperationsApi:
     ) -> OpenTelemetryOperation:
         """Replace OpenTelemetry Operation
 
-        Replaces all writable configuration on an existing Operation using the same required fields and optional defaults as create. Omitted/null optional groups, siblings and lists reset to empty selections or no filtering; [] clears supported lists. signal/dataModelVersion are required and must match stored values, otherwise 400. Nonempty selectors for no selected source return 400. Unknown/read-only properties are ignored recursively. A missing Operation returns 404; PUT does not create one. Connector association is unchanged. lastModifiedDate is informational; there are no client ETag/If-Match preconditions. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Replaces the OpenTelemetry operation specified by ID. Omitted optional settings are reset.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -1319,7 +1319,7 @@ class OpenTelemetryOperationsApi:
     ) -> ApiResponse[OpenTelemetryOperation]:
         """Replace OpenTelemetry Operation
 
-        Replaces all writable configuration on an existing Operation using the same required fields and optional defaults as create. Omitted/null optional groups, siblings and lists reset to empty selections or no filtering; [] clears supported lists. signal/dataModelVersion are required and must match stored values, otherwise 400. Nonempty selectors for no selected source return 400. Unknown/read-only properties are ignored recursively. A missing Operation returns 404; PUT does not create one. Connector association is unchanged. lastModifiedDate is informational; there are no client ETag/If-Match preconditions. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Replaces the OpenTelemetry operation specified by ID. Omitted optional settings are reset.
 
         :param id: The operation ID. (required)
         :type id: str
@@ -1400,7 +1400,7 @@ class OpenTelemetryOperationsApi:
     ) -> RESTResponseType:
         """Replace OpenTelemetry Operation
 
-        Replaces all writable configuration on an existing Operation using the same required fields and optional defaults as create. Omitted/null optional groups, siblings and lists reset to empty selections or no filtering; [] clears supported lists. signal/dataModelVersion are required and must match stored values, otherwise 400. Nonempty selectors for no selected source return 400. Unknown/read-only properties are ignored recursively. A missing Operation returns 404; PUT does not create one. Connector association is unchanged. lastModifiedDate is informational; there are no client ETag/If-Match preconditions. Requires IntegrationsUpdate; account-group/source validation and partner ownership restrictions apply.
+        Replaces the OpenTelemetry operation specified by ID. Omitted optional settings are reset.
 
         :param id: The operation ID. (required)
         :type id: str

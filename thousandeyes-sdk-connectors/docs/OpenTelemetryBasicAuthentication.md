@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | Configured authentication method. |
+**type** | **str** | The authentication method. |
 **username** | **str** |  |
-**password** | **str** | Password; returned masked. On same-type update, ***** retains the stored secret. Supply a literal to replace it. |
+**password** | **str** | The password. Returned as *****. Use ***** to retain the current password when updating. |
 
 ## Example
 

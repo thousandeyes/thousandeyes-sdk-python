@@ -1,6 +1,6 @@
 # OpenTelemetryEndpointAgentSelectors
 
-Endpoint-agent tags for local-network data. Empty selections select no agents.
+Selects endpoint agents by tag for local-network data.
 
 ## Properties
 

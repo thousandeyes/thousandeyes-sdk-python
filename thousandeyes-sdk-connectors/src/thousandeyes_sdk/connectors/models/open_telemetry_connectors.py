@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class OpenTelemetryConnectors(BaseModel):
     """
-    OTLP Connectors in the selected account group.
+    A list of OpenTelemetry connectors.
     """ # noqa: E501
     items: Optional[List[OpenTelemetryConnector]] = None
     links: Optional[SelfLinks] = Field(default=None, alias="_links")

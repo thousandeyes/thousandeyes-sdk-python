@@ -1,6 +1,6 @@
 # OpenTelemetryTraceV2Processors
 
-Optional processing. Omitted/null settings and empty objects configure no corresponding filters, replacing any previous settings on PUT.
+Processing applied to exported telemetry.
 
 ## Properties
 

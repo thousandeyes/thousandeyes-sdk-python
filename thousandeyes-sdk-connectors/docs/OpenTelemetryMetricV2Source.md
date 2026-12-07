@@ -1,6 +1,6 @@
 # OpenTelemetryMetricV2Source
 
-Enabled source. Values are specific to this signal and data model version.
+The data sources available for this signal and data model version.
 
 ## Properties
 

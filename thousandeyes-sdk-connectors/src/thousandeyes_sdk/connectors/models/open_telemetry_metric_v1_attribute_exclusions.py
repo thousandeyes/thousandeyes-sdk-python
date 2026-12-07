@@ -24,7 +24,7 @@ from typing_extensions import Self
 
 class OpenTelemetryMetricV1AttributeExclusions(BaseModel):
     """
-    Attribute names excluded from exported telemetry. Omitted/null/[] means no exclusions on create and replacement PUT.
+    Attribute names to exclude. An empty list excludes no attributes.
     """ # noqa: E501
     exclude: Optional[List[V1MetricAttributeFilterName]] = None
     __properties: ClassVar[List[str]] = ["exclude"]

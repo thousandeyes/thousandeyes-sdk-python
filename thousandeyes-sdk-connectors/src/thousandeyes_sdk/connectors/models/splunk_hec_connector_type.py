@@ -19,7 +19,7 @@ from typing_extensions import Self
 
 class SplunkHecConnectorType(str, Enum):
     """
-    Connector resource type.
+    The connector type.
     """
 
     """

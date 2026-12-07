@@ -26,8 +26,8 @@ class OpenTelemetryConnectorHeader(BaseModel):
     """
     OpenTelemetryConnectorHeader
     """ # noqa: E501
-    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Header name. Matching for authorization precedence is case-insensitive. Existing restrictions reject host, :authority, connection, content-length, transfer-encoding, upgrade, forwarded, thousandeyesuser and names prefixed x-forwarded- or x-thousandeyes-, ignoring case and surrounding whitespace.")
-    value: StrictStr = Field(description="String header value. Reads are masked. Preserve a stored value with ***** under the existing exact-name/occurrence matching rules; ambiguous partially masked repeated names are rejected.")
+    name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The header name.")
+    value: StrictStr = Field(description="The header value. Returned as *****. Use ***** to retain the stored value for the same name and occurrence. Ambiguous masked entries are rejected.")
     __properties: ClassVar[List[str]] = ["name", "value"]
 
     model_config = ConfigDict(

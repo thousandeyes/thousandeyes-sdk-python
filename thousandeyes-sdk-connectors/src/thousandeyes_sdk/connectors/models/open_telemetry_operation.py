@@ -27,7 +27,7 @@ OPENTELEMETRYOPERATION_ONE_OF_SCHEMAS = ["OpenTelemetryLogV2Operation", "OpenTel
 
 class OpenTelemetryOperation(BaseModel):
     """
-    Signal/version-specific OpenTelemetry Operation. Both discriminators are root properties in the same JSON object.
+    An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Partner-managed operations are read-only.
     """
     # data type: OpenTelemetryMetricOperation
     oneof_schema_1_validator: Optional[OpenTelemetryMetricOperation] = None

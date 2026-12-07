@@ -25,9 +25,9 @@ class OpenTelemetryBasicAuthentication(BaseModel):
     """
     OpenTelemetryBasicAuthentication
     """ # noqa: E501
-    type: StrictStr = Field(description="Configured authentication method.")
+    type: StrictStr = Field(description="The authentication method.")
     username: StrictStr
-    password: StrictStr = Field(description="Password; returned masked. On same-type update, ***** retains the stored secret. Supply a literal to replace it.")
+    password: StrictStr = Field(description="The password. Returned as *****. Use ***** to retain the current password when updating.")
     __properties: ClassVar[List[str]] = ["type", "username", "password"]
 
     @field_validator('type')

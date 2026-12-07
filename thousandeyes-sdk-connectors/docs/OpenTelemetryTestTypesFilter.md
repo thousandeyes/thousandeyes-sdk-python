@@ -1,6 +1,6 @@
 # OpenTelemetryTestTypesFilter
 
-Shared test-type allowlist across CEA and Endpoint test domains. Applies to test-result metrics and HAR traces. It does not filter netpath traces in this release. Omitted, null or empty inclusion means no type restriction; it does not select additional tests.
+Includes the specified test types. An empty list includes all types. Applies to test-result metrics and HAR traces; netpath filtering is not supported.
 
 ## Properties
 

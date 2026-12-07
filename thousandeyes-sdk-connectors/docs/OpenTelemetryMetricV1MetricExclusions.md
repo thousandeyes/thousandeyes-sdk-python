@@ -1,6 +1,6 @@
 # OpenTelemetryMetricV1MetricExclusions
 
-Metric names excluded from export, using this data model's generated catalog. Omitted/null/[] means no exclusions.
+Metric names to exclude. An empty list excludes no metrics.
 
 ## Properties
 

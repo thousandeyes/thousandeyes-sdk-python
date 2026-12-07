@@ -27,18 +27,18 @@ from typing_extensions import Self
 
 class SplunkHecConnector(BaseModel):
     """
-    Splunk HEC destination for an independent OpenTelemetry Operation. At most one Operation may be associated. Existing public Connector replacement, validation and masked-token update semantics apply. Deletion removes only this Connector and the association, leaving the Operation intact.
+    A Splunk HEC connector. Supports at most one assigned operation.
     """ # noqa: E501
-    id: Optional[StrictStr] = Field(default=None, description="Server-assigned resource ID. Input values are ignored.")
-    last_modified_date: Optional[StrictInt] = Field(default=None, description="Last modification time as a Unix timestamp in milliseconds.", alias="lastModifiedDate")
+    id: Optional[StrictStr] = Field(default=None, description="The unique ID of the resource.")
+    last_modified_date: Optional[StrictInt] = Field(default=None, description="The date when the resource was last modified (Unix timestamp in milliseconds).", alias="lastModifiedDate")
     links: Optional[OpenTelemetryMetricV1OperationLinks] = Field(default=None, alias="_links")
     type: SplunkHecConnectorType
     name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
-    target: Annotated[str, Field(strict=True)] = Field(description="Final HTTPS HEC ingestion endpoint, subject to existing Connector URL validation.")
+    target: Annotated[str, Field(strict=True)] = Field(description="The HTTPS HEC ingestion URL.")
     authentication: SplunkHecTokenAuthentication
-    source: Optional[StrictStr] = Field(default=None, description="Optional source override. Effective default when omitted on create is ThousandEyesOTel.")
-    source_type: Optional[StrictStr] = Field(default=None, description="Optional source type override. Effective default when omitted on create is ThousandEyesOTel.", alias="sourceType")
-    index: Optional[StrictStr] = Field(default=None, description="Optional index override. Omission on create supplies no explicit index override.")
+    source: Optional[StrictStr] = Field(default=None, description="The event source. Defaults to ThousandEyesOTel.")
+    source_type: Optional[StrictStr] = Field(default=None, description="The event source type. Defaults to ThousandEyesOTel.", alias="sourceType")
+    index: Optional[StrictStr] = Field(default=None, description="The destination index.")
     __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "type", "name", "target", "authentication", "source", "sourceType", "index"]
 
     @field_validator('target')

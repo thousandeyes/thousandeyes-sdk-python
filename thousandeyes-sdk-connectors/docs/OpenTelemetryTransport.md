@@ -1,6 +1,6 @@
 # OpenTelemetryTransport
 
-OTLP transport. Explicitly required; there is no default. HTTP target is the final HTTPS ingestion URL, including its required path. gRPC target is an HTTPS host and optional port, without a path.
+The OTLP transport.
 
 ## Properties
 

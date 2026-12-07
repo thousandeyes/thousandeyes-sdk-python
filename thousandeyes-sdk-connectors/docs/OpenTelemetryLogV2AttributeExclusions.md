@@ -1,6 +1,6 @@
 # OpenTelemetryLogV2AttributeExclusions
 
-Attribute names excluded from exported telemetry. Omitted/null/[] means no exclusions on create and replacement PUT.
+Attribute names to exclude. An empty list excludes no attributes.
 
 ## Properties
 
