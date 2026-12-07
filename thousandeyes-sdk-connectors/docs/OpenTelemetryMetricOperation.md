@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | The unique ID of the resource. | [optional] [readonly]
 **last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**links** | [**OpenTelemetryMetricV1OperationLinks**](OpenTelemetryMetricV1OperationLinks.md) |  | [optional]
+**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
 **name** | **str** | The operation name, up to 255 characters after trimming. |
 **enabled** | **bool** | Whether the operation is enabled. Unassigned operations do not export data. |
 **signal** | **str** | The OpenTelemetry signal. Cannot be changed after creation. |

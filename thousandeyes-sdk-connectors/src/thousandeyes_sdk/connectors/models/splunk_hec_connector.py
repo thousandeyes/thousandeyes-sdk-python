@@ -19,7 +19,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_operation_links import OpenTelemetryMetricV1OperationLinks
+from thousandeyes_sdk.connectors.models.self_links import SelfLinks
 from thousandeyes_sdk.connectors.models.splunk_hec_connector_type import SplunkHecConnectorType
 from thousandeyes_sdk.connectors.models.splunk_hec_token_authentication import SplunkHecTokenAuthentication
 from typing import Optional, Set
@@ -31,7 +31,7 @@ class SplunkHecConnector(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The unique ID of the resource.")
     last_modified_date: Optional[StrictInt] = Field(default=None, description="The date when the resource was last modified (Unix timestamp in milliseconds).", alias="lastModifiedDate")
-    links: Optional[OpenTelemetryMetricV1OperationLinks] = Field(default=None, alias="_links")
+    links: Optional[SelfLinks] = Field(default=None, alias="_links")
     type: SplunkHecConnectorType
     name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
     target: Annotated[str, Field(strict=True)] = Field(description="The HTTPS HEC ingestion URL.")
@@ -113,7 +113,7 @@ class SplunkHecConnector(BaseModel):
             **obj,
             "id": obj.get("id"),
             "lastModifiedDate": obj.get("lastModifiedDate"),
-            "_links": OpenTelemetryMetricV1OperationLinks.from_dict(obj["_links"]) if obj.get("_links") is not None else None,
+            "_links": SelfLinks.from_dict(obj["_links"]) if obj.get("_links") is not None else None,
             "type": obj.get("type"),
             "name": obj.get("name"),
             "target": obj.get("target"),

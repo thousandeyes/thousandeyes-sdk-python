@@ -8,13 +8,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | The unique ID of the resource. | [optional] [readonly]
 **last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**links** | [**OpenTelemetryMetricV1OperationLinks**](OpenTelemetryMetricV1OperationLinks.md) |  | [optional]
+**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
 **type** | [**OpenTelemetryConnectorType**](OpenTelemetryConnectorType.md) |  |
 **name** | **str** |  |
 **target** | **str** | The HTTPS ingestion URL. HTTP uses the complete URL without appending a path. gRPC requires a host and optional port, with no path. |
 **transport** | [**OpenTelemetryTransport**](OpenTelemetryTransport.md) |  |
 **authentication** | [**OpenTelemetryConnectorAuthentication**](OpenTelemetryConnectorAuthentication.md) |  | [optional]
-**headers** | [**List[OpenTelemetryConnectorHeader]**](OpenTelemetryConnectorHeader.md) | Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent. | [optional]
+**headers** | [**List[Header]**](Header.md) | Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent. | [optional]
 
 ## Example
 

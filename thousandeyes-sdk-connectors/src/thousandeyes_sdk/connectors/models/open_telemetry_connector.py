@@ -19,11 +19,11 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from thousandeyes_sdk.connectors.models.header import Header
 from thousandeyes_sdk.connectors.models.open_telemetry_connector_authentication import OpenTelemetryConnectorAuthentication
-from thousandeyes_sdk.connectors.models.open_telemetry_connector_header import OpenTelemetryConnectorHeader
 from thousandeyes_sdk.connectors.models.open_telemetry_connector_type import OpenTelemetryConnectorType
-from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_operation_links import OpenTelemetryMetricV1OperationLinks
 from thousandeyes_sdk.connectors.models.open_telemetry_transport import OpenTelemetryTransport
+from thousandeyes_sdk.connectors.models.self_links import SelfLinks
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -33,13 +33,13 @@ class OpenTelemetryConnector(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The unique ID of the resource.")
     last_modified_date: Optional[StrictInt] = Field(default=None, description="The date when the resource was last modified (Unix timestamp in milliseconds).", alias="lastModifiedDate")
-    links: Optional[OpenTelemetryMetricV1OperationLinks] = Field(default=None, alias="_links")
+    links: Optional[SelfLinks] = Field(default=None, alias="_links")
     type: OpenTelemetryConnectorType
     name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
     target: Annotated[str, Field(min_length=1, strict=True, max_length=700)] = Field(description="The HTTPS ingestion URL. HTTP uses the complete URL without appending a path. gRPC requires a host and optional port, with no path.")
     transport: OpenTelemetryTransport
     authentication: Optional[OpenTelemetryConnectorAuthentication] = None
-    headers: Optional[List[OpenTelemetryConnectorHeader]] = Field(default=None, description="Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent.")
+    headers: Optional[List[Header]] = Field(default=None, description="Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent.")
     __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "type", "name", "target", "transport", "authentication", "headers"]
 
     @field_validator('target')
@@ -126,12 +126,12 @@ class OpenTelemetryConnector(BaseModel):
             **obj,
             "id": obj.get("id"),
             "lastModifiedDate": obj.get("lastModifiedDate"),
-            "_links": OpenTelemetryMetricV1OperationLinks.from_dict(obj["_links"]) if obj.get("_links") is not None else None,
+            "_links": SelfLinks.from_dict(obj["_links"]) if obj.get("_links") is not None else None,
             "type": obj.get("type"),
             "name": obj.get("name"),
             "target": obj.get("target"),
             "transport": obj.get("transport"),
             "authentication": OpenTelemetryConnectorAuthentication.from_dict(obj["authentication"]) if obj.get("authentication") is not None else None,
-            "headers": [OpenTelemetryConnectorHeader.from_dict(_item) for _item in obj["headers"]] if obj.get("headers") is not None else None
+            "headers": [Header.from_dict(_item) for _item in obj["headers"]] if obj.get("headers") is not None else None
         })
         return _obj

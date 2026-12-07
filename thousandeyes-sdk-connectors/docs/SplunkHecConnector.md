@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | The unique ID of the resource. | [optional] [readonly]
 **last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**links** | [**OpenTelemetryMetricV1OperationLinks**](OpenTelemetryMetricV1OperationLinks.md) |  | [optional]
+**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
 **type** | [**SplunkHecConnectorType**](SplunkHecConnectorType.md) |  |
 **name** | **str** |  |
 **target** | **str** | The HTTPS HEC ingestion URL. |

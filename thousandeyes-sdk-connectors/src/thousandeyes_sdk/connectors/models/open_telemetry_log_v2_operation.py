@@ -21,9 +21,9 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from thousandeyes_sdk.connectors.models.open_telemetry_log_v2_input import OpenTelemetryLogV2Input
 from thousandeyes_sdk.connectors.models.open_telemetry_log_v2_processors import OpenTelemetryLogV2Processors
-from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_operation_links import OpenTelemetryMetricV1OperationLinks
 from thousandeyes_sdk.connectors.models.open_telemetry_operation_type import OpenTelemetryOperationType
 from thousandeyes_sdk.connectors.models.operation_status import OperationStatus
+from thousandeyes_sdk.connectors.models.self_links import SelfLinks
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -33,7 +33,7 @@ class OpenTelemetryLogV2Operation(BaseModel):
     """ # noqa: E501
     id: Optional[StrictStr] = Field(default=None, description="The unique ID of the resource.")
     last_modified_date: Optional[StrictInt] = Field(default=None, description="The date when the resource was last modified (Unix timestamp in milliseconds).", alias="lastModifiedDate")
-    links: Optional[OpenTelemetryMetricV1OperationLinks] = Field(default=None, alias="_links")
+    links: Optional[SelfLinks] = Field(default=None, alias="_links")
     name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The operation name, up to 255 characters after trimming.")
     enabled: StrictBool = Field(description="Whether the operation is enabled. Unassigned operations do not export data.")
     signal: StrictStr = Field(description="The OpenTelemetry signal. Cannot be changed after creation.")
@@ -140,7 +140,7 @@ class OpenTelemetryLogV2Operation(BaseModel):
             **obj,
             "id": obj.get("id"),
             "lastModifiedDate": obj.get("lastModifiedDate"),
-            "_links": OpenTelemetryMetricV1OperationLinks.from_dict(obj["_links"]) if obj.get("_links") is not None else None,
+            "_links": SelfLinks.from_dict(obj["_links"]) if obj.get("_links") is not None else None,
             "name": obj.get("name"),
             "enabled": obj.get("enabled"),
             "signal": obj.get("signal"),

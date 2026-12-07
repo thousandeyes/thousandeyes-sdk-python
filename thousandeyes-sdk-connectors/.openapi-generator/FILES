@@ -25,7 +25,6 @@ docs/OauthClientCredentialsAuthentication.md
 docs/OauthCodeAuthentication.md
 docs/OpenTelemetryConnector.md
 docs/OpenTelemetryConnectorAuthentication.md
-docs/OpenTelemetryConnectorHeader.md
 docs/OpenTelemetryConnectorType.md
 docs/OpenTelemetryConnectors.md
 docs/OpenTelemetryConnectorsApi.md
@@ -42,7 +41,6 @@ docs/OpenTelemetryMetricV1Filter.md
 docs/OpenTelemetryMetricV1Input.md
 docs/OpenTelemetryMetricV1MetricExclusions.md
 docs/OpenTelemetryMetricV1Operation.md
-docs/OpenTelemetryMetricV1OperationLinks.md
 docs/OpenTelemetryMetricV1Processors.md
 docs/OpenTelemetryMetricV1Source.md
 docs/OpenTelemetryMetricV2AttributeExclusions.md
@@ -131,7 +129,6 @@ src/thousandeyes_sdk/connectors/models/oauth_client_credentials_authentication.p
 src/thousandeyes_sdk/connectors/models/oauth_code_authentication.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_connector.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_connector_authentication.py
-src/thousandeyes_sdk/connectors/models/open_telemetry_connector_header.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_connector_type.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_connectors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_endpoint_agent_selectors.py
@@ -147,7 +144,6 @@ src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_filter.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_input.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_metric_exclusions.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_operation.py
-src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_operation_links.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_processors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_source.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_attribute_exclusions.py
