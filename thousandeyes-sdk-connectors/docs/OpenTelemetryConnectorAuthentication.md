@@ -6,14 +6,14 @@ The authentication settings. Custom Authorization headers take precedence. Maske
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** | The authentication method. |
 **username** | **str** |  |
-**password** | **str** | The password. Returned as *****. Use ***** to retain the current password when updating. |
-**token** | **str** | The bearer token. Returned as *****. Use ***** to retain the current token when updating. |
+**password** | **str** |  |
+**type** | [**AuthenticationType**](AuthenticationType.md) |  |
+**token** | **str** |  |
 **oauth_client_id** | **str** |  |
-**oauth_client_secret** | **str** | The client secret. Returned as *****. Use ***** to retain the current secret when updating. |
-**oauth_token_url** | **str** | The OAuth token URL. Supports HTTP and HTTPS. |
-**scope** | **str** | Space-separated OAuth scopes. | [optional]
+**oauth_token_url** | **str** |  |
+**oauth_client_secret** | **str** |  |
+**scope** | **str** |  | [optional]
 
 ## Example
 

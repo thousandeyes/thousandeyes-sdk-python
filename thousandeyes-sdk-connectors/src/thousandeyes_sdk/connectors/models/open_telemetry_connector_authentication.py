@@ -16,27 +16,27 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from thousandeyes_sdk.connectors.models.open_telemetry_basic_authentication import OpenTelemetryBasicAuthentication
-from thousandeyes_sdk.connectors.models.open_telemetry_bearer_token_authentication import OpenTelemetryBearerTokenAuthentication
-from thousandeyes_sdk.connectors.models.open_telemetry_oauth_client_credentials_authentication import OpenTelemetryOauthClientCredentialsAuthentication
+from thousandeyes_sdk.connectors.models.basic_authentication import BasicAuthentication
+from thousandeyes_sdk.connectors.models.bearer_token_authentication import BearerTokenAuthentication
+from thousandeyes_sdk.connectors.models.oauth_client_credentials_authentication import OauthClientCredentialsAuthentication
 from pydantic import StrictStr, Field, model_serializer
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-OPENTELEMETRYCONNECTORAUTHENTICATION_ONE_OF_SCHEMAS = ["OpenTelemetryBasicAuthentication", "OpenTelemetryBearerTokenAuthentication", "OpenTelemetryOauthClientCredentialsAuthentication"]
+OPENTELEMETRYCONNECTORAUTHENTICATION_ONE_OF_SCHEMAS = ["BasicAuthentication", "BearerTokenAuthentication", "OauthClientCredentialsAuthentication"]
 
 class OpenTelemetryConnectorAuthentication(BaseModel):
     """
     The authentication settings. Custom Authorization headers take precedence. Masked values retain the corresponding secret when the authentication method is unchanged.
     """
-    # data type: OpenTelemetryBasicAuthentication
-    oneof_schema_1_validator: Optional[OpenTelemetryBasicAuthentication] = None
-    # data type: OpenTelemetryBearerTokenAuthentication
-    oneof_schema_2_validator: Optional[OpenTelemetryBearerTokenAuthentication] = None
-    # data type: OpenTelemetryOauthClientCredentialsAuthentication
-    oneof_schema_3_validator: Optional[OpenTelemetryOauthClientCredentialsAuthentication] = None
-    actual_instance: Optional[Union[OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication]] = None
-    one_of_schemas: Set[str] = { "OpenTelemetryBasicAuthentication", "OpenTelemetryBearerTokenAuthentication", "OpenTelemetryOauthClientCredentialsAuthentication" }
+    # data type: BasicAuthentication
+    oneof_schema_1_validator: Optional[BasicAuthentication] = None
+    # data type: BearerTokenAuthentication
+    oneof_schema_2_validator: Optional[BearerTokenAuthentication] = None
+    # data type: OauthClientCredentialsAuthentication
+    oneof_schema_3_validator: Optional[OauthClientCredentialsAuthentication] = None
+    actual_instance: Optional[Union[BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication]] = None
+    one_of_schemas: Set[str] = { "BasicAuthentication", "BearerTokenAuthentication", "OauthClientCredentialsAuthentication" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -62,27 +62,27 @@ class OpenTelemetryConnectorAuthentication(BaseModel):
         instance = OpenTelemetryConnectorAuthentication.model_construct()
         error_messages = []
         match = 0
-        # validate data type: OpenTelemetryBasicAuthentication
-        if not isinstance(v, OpenTelemetryBasicAuthentication):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryBasicAuthentication`")
+        # validate data type: BasicAuthentication
+        if not isinstance(v, BasicAuthentication):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BasicAuthentication`")
         else:
             match += 1
-        # validate data type: OpenTelemetryBearerTokenAuthentication
-        if not isinstance(v, OpenTelemetryBearerTokenAuthentication):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryBearerTokenAuthentication`")
+        # validate data type: BearerTokenAuthentication
+        if not isinstance(v, BearerTokenAuthentication):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BearerTokenAuthentication`")
         else:
             match += 1
-        # validate data type: OpenTelemetryOauthClientCredentialsAuthentication
-        if not isinstance(v, OpenTelemetryOauthClientCredentialsAuthentication):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryOauthClientCredentialsAuthentication`")
+        # validate data type: OauthClientCredentialsAuthentication
+        if not isinstance(v, OauthClientCredentialsAuthentication):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OauthClientCredentialsAuthentication`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in OpenTelemetryConnectorAuthentication with oneOf schemas: OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in OpenTelemetryConnectorAuthentication with oneOf schemas: BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in OpenTelemetryConnectorAuthentication with oneOf schemas: OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in OpenTelemetryConnectorAuthentication with oneOf schemas: BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -97,31 +97,31 @@ class OpenTelemetryConnectorAuthentication(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into OpenTelemetryBasicAuthentication
+        # deserialize data into BasicAuthentication
         try:
-            instance.actual_instance = OpenTelemetryBasicAuthentication.from_json(json_str)
+            instance.actual_instance = BasicAuthentication.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into OpenTelemetryBearerTokenAuthentication
+        # deserialize data into BearerTokenAuthentication
         try:
-            instance.actual_instance = OpenTelemetryBearerTokenAuthentication.from_json(json_str)
+            instance.actual_instance = BearerTokenAuthentication.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into OpenTelemetryOauthClientCredentialsAuthentication
+        # deserialize data into OauthClientCredentialsAuthentication
         try:
-            instance.actual_instance = OpenTelemetryOauthClientCredentialsAuthentication.from_json(json_str)
+            instance.actual_instance = OauthClientCredentialsAuthentication.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into OpenTelemetryConnectorAuthentication with oneOf schemas: OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into OpenTelemetryConnectorAuthentication with oneOf schemas: BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into OpenTelemetryConnectorAuthentication with oneOf schemas: OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into OpenTelemetryConnectorAuthentication with oneOf schemas: BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -139,7 +139,7 @@ class OpenTelemetryConnectorAuthentication(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], OpenTelemetryBasicAuthentication, OpenTelemetryBearerTokenAuthentication, OpenTelemetryOauthClientCredentialsAuthentication]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], BasicAuthentication, BearerTokenAuthentication, OauthClientCredentialsAuthentication]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None
