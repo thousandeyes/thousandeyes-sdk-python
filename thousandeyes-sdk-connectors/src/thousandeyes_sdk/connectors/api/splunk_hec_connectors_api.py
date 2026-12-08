@@ -21,7 +21,7 @@ import thousandeyes_sdk.connectors.models
 from pydantic import Field, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.connectors.models.splunk_hec_connector import SplunkHecConnector
 from thousandeyes_sdk.connectors.models.splunk_hec_connectors import SplunkHecConnectors
 
@@ -1235,7 +1235,7 @@ class SplunkHECConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
+    ) -> OperationAssignments:
         """List assigned Operation IDs
 
         Returns the IDs of operations assigned to the connector.
@@ -1276,7 +1276,7 @@ class SplunkHECConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1312,7 +1312,7 @@ class SplunkHECConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
+    ) -> ApiResponse[OperationAssignments]:
         """List assigned Operation IDs
 
         Returns the IDs of operations assigned to the connector.
@@ -1353,7 +1353,7 @@ class SplunkHECConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1430,7 +1430,7 @@ class SplunkHECConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1530,7 +1530,7 @@ class SplunkHECConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
+    ) -> OperationAssignments:
         """Replace assigned Operation
 
         Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
@@ -1574,7 +1574,7 @@ class SplunkHECConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1611,7 +1611,7 @@ class SplunkHECConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
+    ) -> ApiResponse[OperationAssignments]:
         """Replace assigned Operation
 
         Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
@@ -1655,7 +1655,7 @@ class SplunkHECConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1736,7 +1736,7 @@ class SplunkHECConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",

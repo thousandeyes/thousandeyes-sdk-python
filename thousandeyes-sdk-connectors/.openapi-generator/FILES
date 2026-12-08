@@ -8,6 +8,8 @@ docs/BearerTokenAuthentication.md
 docs/ConjurConnector.md
 docs/ConjurConnectors.md
 docs/ConjurHostAuthentication.md
+docs/ConnectorAssignments.md
+docs/ConnectorReference.md
 docs/ConnectorType.md
 docs/CredentialVaultOperation.md
 docs/CredentialVaultOperations.md
@@ -64,8 +66,10 @@ docs/OpenTelemetryTraceV2Operation.md
 docs/OpenTelemetryTraceV2Processors.md
 docs/OpenTelemetryTraceV2Source.md
 docs/OpenTelemetryTransport.md
+docs/OperationAssignments.md
 docs/OperationCategory.md
 docs/OperationConnectorsApi.md
+docs/OperationReference.md
 docs/OperationStatus.md
 docs/OperationType.md
 docs/OtherTokenAuthentication.md
@@ -115,6 +119,8 @@ src/thousandeyes_sdk/connectors/models/bearer_token_authentication.py
 src/thousandeyes_sdk/connectors/models/conjur_connector.py
 src/thousandeyes_sdk/connectors/models/conjur_connectors.py
 src/thousandeyes_sdk/connectors/models/conjur_host_authentication.py
+src/thousandeyes_sdk/connectors/models/connector_assignments.py
+src/thousandeyes_sdk/connectors/models/connector_reference.py
 src/thousandeyes_sdk/connectors/models/connector_type.py
 src/thousandeyes_sdk/connectors/models/credential_vault_operation.py
 src/thousandeyes_sdk/connectors/models/credential_vault_operations.py
@@ -166,7 +172,9 @@ src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_operation.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_processors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_source.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_transport.py
+src/thousandeyes_sdk/connectors/models/operation_assignments.py
 src/thousandeyes_sdk/connectors/models/operation_category.py
+src/thousandeyes_sdk/connectors/models/operation_reference.py
 src/thousandeyes_sdk/connectors/models/operation_status.py
 src/thousandeyes_sdk/connectors/models/operation_type.py
 src/thousandeyes_sdk/connectors/models/other_token_authentication.py

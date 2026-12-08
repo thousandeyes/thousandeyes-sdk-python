@@ -349,7 +349,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_splunk_hec_connector_operations**
-> Assignments list_splunk_hec_connector_operations(id, aid=aid)
+> OperationAssignments list_splunk_hec_connector_operations(id, aid=aid)
 
 List assigned Operation IDs
 
@@ -361,7 +361,7 @@ Returns the IDs of operations assigned to the connector.
 
 ```python
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.connectors.rest import ApiException
 from pprint import pprint
 
@@ -409,7 +409,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -434,7 +434,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_splunk_hec_connector_operations**
-> Assignments set_splunk_hec_connector_operations(id, request_body, aid=aid)
+> OperationAssignments set_splunk_hec_connector_operations(id, request_body, aid=aid)
 
 Replace assigned Operation
 
@@ -446,7 +446,7 @@ Assigns an operation to the connector, replacing any existing assignment. An emp
 
 ```python
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.connectors.rest import ApiException
 from pprint import pprint
 
@@ -496,7 +496,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 

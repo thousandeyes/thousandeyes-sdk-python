@@ -180,6 +180,37 @@ class TestOpenTelemetryConnectorsApi(unittest.TestCase):
 
         response_body_json = """
                 {
+                  "operations" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
@@ -196,7 +227,7 @@ class TestOpenTelemetryConnectorsApi(unittest.TestCase):
                 }"""
 
         response_loaded_json = json.loads(response_body_json)
-        response_from_json = thousandeyes_sdk.connectors.models.Assignments.from_json(response_body_json)
+        response_from_json = thousandeyes_sdk.connectors.models.OperationAssignments.from_json(response_body_json)
         assert_constructed_model_matches_example_json(response_from_json, response_loaded_json)
 
 
@@ -213,6 +244,37 @@ class TestOpenTelemetryConnectorsApi(unittest.TestCase):
 
         response_body_json = """
                 {
+                  "operations" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "opentelemetry"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
@@ -229,7 +291,7 @@ class TestOpenTelemetryConnectorsApi(unittest.TestCase):
                 }"""
 
         response_loaded_json = json.loads(response_body_json)
-        response_from_json = thousandeyes_sdk.connectors.models.Assignments.from_json(response_body_json)
+        response_from_json = thousandeyes_sdk.connectors.models.OperationAssignments.from_json(response_body_json)
         assert_constructed_model_matches_example_json(response_from_json, response_loaded_json)
 
 
