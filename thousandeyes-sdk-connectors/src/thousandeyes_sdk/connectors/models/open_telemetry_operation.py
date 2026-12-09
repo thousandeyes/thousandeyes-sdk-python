@@ -16,14 +16,14 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from thousandeyes_sdk.connectors.models.open_telemetry_log_v2_operation import OpenTelemetryLogV2Operation
+from thousandeyes_sdk.connectors.models.open_telemetry_log_operation import OpenTelemetryLogOperation
 from thousandeyes_sdk.connectors.models.open_telemetry_metric_operation import OpenTelemetryMetricOperation
-from thousandeyes_sdk.connectors.models.open_telemetry_trace_v2_operation import OpenTelemetryTraceV2Operation
+from thousandeyes_sdk.connectors.models.open_telemetry_trace_operation import OpenTelemetryTraceOperation
 from pydantic import StrictStr, Field, model_serializer
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-OPENTELEMETRYOPERATION_ONE_OF_SCHEMAS = ["OpenTelemetryLogV2Operation", "OpenTelemetryMetricOperation", "OpenTelemetryTraceV2Operation"]
+OPENTELEMETRYOPERATION_ONE_OF_SCHEMAS = ["OpenTelemetryLogOperation", "OpenTelemetryMetricOperation", "OpenTelemetryTraceOperation"]
 
 class OpenTelemetryOperation(BaseModel):
     """
@@ -31,12 +31,12 @@ class OpenTelemetryOperation(BaseModel):
     """
     # data type: OpenTelemetryMetricOperation
     oneof_schema_1_validator: Optional[OpenTelemetryMetricOperation] = None
-    # data type: OpenTelemetryLogV2Operation
-    oneof_schema_2_validator: Optional[OpenTelemetryLogV2Operation] = None
-    # data type: OpenTelemetryTraceV2Operation
-    oneof_schema_3_validator: Optional[OpenTelemetryTraceV2Operation] = None
-    actual_instance: Optional[Union[OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation]] = None
-    one_of_schemas: Set[str] = { "OpenTelemetryLogV2Operation", "OpenTelemetryMetricOperation", "OpenTelemetryTraceV2Operation" }
+    # data type: OpenTelemetryLogOperation
+    oneof_schema_2_validator: Optional[OpenTelemetryLogOperation] = None
+    # data type: OpenTelemetryTraceOperation
+    oneof_schema_3_validator: Optional[OpenTelemetryTraceOperation] = None
+    actual_instance: Optional[Union[OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation]] = None
+    one_of_schemas: Set[str] = { "OpenTelemetryLogOperation", "OpenTelemetryMetricOperation", "OpenTelemetryTraceOperation" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -67,22 +67,22 @@ class OpenTelemetryOperation(BaseModel):
             error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryMetricOperation`")
         else:
             match += 1
-        # validate data type: OpenTelemetryLogV2Operation
-        if not isinstance(v, OpenTelemetryLogV2Operation):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryLogV2Operation`")
+        # validate data type: OpenTelemetryLogOperation
+        if not isinstance(v, OpenTelemetryLogOperation):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryLogOperation`")
         else:
             match += 1
-        # validate data type: OpenTelemetryTraceV2Operation
-        if not isinstance(v, OpenTelemetryTraceV2Operation):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryTraceV2Operation`")
+        # validate data type: OpenTelemetryTraceOperation
+        if not isinstance(v, OpenTelemetryTraceOperation):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `OpenTelemetryTraceOperation`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -103,25 +103,25 @@ class OpenTelemetryOperation(BaseModel):
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into OpenTelemetryLogV2Operation
+        # deserialize data into OpenTelemetryLogOperation
         try:
-            instance.actual_instance = OpenTelemetryLogV2Operation.from_json(json_str)
+            instance.actual_instance = OpenTelemetryLogOperation.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into OpenTelemetryTraceV2Operation
+        # deserialize data into OpenTelemetryTraceOperation
         try:
-            instance.actual_instance = OpenTelemetryTraceV2Operation.from_json(json_str)
+            instance.actual_instance = OpenTelemetryTraceOperation.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into OpenTelemetryOperation with oneOf schemas: OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -139,7 +139,7 @@ class OpenTelemetryOperation(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], OpenTelemetryLogV2Operation, OpenTelemetryMetricOperation, OpenTelemetryTraceV2Operation]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], OpenTelemetryLogOperation, OpenTelemetryMetricOperation, OpenTelemetryTraceOperation]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

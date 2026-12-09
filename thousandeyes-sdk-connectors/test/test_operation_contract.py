@@ -16,8 +16,9 @@ def test_operation_variants(suffix, signal, version, source, metric, attribute):
                "dataModelVersion": version, "input": {"sources": [source]}}
     decoded = m.OpenTelemetryOperation.from_dict(minimal)
     leaf = decoded.actual_instance
-    if signal == "metric":
-        leaf = leaf.actual_instance
+    wrapper = getattr(m, "OpenTelemetry" + signal.title() + "Operation")
+    assert isinstance(leaf, wrapper)
+    leaf = leaf.actual_instance
     assert isinstance(leaf, getattr(m, prefix + "Operation"))
     assert decoded.to_dict()["enabled"] is False
     filters = getattr(m, prefix + "Filter")(
@@ -27,7 +28,7 @@ def test_operation_variants(suffix, signal, version, source, metric, attribute):
     if signal != "log":
         filters.test_types_filter = m.OpenTelemetryTestTypesFilter(include=[m.TestType.HTTP_MINUS_SERVER])
     leaf.processors = getattr(m, prefix + "Processors")(filter=filters)
-    built = m.OpenTelemetryOperation(m.OpenTelemetryMetricOperation(leaf)) if signal == "metric" else m.OpenTelemetryOperation(leaf)
+    built = m.OpenTelemetryOperation(wrapper(leaf))
     wire = json.loads(built.to_json())
     assert wire["processors"]["filter"]["attributesFilter"]["exclude"] == [attribute.value]
     assert wire["enabled"] is False
@@ -75,4 +76,5 @@ def test_empty_lists_and_mixed_collection():
     result = m.OpenTelemetryOperations.from_dict({"items":items})
     assert len(result.items) == 2
     assert isinstance(result.items[0].actual_instance, m.OpenTelemetryMetricOperation)
-    assert isinstance(result.items[1].actual_instance, m.OpenTelemetryLogV2Operation)
+    assert isinstance(result.items[1].actual_instance, m.OpenTelemetryLogOperation)
+    assert isinstance(result.items[1].actual_instance.actual_instance, m.OpenTelemetryLogV2Operation)
