@@ -35,12 +35,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_geo_map_widget import ApiGeoMapWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiGeoMapWidget that includes all required properties
 json = "{}"
 # create an instance of ApiGeoMapWidget from a JSON string
 api_geo_map_widget_instance = ApiGeoMapWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiGeoMapWidget.to_json())
+print(api_geo_map_widget_instance.to_json())
 
 # convert the object into a dict
 api_geo_map_widget_dict = api_geo_map_widget_instance.to_dict()

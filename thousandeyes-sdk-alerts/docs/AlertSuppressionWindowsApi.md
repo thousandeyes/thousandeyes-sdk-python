@@ -23,11 +23,13 @@ Creates a new alert suppression window in ThousandEyes, using the  provided POST
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.alert_suppression_window_detail import AlertSuppressionWindowDetail
 from thousandeyes_sdk.alerts.models.alert_suppression_window_request import AlertSuppressionWindowRequest
 from thousandeyes_sdk.alerts.models.expand_alert_test_options import ExpandAlertTestOptions
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,14 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.alerts.AlertSuppressionWindowsApi(api_client)
-    alert_suppression_window_request = thousandeyes_sdk.alerts.AlertSuppressionWindowRequest() # AlertSuppressionWindowRequest | 
+    # Example with only the required properties of AlertSuppressionWindowRequest; replace the values, including any <placeholders>, with your own
+    alert_suppression_window_request = thousandeyes_sdk.alerts.AlertSuppressionWindowRequest.from_json(r'''{ }''') # AlertSuppressionWindowRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["test"] # List[ExpandAlertTestOptions] | Optional parameter on whether or not to expand alert related resources.  Without this parameter, there's no default expansion. For example, to expand the \"tests\" resource, use the `?expand=test` query. (optional)
 
@@ -59,7 +60,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_alert_suppression_window(alert_suppression_window_request, aid=aid, expand=expand)
         print("The response of AlertSuppressionWindowsApi->create_alert_suppression_window:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertSuppressionWindowsApi->create_alert_suppression_window: %s\n" % e)
 ```
 
@@ -113,8 +114,10 @@ Deletes an alert suppression window.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -129,9 +132,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -143,7 +144,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete alert suppression window
         api_instance.delete_alert_suppression_window(window_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertSuppressionWindowsApi->delete_alert_suppression_window: %s\n" % e)
 ```
 
@@ -196,10 +197,12 @@ Returns detailed information about an alert suppression window configured in you
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.alert_suppression_window_detail import AlertSuppressionWindowDetail
 from thousandeyes_sdk.alerts.models.expand_alert_test_options import ExpandAlertTestOptions
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -214,9 +217,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -231,7 +232,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_alert_suppression_window(window_id, aid=aid, expand=expand)
         print("The response of AlertSuppressionWindowsApi->get_alert_suppression_window:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertSuppressionWindowsApi->get_alert_suppression_window: %s\n" % e)
 ```
 
@@ -284,9 +285,11 @@ Returns a list of all alert suppression windows configured in your account group
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.alert_suppression_windows import AlertSuppressionWindows
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -301,9 +304,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -316,7 +317,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_alert_suppression_windows(aid=aid)
         print("The response of AlertSuppressionWindowsApi->get_alert_suppression_windows:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertSuppressionWindowsApi->get_alert_suppression_windows: %s\n" % e)
 ```
 
@@ -367,11 +368,13 @@ Updates an alert suppression window in ThousandEyes, using the  provided POST da
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.alert_suppression_window_detail import AlertSuppressionWindowDetail
 from thousandeyes_sdk.alerts.models.alert_suppression_window_request import AlertSuppressionWindowRequest
 from thousandeyes_sdk.alerts.models.expand_alert_test_options import ExpandAlertTestOptions
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -386,16 +389,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.alerts.AlertSuppressionWindowsApi(api_client)
     window_id = '2411' # str | Unique window ID.
-    alert_suppression_window_request = thousandeyes_sdk.alerts.AlertSuppressionWindowRequest() # AlertSuppressionWindowRequest | 
+    # Example with only the required properties of AlertSuppressionWindowRequest; replace the values, including any <placeholders>, with your own
+    alert_suppression_window_request = thousandeyes_sdk.alerts.AlertSuppressionWindowRequest.from_json(r'''{ }''') # AlertSuppressionWindowRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["test"] # List[ExpandAlertTestOptions] | Optional parameter on whether or not to expand alert related resources.  Without this parameter, there's no default expansion. For example, to expand the \"tests\" resource, use the `?expand=test` query. (optional)
 
@@ -404,7 +406,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_alert_suppression_window(window_id, alert_suppression_window_request, aid=aid, expand=expand)
         print("The response of AlertSuppressionWindowsApi->update_alert_suppression_window:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertSuppressionWindowsApi->update_alert_suppression_window: %s\n" % e)
 ```
 

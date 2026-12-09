@@ -23,10 +23,12 @@ Creates a new role.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.role_detail import RoleDetail
 from thousandeyes_sdk.administrative.models.role_request_body import RoleRequestBody
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -41,15 +43,14 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.administrative.RolesApi(api_client)
-    role_request_body = thousandeyes_sdk.administrative.RoleRequestBody() # RoleRequestBody | 
+    # Example with only the required properties of RoleRequestBody; replace the values, including any <placeholders>, with your own
+    role_request_body = thousandeyes_sdk.administrative.RoleRequestBody.from_json(r'''{ }''') # RoleRequestBody | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -57,7 +58,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_role(role_request_body, aid=aid)
         print("The response of RolesApi->create_role:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RolesApi->create_role: %s\n" % e)
 ```
 
@@ -110,8 +111,10 @@ Deletes a role using its ID. The user needs appropriate permissions to successfu
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -126,9 +129,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -140,7 +141,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete role
         api_instance.delete_role(id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RolesApi->delete_role: %s\n" % e)
 ```
 
@@ -193,9 +194,11 @@ Returns detailed information about a role using its ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.role_detail import RoleDetail
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -210,9 +213,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +227,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_role(id, aid=aid)
         print("The response of RolesApi->get_role:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RolesApi->get_role: %s\n" % e)
 ```
 
@@ -279,9 +280,11 @@ Retrieves a list of defined roles visible to the current user.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.roles import Roles
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -296,9 +299,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -311,7 +312,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_roles(aid=aid)
         print("The response of RolesApi->get_roles:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RolesApi->get_roles: %s\n" % e)
 ```
 
@@ -363,10 +364,12 @@ Updates a user-defined role using its ID.  When updating a role, the following a
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.role_detail import RoleDetail
 from thousandeyes_sdk.administrative.models.role_request_body import RoleRequestBody
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -381,16 +384,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.administrative.RolesApi(api_client)
     id = '23' # str | The ID of the desired role.
-    role_request_body = thousandeyes_sdk.administrative.RoleRequestBody() # RoleRequestBody | 
+    # Example with only the required properties of RoleRequestBody; replace the values, including any <placeholders>, with your own
+    role_request_body = thousandeyes_sdk.administrative.RoleRequestBody.from_json(r'''{ }''') # RoleRequestBody | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -398,7 +400,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_role(id, role_request_body, aid=aid)
         print("The response of RolesApi->update_role:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RolesApi->update_role: %s\n" % e)
 ```
 

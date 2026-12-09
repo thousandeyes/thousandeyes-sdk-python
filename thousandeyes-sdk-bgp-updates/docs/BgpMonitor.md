@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.bgp_updates.models.bgp_monitor import BgpMonitor
 
-# TODO update the JSON string below
+# Replace with a JSON object for BgpMonitor that includes all required properties
 json = "{}"
 # create an instance of BgpMonitor from a JSON string
 bgp_monitor_instance = BgpMonitor.from_json(json)
 # print the JSON string representation of the object
-print(BgpMonitor.to_json())
+print(bgp_monitor_instance.to_json())
 
 # convert the object into a dict
 bgp_monitor_dict = bgp_monitor_instance.to_dict()

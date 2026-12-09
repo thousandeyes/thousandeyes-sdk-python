@@ -41,12 +41,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.dns_server_instant_test_request import DnsServerInstantTestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsServerInstantTestRequest that includes all required properties
 json = "{}"
 # create an instance of DnsServerInstantTestRequest from a JSON string
 dns_server_instant_test_request_instance = DnsServerInstantTestRequest.from_json(json)
 # print the JSON string representation of the object
-print(DnsServerInstantTestRequest.to_json())
+print(dns_server_instant_test_request_instance.to_json())
 
 # convert the object into a dict
 dns_server_instant_test_request_dict = dns_server_instant_test_request_instance.to_dict()

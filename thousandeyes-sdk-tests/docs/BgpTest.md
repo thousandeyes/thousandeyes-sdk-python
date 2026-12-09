@@ -32,12 +32,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.bgp_test import BgpTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for BgpTest that includes all required properties
 json = "{}"
 # create an instance of BgpTest from a JSON string
 bgp_test_instance = BgpTest.from_json(json)
 # print the JSON string representation of the object
-print(BgpTest.to_json())
+print(bgp_test_instance.to_json())
 
 # convert the object into a dict
 bgp_test_dict = bgp_test_instance.to_dict()

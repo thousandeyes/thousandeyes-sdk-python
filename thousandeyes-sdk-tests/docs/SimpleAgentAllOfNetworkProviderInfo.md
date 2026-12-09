@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.simple_agent_all_of_network_provider_info import SimpleAgentAllOfNetworkProviderInfo
 
-# TODO update the JSON string below
+# Replace with a JSON object for SimpleAgentAllOfNetworkProviderInfo that includes all required properties
 json = "{}"
 # create an instance of SimpleAgentAllOfNetworkProviderInfo from a JSON string
 simple_agent_all_of_network_provider_info_instance = SimpleAgentAllOfNetworkProviderInfo.from_json(json)
 # print the JSON string representation of the object
-print(SimpleAgentAllOfNetworkProviderInfo.to_json())
+print(simple_agent_all_of_network_provider_info_instance.to_json())
 
 # convert the object into a dict
 simple_agent_all_of_network_provider_info_dict = simple_agent_all_of_network_provider_info_instance.to_dict()

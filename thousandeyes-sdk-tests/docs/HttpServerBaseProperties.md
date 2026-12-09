@@ -46,12 +46,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.http_server_base_properties import HttpServerBaseProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpServerBaseProperties that includes all required properties
 json = "{}"
 # create an instance of HttpServerBaseProperties from a JSON string
 http_server_base_properties_instance = HttpServerBaseProperties.from_json(json)
 # print the JSON string representation of the object
-print(HttpServerBaseProperties.to_json())
+print(http_server_base_properties_instance.to_json())
 
 # convert the object into a dict
 http_server_base_properties_dict = http_server_base_properties_instance.to_dict()

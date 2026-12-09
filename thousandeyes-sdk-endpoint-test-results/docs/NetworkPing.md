@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.network_ping import NetworkPing
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkPing that includes all required properties
 json = "{}"
 # create an instance of NetworkPing from a JSON string
 network_ping_instance = NetworkPing.from_json(json)
 # print the JSON string representation of the object
-print(NetworkPing.to_json())
+print(network_ping_instance.to_json())
 
 # convert the object into a dict
 network_ping_dict = network_ping_instance.to_dict()

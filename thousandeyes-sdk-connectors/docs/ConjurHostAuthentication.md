@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.conjur_host_authentication import ConjurHostAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for ConjurHostAuthentication that includes all required properties
 json = "{}"
 # create an instance of ConjurHostAuthentication from a JSON string
 conjur_host_authentication_instance = ConjurHostAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(ConjurHostAuthentication.to_json())
+print(conjur_host_authentication_instance.to_json())
 
 # convert the object into a dict
 conjur_host_authentication_dict = conjur_host_authentication_instance.to_dict()

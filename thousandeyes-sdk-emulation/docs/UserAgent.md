@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.emulation.models.user_agent import UserAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for UserAgent that includes all required properties
 json = "{}"
 # create an instance of UserAgent from a JSON string
 user_agent_instance = UserAgent.from_json(json)
 # print the JSON string representation of the object
-print(UserAgent.to_json())
+print(user_agent_instance.to_json())
 
 # convert the object into a dict
 user_agent_dict = user_agent_instance.to_dict()

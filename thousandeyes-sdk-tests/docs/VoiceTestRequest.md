@@ -43,12 +43,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.voice_test_request import VoiceTestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for VoiceTestRequest that includes all required properties
 json = "{}"
 # create an instance of VoiceTestRequest from a JSON string
 voice_test_request_instance = VoiceTestRequest.from_json(json)
 # print the JSON string representation of the object
-print(VoiceTestRequest.to_json())
+print(voice_test_request_instance.to_json())
 
 # convert the object into a dict
 voice_test_request_dict = voice_test_request_instance.to_dict()

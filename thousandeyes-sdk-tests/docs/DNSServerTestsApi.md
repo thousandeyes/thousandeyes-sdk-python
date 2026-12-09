@@ -23,11 +23,13 @@ Creates a new DNS Server test. This method requires Account Admin permissions.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.dns_server_test_request import DnsServerTestRequest
 from thousandeyes_sdk.tests.models.dns_server_test_response import DnsServerTestResponse
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,21 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.DNSServerTestsApi(api_client)
-    dns_server_test_request = thousandeyes_sdk.tests.DnsServerTestRequest() # DnsServerTestRequest | 
+    # Example with only the required properties of DnsServerTestRequest; replace the values, including any <placeholders>, with your own
+    dns_server_test_request = thousandeyes_sdk.tests.DnsServerTestRequest.from_json(r'''{
+  "interval" : 60,
+  "dnsServers" : [ "dns-example.net" ],
+  "domain" : "www.thousandeyes.com",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # DnsServerTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -59,7 +67,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_dns_server_test(dns_server_test_request, aid=aid, expand=expand)
         print("The response of DNSServerTestsApi->create_dns_server_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DNSServerTestsApi->create_dns_server_test: %s\n" % e)
 ```
 
@@ -115,8 +123,10 @@ Deletes the specified DNS Server test. This method requires Account Admin permis
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -131,9 +141,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -145,7 +153,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete DNS Server test
         api_instance.delete_dns_server_test(test_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DNSServerTestsApi->delete_dns_server_test: %s\n" % e)
 ```
 
@@ -199,10 +207,12 @@ Returns details for a DNS Server test, including name, intervals, targets, alert
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.dns_server_test_response import DnsServerTestResponse
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -217,9 +227,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -235,7 +243,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_dns_server_test(test_id, aid=aid, version_id=version_id, expand=expand)
         print("The response of DNSServerTestsApi->get_dns_server_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DNSServerTestsApi->get_dns_server_test: %s\n" % e)
 ```
 
@@ -291,9 +299,11 @@ Returns a list of all DNS Server tests and saved events.  **Note**: **Saved Even
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.dns_server_tests import DnsServerTests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -308,9 +318,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -323,7 +331,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_dns_server_tests(aid=aid)
         print("The response of DNSServerTestsApi->get_dns_server_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DNSServerTestsApi->get_dns_server_tests: %s\n" % e)
 ```
 
@@ -376,11 +384,13 @@ Updates a DNS Server test. Shared tests have limited updating capabilities. Only
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.dns_server_test_request import DnsServerTestRequest
 from thousandeyes_sdk.tests.models.dns_server_test_response import DnsServerTestResponse
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -395,16 +405,22 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.DNSServerTestsApi(api_client)
     test_id = '202701' # str | Test ID
-    dns_server_test_request = thousandeyes_sdk.tests.DnsServerTestRequest() # DnsServerTestRequest | 
+    # Example with only the required properties of DnsServerTestRequest; replace the values, including any <placeholders>, with your own
+    dns_server_test_request = thousandeyes_sdk.tests.DnsServerTestRequest.from_json(r'''{
+  "interval" : 60,
+  "dnsServers" : [ "dns-example.net" ],
+  "domain" : "www.thousandeyes.com",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # DnsServerTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -413,7 +429,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_dns_server_test(test_id, dns_server_test_request, aid=aid, expand=expand)
         print("The response of DNSServerTestsApi->update_dns_server_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DNSServerTestsApi->update_dns_server_test: %s\n" % e)
 ```
 

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.allocation_unit_usage_breakdown import AllocationUnitUsageBreakdown
 
-# TODO update the JSON string below
+# Replace with a JSON object for AllocationUnitUsageBreakdown that includes all required properties
 json = "{}"
 # create an instance of AllocationUnitUsageBreakdown from a JSON string
 allocation_unit_usage_breakdown_instance = AllocationUnitUsageBreakdown.from_json(json)
 # print the JSON string representation of the object
-print(AllocationUnitUsageBreakdown.to_json())
+print(allocation_unit_usage_breakdown_instance.to_json())
 
 # convert the object into a dict
 allocation_unit_usage_breakdown_dict = allocation_unit_usage_breakdown_instance.to_dict()

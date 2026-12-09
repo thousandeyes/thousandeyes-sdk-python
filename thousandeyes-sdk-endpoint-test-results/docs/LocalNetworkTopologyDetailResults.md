@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.local_network_topology_detail_results import LocalNetworkTopologyDetailResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for LocalNetworkTopologyDetailResults that includes all required properties
 json = "{}"
 # create an instance of LocalNetworkTopologyDetailResults from a JSON string
 local_network_topology_detail_results_instance = LocalNetworkTopologyDetailResults.from_json(json)
 # print the JSON string representation of the object
-print(LocalNetworkTopologyDetailResults.to_json())
+print(local_network_topology_detail_results_instance.to_json())
 
 # convert the object into a dict
 local_network_topology_detail_results_dict = local_network_topology_detail_results_instance.to_dict()

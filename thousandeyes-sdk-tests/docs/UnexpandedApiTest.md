@@ -47,12 +47,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_api_test import UnexpandedApiTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedApiTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedApiTest from a JSON string
 unexpanded_api_test_instance = UnexpandedApiTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedApiTest.to_json())
+print(unexpanded_api_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_api_test_dict = unexpanded_api_test_instance.to_dict()

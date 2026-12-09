@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.permissions import Permissions
 
-# TODO update the JSON string below
+# Replace with a JSON object for Permissions that includes all required properties
 json = "{}"
 # create an instance of Permissions from a JSON string
 permissions_instance = Permissions.from_json(json)
 # print the JSON string representation of the object
-print(Permissions.to_json())
+print(permissions_instance.to_json())
 
 # convert the object into a dict
 permissions_dict = permissions_instance.to_dict()

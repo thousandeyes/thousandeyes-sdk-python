@@ -23,10 +23,12 @@ Creates a new alert rule in your account, using the provided POST data. This end
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.rule import Rule
 from thousandeyes_sdk.alerts.models.rule_detail_update import RuleDetailUpdate
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -41,15 +43,19 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.alerts.AlertRulesApi(api_client)
-    rule_detail_update = thousandeyes_sdk.alerts.RuleDetailUpdate() # RuleDetailUpdate | 
+    # Example with only the required properties of RuleDetailUpdate; replace the values, including any <placeholders>, with your own
+    rule_detail_update = thousandeyes_sdk.alerts.RuleDetailUpdate.from_json(r'''{
+  "ruleName" : "The End of the Internet",
+  "expression" : "((hops((hopDelay >= 100 ms))))",
+  "alertType" : "http-server",
+  "roundsViolatingOutOf" : 5
+}''') # RuleDetailUpdate | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -57,7 +63,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_alert_rule(rule_detail_update, aid=aid)
         print("The response of AlertRulesApi->create_alert_rule:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertRulesApi->create_alert_rule: %s\n" % e)
 ```
 
@@ -110,8 +116,10 @@ Deletes an alert rule from your account. Users must have both `Edit alert rules`
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -126,9 +134,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -140,7 +146,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete alert rule
         api_instance.delete_alert_rule(rule_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertRulesApi->delete_alert_rule: %s\n" % e)
 ```
 
@@ -193,9 +199,11 @@ Returns detailed information about an alert rule using the `ruleId`. This endpoi
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.rule_detail import RuleDetail
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -210,9 +218,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +232,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_alert_rule(rule_id, aid=aid)
         print("The response of AlertRulesApi->get_alert_rule:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertRulesApi->get_alert_rule: %s\n" % e)
 ```
 
@@ -278,9 +284,11 @@ Returns a list of alert rules. Default rules for each test type are indicated wi
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.rules import Rules
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -295,9 +303,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -311,7 +317,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_alerts_rules(aid=aid, has_optimization=has_optimization)
         print("The response of AlertRulesApi->get_alerts_rules:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertRulesApi->get_alerts_rules: %s\n" % e)
 ```
 
@@ -364,10 +370,12 @@ Modifies an existing alert rule in your account, using the provided POST data. T
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.alerts
 from thousandeyes_sdk.alerts.models.rule import Rule
 from thousandeyes_sdk.alerts.models.rule_detail_update import RuleDetailUpdate
-from thousandeyes_sdk.alerts.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -382,16 +390,20 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.alerts.AlertRulesApi(api_client)
     rule_id = '127094' # str | Unique alert rule ID.
-    rule_detail_update = thousandeyes_sdk.alerts.RuleDetailUpdate() # RuleDetailUpdate | 
+    # Example with only the required properties of RuleDetailUpdate; replace the values, including any <placeholders>, with your own
+    rule_detail_update = thousandeyes_sdk.alerts.RuleDetailUpdate.from_json(r'''{
+  "ruleName" : "The End of the Internet",
+  "expression" : "((hops((hopDelay >= 100 ms))))",
+  "alertType" : "http-server",
+  "roundsViolatingOutOf" : 5
+}''') # RuleDetailUpdate | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -399,7 +411,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_alert_rule(rule_id, rule_detail_update, aid=aid)
         print("The response of AlertRulesApi->update_alert_rule:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AlertRulesApi->update_alert_rule: %s\n" % e)
 ```
 

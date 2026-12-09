@@ -33,12 +33,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_stacked_barchart_widget import ApiStackedBarchartWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiStackedBarchartWidget that includes all required properties
 json = "{}"
 # create an instance of ApiStackedBarchartWidget from a JSON string
 api_stacked_barchart_widget_instance = ApiStackedBarchartWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiStackedBarchartWidget.to_json())
+print(api_stacked_barchart_widget_instance.to_json())
 
 # convert the object into a dict
 api_stacked_barchart_widget_dict = api_stacked_barchart_widget_instance.to_dict()

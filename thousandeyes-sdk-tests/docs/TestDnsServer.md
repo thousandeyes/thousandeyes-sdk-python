@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.test_dns_server import TestDnsServer
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestDnsServer that includes all required properties
 json = "{}"
 # create an instance of TestDnsServer from a JSON string
 test_dns_server_instance = TestDnsServer.from_json(json)
 # print the JSON string representation of the object
-print(TestDnsServer.to_json())
+print(test_dns_server_instance.to_json())
 
 # convert the object into a dict
 test_dns_server_dict = test_dns_server_instance.to_dict()

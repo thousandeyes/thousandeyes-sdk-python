@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.dns_server_response import DnsServerResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsServerResponse that includes all required properties
 json = "{}"
 # create an instance of DnsServerResponse from a JSON string
 dns_server_response_instance = DnsServerResponse.from_json(json)
 # print the JSON string representation of the object
-print(DnsServerResponse.to_json())
+print(dns_server_response_instance.to_json())
 
 # convert the object into a dict
 dns_server_response_dict = dns_server_response_instance.to_dict()

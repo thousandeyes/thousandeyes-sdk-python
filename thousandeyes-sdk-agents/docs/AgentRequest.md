@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.agent_request import AgentRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentRequest that includes all required properties
 json = "{}"
 # create an instance of AgentRequest from a JSON string
 agent_request_instance = AgentRequest.from_json(json)
 # print the JSON string representation of the object
-print(AgentRequest.to_json())
+print(agent_request_instance.to_json())
 
 # convert the object into a dict
 agent_request_dict = agent_request_instance.to_dict()

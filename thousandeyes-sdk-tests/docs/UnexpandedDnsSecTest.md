@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_dns_sec_test import UnexpandedDnsSecTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedDnsSecTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedDnsSecTest from a JSON string
 unexpanded_dns_sec_test_instance = UnexpandedDnsSecTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedDnsSecTest.to_json())
+print(unexpanded_dns_sec_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_dns_sec_test_dict = unexpanded_dns_sec_test_instance.to_dict()

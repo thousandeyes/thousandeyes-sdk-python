@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.vpn_event_detail import VpnEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for VpnEventDetail that includes all required properties
 json = "{}"
 # create an instance of VpnEventDetail from a JSON string
 vpn_event_detail_instance = VpnEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(VpnEventDetail.to_json())
+print(vpn_event_detail_instance.to_json())
 
 # convert the object into a dict
 vpn_event_detail_dict = vpn_event_detail_instance.to_dict()

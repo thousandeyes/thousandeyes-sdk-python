@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.rtp_stream_test_result import RtpStreamTestResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for RtpStreamTestResult that includes all required properties
 json = "{}"
 # create an instance of RtpStreamTestResult from a JSON string
 rtp_stream_test_result_instance = RtpStreamTestResult.from_json(json)
 # print the JSON string representation of the object
-print(RtpStreamTestResult.to_json())
+print(rtp_stream_test_result_instance.to_json())
 
 # convert the object into a dict
 rtp_stream_test_result_dict = rtp_stream_test_result_instance.to_dict()

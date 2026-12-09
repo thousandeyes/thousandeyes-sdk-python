@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_multi_metric_column import ApiMultiMetricColumn
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiMultiMetricColumn that includes all required properties
 json = "{}"
 # create an instance of ApiMultiMetricColumn from a JSON string
 api_multi_metric_column_instance = ApiMultiMetricColumn.from_json(json)
 # print the JSON string representation of the object
-print(ApiMultiMetricColumn.to_json())
+print(api_multi_metric_column_instance.to_json())
 
 # convert the object into a dict
 api_multi_metric_column_dict = api_multi_metric_column_instance.to_dict()

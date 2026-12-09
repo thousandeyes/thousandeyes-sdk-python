@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.http_endpoint_test_result_headers import HttpEndpointTestResultHeaders
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpEndpointTestResultHeaders that includes all required properties
 json = "{}"
 # create an instance of HttpEndpointTestResultHeaders from a JSON string
 http_endpoint_test_result_headers_instance = HttpEndpointTestResultHeaders.from_json(json)
 # print the JSON string representation of the object
-print(HttpEndpointTestResultHeaders.to_json())
+print(http_endpoint_test_result_headers_instance.to_json())
 
 # convert the object into a dict
 http_endpoint_test_result_headers_dict = http_endpoint_test_result_headers_instance.to_dict()

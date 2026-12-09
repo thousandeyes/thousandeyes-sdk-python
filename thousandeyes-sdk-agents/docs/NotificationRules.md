@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.notification_rules import NotificationRules
 
-# TODO update the JSON string below
+# Replace with a JSON object for NotificationRules that includes all required properties
 json = "{}"
 # create an instance of NotificationRules from a JSON string
 notification_rules_instance = NotificationRules.from_json(json)
 # print the JSON string representation of the object
-print(NotificationRules.to_json())
+print(notification_rules_instance.to_json())
 
 # convert the object into a dict
 notification_rules_dict = notification_rules_instance.to_dict()

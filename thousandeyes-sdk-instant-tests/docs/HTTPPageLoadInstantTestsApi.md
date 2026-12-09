@@ -19,11 +19,13 @@ Creates and runs a new HTTP page load instant test.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.instant_tests
 from thousandeyes_sdk.instant_tests.models.expand_instant_test_options import ExpandInstantTestOptions
 from thousandeyes_sdk.instant_tests.models.page_load_instant_test_request import PageLoadInstantTestRequest
 from thousandeyes_sdk.instant_tests.models.page_load_instant_test_response import PageLoadInstantTestResponse
-from thousandeyes_sdk.instant_tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -38,15 +40,17 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.instant_tests.HTTPPageLoadInstantTestsApi(api_client)
-    page_load_instant_test_request = thousandeyes_sdk.instant_tests.PageLoadInstantTestRequest() # PageLoadInstantTestRequest | 
+    # Example with only the required properties of PageLoadInstantTestRequest; replace the values, including any <placeholders>, with your own
+    page_load_instant_test_request = thousandeyes_sdk.instant_tests.PageLoadInstantTestRequest.from_json(r'''{
+  "url" : "www.thousandeyes.com",
+  "agents" : [ { } ]
+}''') # PageLoadInstantTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent"] # List[ExpandInstantTestOptions] | (Optional) Indicates if the test sub-resources should be expanded. Defaults to no expansion. To expand the `agents` sub-resource, use the query `?expand=agent`. (optional)
 
@@ -55,7 +59,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_page_load_instant_test(page_load_instant_test_request, aid=aid, expand=expand)
         print("The response of HTTPPageLoadInstantTestsApi->create_page_load_instant_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling HTTPPageLoadInstantTestsApi->create_page_load_instant_test: %s\n" % e)
 ```
 

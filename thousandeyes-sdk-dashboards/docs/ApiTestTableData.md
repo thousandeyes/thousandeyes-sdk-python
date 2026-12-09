@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_test_table_data import ApiTestTableData
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiTestTableData that includes all required properties
 json = "{}"
 # create an instance of ApiTestTableData from a JSON string
 api_test_table_data_instance = ApiTestTableData.from_json(json)
 # print the JSON string representation of the object
-print(ApiTestTableData.to_json())
+print(api_test_table_data_instance.to_json())
 
 # convert the object into a dict
 api_test_table_data_dict = api_test_table_data_instance.to_dict()

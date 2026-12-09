@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.test_version_history import TestVersionHistory
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestVersionHistory that includes all required properties
 json = "{}"
 # create an instance of TestVersionHistory from a JSON string
 test_version_history_instance = TestVersionHistory.from_json(json)
 # print the JSON string representation of the object
-print(TestVersionHistory.to_json())
+print(test_version_history_instance.to_json())
 
 # convert the object into a dict
 test_version_history_dict = test_version_history_instance.to_dict()

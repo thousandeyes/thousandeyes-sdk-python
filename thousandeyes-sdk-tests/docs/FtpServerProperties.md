@@ -31,12 +31,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.ftp_server_properties import FtpServerProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for FtpServerProperties that includes all required properties
 json = "{}"
 # create an instance of FtpServerProperties from a JSON string
 ftp_server_properties_instance = FtpServerProperties.from_json(json)
 # print the JSON string representation of the object
-print(FtpServerProperties.to_json())
+print(ftp_server_properties_instance.to_json())
 
 # convert the object into a dict
 ftp_server_properties_dict = ftp_server_properties_instance.to_dict()

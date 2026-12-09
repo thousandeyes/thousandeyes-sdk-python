@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.dns_timing import DnsTiming
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsTiming that includes all required properties
 json = "{}"
 # create an instance of DnsTiming from a JSON string
 dns_timing_instance = DnsTiming.from_json(json)
 # print the JSON string representation of the object
-print(DnsTiming.to_json())
+print(dns_timing_instance.to_json())
 
 # convert the object into a dict
 dns_timing_dict = dns_timing_instance.to_dict()

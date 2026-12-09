@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.organization_quota import OrganizationQuota
 
-# TODO update the JSON string below
+# Replace with a JSON object for OrganizationQuota that includes all required properties
 json = "{}"
 # create an instance of OrganizationQuota from a JSON string
 organization_quota_instance = OrganizationQuota.from_json(json)
 # print the JSON string representation of the object
-print(OrganizationQuota.to_json())
+print(organization_quota_instance.to_json())
 
 # convert the object into a dict
 organization_quota_dict = organization_quota_instance.to_dict()

@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.agent_search_request import AgentSearchRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentSearchRequest that includes all required properties
 json = "{}"
 # create an instance of AgentSearchRequest from a JSON string
 agent_search_request_instance = AgentSearchRequest.from_json(json)
 # print the JSON string representation of the object
-print(AgentSearchRequest.to_json())
+print(agent_search_request_instance.to_json())
 
 # convert the object into a dict
 agent_search_request_dict = agent_search_request_instance.to_dict()

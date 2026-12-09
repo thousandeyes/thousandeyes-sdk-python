@@ -29,12 +29,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_dns_trace_test import UnexpandedDnsTraceTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedDnsTraceTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedDnsTraceTest from a JSON string
 unexpanded_dns_trace_test_instance = UnexpandedDnsTraceTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedDnsTraceTest.to_json())
+print(unexpanded_dns_trace_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_dns_trace_test_dict = unexpanded_dns_trace_test_instance.to_dict()

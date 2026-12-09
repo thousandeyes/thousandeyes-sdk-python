@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.page import Page
 
-# TODO update the JSON string below
+# Replace with a JSON object for Page that includes all required properties
 json = "{}"
 # create an instance of Page from a JSON string
 page_instance = Page.from_json(json)
 # print the JSON string representation of the object
-print(Page.to_json())
+print(page_instance.to_json())
 
 # convert the object into a dict
 page_dict = page_instance.to_dict()

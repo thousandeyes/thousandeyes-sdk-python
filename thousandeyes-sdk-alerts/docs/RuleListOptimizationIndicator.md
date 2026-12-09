@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.rule_list_optimization_indicator import RuleListOptimizationIndicator
 
-# TODO update the JSON string below
+# Replace with a JSON object for RuleListOptimizationIndicator that includes all required properties
 json = "{}"
 # create an instance of RuleListOptimizationIndicator from a JSON string
 rule_list_optimization_indicator_instance = RuleListOptimizationIndicator.from_json(json)
 # print the JSON string representation of the object
-print(RuleListOptimizationIndicator.to_json())
+print(rule_list_optimization_indicator_instance.to_json())
 
 # convert the object into a dict
 rule_list_optimization_indicator_dict = rule_list_optimization_indicator_instance.to_dict()

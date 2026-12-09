@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.api_request_detail_assertion import ApiRequestDetailAssertion
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiRequestDetailAssertion that includes all required properties
 json = "{}"
 # create an instance of ApiRequestDetailAssertion from a JSON string
 api_request_detail_assertion_instance = ApiRequestDetailAssertion.from_json(json)
 # print the JSON string representation of the object
-print(ApiRequestDetailAssertion.to_json())
+print(api_request_detail_assertion_instance.to_json())
 
 # convert the object into a dict
 api_request_detail_assertion_dict = api_request_detail_assertion_instance.to_dict()

@@ -75,12 +75,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.page_load_instant_test_request import PageLoadInstantTestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for PageLoadInstantTestRequest that includes all required properties
 json = "{}"
 # create an instance of PageLoadInstantTestRequest from a JSON string
 page_load_instant_test_request_instance = PageLoadInstantTestRequest.from_json(json)
 # print the JSON string representation of the object
-print(PageLoadInstantTestRequest.to_json())
+print(page_load_instant_test_request_instance.to_json())
 
 # convert the object into a dict
 page_load_instant_test_request_dict = page_load_instant_test_request_instance.to_dict()

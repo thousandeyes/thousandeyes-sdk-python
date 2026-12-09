@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.bgp_test_route_information_result import BgpTestRouteInformationResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for BgpTestRouteInformationResult that includes all required properties
 json = "{}"
 # create an instance of BgpTestRouteInformationResult from a JSON string
 bgp_test_route_information_result_instance = BgpTestRouteInformationResult.from_json(json)
 # print the JSON string representation of the object
-print(BgpTestRouteInformationResult.to_json())
+print(bgp_test_route_information_result_instance.to_json())
 
 # convert the object into a dict
 bgp_test_route_information_result_dict = bgp_test_route_information_result_instance.to_dict()

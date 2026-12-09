@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.target_profile import TargetProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for TargetProfile that includes all required properties
 json = "{}"
 # create an instance of TargetProfile from a JSON string
 target_profile_instance = TargetProfile.from_json(json)
 # print the JSON string representation of the object
-print(TargetProfile.to_json())
+print(target_profile_instance.to_json())
 
 # convert the object into a dict
 target_profile_dict = target_profile_instance.to_dict()

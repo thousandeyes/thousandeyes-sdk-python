@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.api_outages_response import ApiOutagesResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiOutagesResponse that includes all required properties
 json = "{}"
 # create an instance of ApiOutagesResponse from a JSON string
 api_outages_response_instance = ApiOutagesResponse.from_json(json)
 # print the JSON string representation of the object
-print(ApiOutagesResponse.to_json())
+print(api_outages_response_instance.to_json())
 
 # convert the object into a dict
 api_outages_response_dict = api_outages_response_instance.to_dict()

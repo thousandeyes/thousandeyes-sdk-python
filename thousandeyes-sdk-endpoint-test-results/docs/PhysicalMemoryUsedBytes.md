@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.physical_memory_used_bytes import PhysicalMemoryUsedBytes
 
-# TODO update the JSON string below
+# Replace with a JSON object for PhysicalMemoryUsedBytes that includes all required properties
 json = "{}"
 # create an instance of PhysicalMemoryUsedBytes from a JSON string
 physical_memory_used_bytes_instance = PhysicalMemoryUsedBytes.from_json(json)
 # print the JSON string representation of the object
-print(PhysicalMemoryUsedBytes.to_json())
+print(physical_memory_used_bytes_instance.to_json())
 
 # convert the object into a dict
 physical_memory_used_bytes_dict = physical_memory_used_bytes_instance.to_dict()

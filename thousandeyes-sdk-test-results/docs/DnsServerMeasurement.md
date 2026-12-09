@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.dns_server_measurement import DnsServerMeasurement
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsServerMeasurement that includes all required properties
 json = "{}"
 # create an instance of DnsServerMeasurement from a JSON string
 dns_server_measurement_instance = DnsServerMeasurement.from_json(json)
 # print the JSON string representation of the object
-print(DnsServerMeasurement.to_json())
+print(dns_server_measurement_instance.to_json())
 
 # convert the object into a dict
 dns_server_measurement_dict = dns_server_measurement_instance.to_dict()

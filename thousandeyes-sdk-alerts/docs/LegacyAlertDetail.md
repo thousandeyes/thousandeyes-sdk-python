@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.legacy_alert_detail import LegacyAlertDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for LegacyAlertDetail that includes all required properties
 json = "{}"
 # create an instance of LegacyAlertDetail from a JSON string
 legacy_alert_detail_instance = LegacyAlertDetail.from_json(json)
 # print the JSON string representation of the object
-print(LegacyAlertDetail.to_json())
+print(legacy_alert_detail_instance.to_json())
 
 # convert the object into a dict
 legacy_alert_detail_dict = legacy_alert_detail_instance.to_dict()

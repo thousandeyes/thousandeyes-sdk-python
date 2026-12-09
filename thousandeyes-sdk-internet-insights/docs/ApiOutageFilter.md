@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.api_outage_filter import ApiOutageFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiOutageFilter that includes all required properties
 json = "{}"
 # create an instance of ApiOutageFilter from a JSON string
 api_outage_filter_instance = ApiOutageFilter.from_json(json)
 # print the JSON string representation of the object
-print(ApiOutageFilter.to_json())
+print(api_outage_filter_instance.to_json())
 
 # convert the object into a dict
 api_outage_filter_dict = api_outage_filter_instance.to_dict()

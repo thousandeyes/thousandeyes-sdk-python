@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.extended_user import ExtendedUser
 
-# TODO update the JSON string below
+# Replace with a JSON object for ExtendedUser that includes all required properties
 json = "{}"
 # create an instance of ExtendedUser from a JSON string
 extended_user_instance = ExtendedUser.from_json(json)
 # print the JSON string representation of the object
-print(ExtendedUser.to_json())
+print(extended_user_instance.to_json())
 
 # convert the object into a dict
 extended_user_dict = extended_user_instance.to_dict()

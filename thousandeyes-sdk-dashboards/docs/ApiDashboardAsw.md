@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_dashboard_asw import ApiDashboardAsw
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiDashboardAsw that includes all required properties
 json = "{}"
 # create an instance of ApiDashboardAsw from a JSON string
 api_dashboard_asw_instance = ApiDashboardAsw.from_json(json)
 # print the JSON string representation of the object
-print(ApiDashboardAsw.to_json())
+print(api_dashboard_asw_instance.to_json())
 
 # convert the object into a dict
 api_dashboard_asw_dict = api_dashboard_asw_instance.to_dict()

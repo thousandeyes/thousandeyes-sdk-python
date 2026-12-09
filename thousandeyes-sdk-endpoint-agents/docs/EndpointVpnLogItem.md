@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_vpn_log_item import EndpointVpnLogItem
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointVpnLogItem that includes all required properties
 json = "{}"
 # create an instance of EndpointVpnLogItem from a JSON string
 endpoint_vpn_log_item_instance = EndpointVpnLogItem.from_json(json)
 # print the JSON string representation of the object
-print(EndpointVpnLogItem.to_json())
+print(endpoint_vpn_log_item_instance.to_json())
 
 # convert the object into a dict
 endpoint_vpn_log_item_dict = endpoint_vpn_log_item_instance.to_dict()

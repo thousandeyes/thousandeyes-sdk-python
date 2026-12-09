@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_path_trace import EndpointPathTrace
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointPathTrace that includes all required properties
 json = "{}"
 # create an instance of EndpointPathTrace from a JSON string
 endpoint_path_trace_instance = EndpointPathTrace.from_json(json)
 # print the JSON string representation of the object
-print(EndpointPathTrace.to_json())
+print(endpoint_path_trace_instance.to_json())
 
 # convert the object into a dict
 endpoint_path_trace_dict = endpoint_path_trace_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_duration import ApiDuration
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiDuration that includes all required properties
 json = "{}"
 # create an instance of ApiDuration from a JSON string
 api_duration_instance = ApiDuration.from_json(json)
 # print the JSON string representation of the object
-print(ApiDuration.to_json())
+print(api_duration_instance.to_json())
 
 # convert the object into a dict
 api_duration_dict = api_duration_instance.to_dict()

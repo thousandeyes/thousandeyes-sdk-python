@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.test_tag import TestTag
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestTag that includes all required properties
 json = "{}"
 # create an instance of TestTag from a JSON string
 test_tag_instance = TestTag.from_json(json)
 # print the JSON string representation of the object
-print(TestTag.to_json())
+print(test_tag_instance.to_json())
 
 # convert the object into a dict
 test_tag_dict = test_tag_instance.to_dict()

@@ -73,12 +73,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.http_server_test_request import HttpServerTestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpServerTestRequest that includes all required properties
 json = "{}"
 # create an instance of HttpServerTestRequest from a JSON string
 http_server_test_request_instance = HttpServerTestRequest.from_json(json)
 # print the JSON string representation of the object
-print(HttpServerTestRequest.to_json())
+print(http_server_test_request_instance.to_json())
 
 # convert the object into a dict
 http_server_test_request_dict = http_server_test_request_instance.to_dict()

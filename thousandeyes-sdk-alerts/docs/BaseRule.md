@@ -31,12 +31,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.base_rule import BaseRule
 
-# TODO update the JSON string below
+# Replace with a JSON object for BaseRule that includes all required properties
 json = "{}"
 # create an instance of BaseRule from a JSON string
 base_rule_instance = BaseRule.from_json(json)
 # print the JSON string representation of the object
-print(BaseRule.to_json())
+print(base_rule_instance.to_json())
 
 # convert the object into a dict
 base_rule_dict = base_rule_instance.to_dict()

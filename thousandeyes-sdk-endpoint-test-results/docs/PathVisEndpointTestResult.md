@@ -30,12 +30,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.path_vis_endpoint_test_result import PathVisEndpointTestResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for PathVisEndpointTestResult that includes all required properties
 json = "{}"
 # create an instance of PathVisEndpointTestResult from a JSON string
 path_vis_endpoint_test_result_instance = PathVisEndpointTestResult.from_json(json)
 # print the JSON string representation of the object
-print(PathVisEndpointTestResult.to_json())
+print(path_vis_endpoint_test_result_instance.to_json())
 
 # convert the object into a dict
 path_vis_endpoint_test_result_dict = path_vis_endpoint_test_result_instance.to_dict()

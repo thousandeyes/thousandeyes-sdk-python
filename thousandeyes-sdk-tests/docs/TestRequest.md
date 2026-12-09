@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.test_request import TestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestRequest that includes all required properties
 json = "{}"
 # create an instance of TestRequest from a JSON string
 test_request_instance = TestRequest.from_json(json)
 # print the JSON string representation of the object
-print(TestRequest.to_json())
+print(test_request_instance.to_json())
 
 # convert the object into a dict
 test_request_dict = test_request_instance.to_dict()

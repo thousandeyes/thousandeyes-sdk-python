@@ -42,12 +42,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_agent_to_server_test import UnexpandedAgentToServerTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedAgentToServerTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedAgentToServerTest from a JSON string
 unexpanded_agent_to_server_test_instance = UnexpandedAgentToServerTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedAgentToServerTest.to_json())
+print(unexpanded_agent_to_server_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_agent_to_server_test_dict = unexpanded_agent_to_server_test_instance.to_dict()

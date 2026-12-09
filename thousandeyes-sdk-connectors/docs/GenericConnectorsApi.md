@@ -25,9 +25,11 @@ Creates a new connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.generic_connector import GenericConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,18 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.GenericConnectorsApi(api_client)
-    generic_connector = thousandeyes_sdk.connectors.GenericConnector() # GenericConnector | 
+    # Example with only the required properties of GenericConnector; replace the values, including any <placeholders>, with your own
+    generic_connector = thousandeyes_sdk.connectors.GenericConnector.from_json(r'''{
+  "type" : "generic",
+  "name" : "Cisco Slack",
+  "target" : "https://hooks.slack.com/services/abc/xyz"
+}''') # GenericConnector | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -58,7 +63,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_generic_connector(generic_connector, aid=aid)
         print("The response of GenericConnectorsApi->create_generic_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling GenericConnectorsApi->create_generic_connector: %s\n" % e)
 ```
 
@@ -110,8 +115,10 @@ Deletes the connector specified by ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -126,9 +133,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -140,7 +145,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete connector
         api_instance.delete_generic_connector(id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling GenericConnectorsApi->delete_generic_connector: %s\n" % e)
 ```
 
@@ -192,9 +197,11 @@ Retrieves details of a connector by its ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.generic_connector import GenericConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -209,9 +216,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -225,7 +230,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_generic_connector(id, aid=aid)
         print("The response of GenericConnectorsApi->get_generic_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling GenericConnectorsApi->get_generic_connector: %s\n" % e)
 ```
 
@@ -277,9 +282,11 @@ Returns a list of connectors in the specified account group. If no account group
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.generic_connectors import GenericConnectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -294,9 +301,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -309,7 +314,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_generic_connectors(aid=aid)
         print("The response of GenericConnectorsApi->get_generic_connectors:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling GenericConnectorsApi->get_generic_connectors: %s\n" % e)
 ```
 
@@ -360,9 +365,11 @@ Returns a list of operation IDs assigned to a connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.assignments import Assignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -377,9 +384,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -393,7 +398,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.list_generic_connector_operations(id, aid=aid)
         print("The response of GenericConnectorsApi->list_generic_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling GenericConnectorsApi->list_generic_connector_operations: %s\n" % e)
 ```
 
@@ -445,9 +450,11 @@ Assigns operations to a connector. This replaces any existing assignments.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.assignments import Assignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -462,9 +469,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -479,7 +484,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.set_generic_connector_operations(id, request_body, aid=aid)
         print("The response of GenericConnectorsApi->set_generic_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling GenericConnectorsApi->set_generic_connector_operations: %s\n" % e)
 ```
 
@@ -491,7 +496,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| The connector ID. | 
- **request_body** | [**List[str]**](str.md)| List of operation IDs to assign to the connector. | 
+ **request_body** | **List[str]**| List of operation IDs to assign to the connector. | 
  **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] 
 
 ### Return type
@@ -532,9 +537,11 @@ Updates the connector specified by ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.generic_connector import GenericConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -549,16 +556,19 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.GenericConnectorsApi(api_client)
     id = 'cb1b8033-ea2d-4e9b-a920-fe87850693cf' # str | The connector ID.
-    generic_connector = thousandeyes_sdk.connectors.GenericConnector() # GenericConnector | 
+    # Example with only the required properties of GenericConnector; replace the values, including any <placeholders>, with your own
+    generic_connector = thousandeyes_sdk.connectors.GenericConnector.from_json(r'''{
+  "type" : "generic",
+  "name" : "Cisco Slack",
+  "target" : "https://hooks.slack.com/services/abc/xyz"
+}''') # GenericConnector | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -566,7 +576,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_generic_connector(id, generic_connector, aid=aid)
         print("The response of GenericConnectorsApi->update_generic_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling GenericConnectorsApi->update_generic_connector: %s\n" % e)
 ```
 

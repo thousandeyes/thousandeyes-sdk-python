@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.optimization_data_unavailable_details import OptimizationDataUnavailableDetails
 
-# TODO update the JSON string below
+# Replace with a JSON object for OptimizationDataUnavailableDetails that includes all required properties
 json = "{}"
 # create an instance of OptimizationDataUnavailableDetails from a JSON string
 optimization_data_unavailable_details_instance = OptimizationDataUnavailableDetails.from_json(json)
 # print the JSON string representation of the object
-print(OptimizationDataUnavailableDetails.to_json())
+print(optimization_data_unavailable_details_instance.to_json())
 
 # convert the object into a dict
 optimization_data_unavailable_details_dict = optimization_data_unavailable_details_instance.to_dict()

@@ -31,12 +31,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_alert_list_widget import ApiAlertListWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiAlertListWidget that includes all required properties
 json = "{}"
 # create an instance of ApiAlertListWidget from a JSON string
 api_alert_list_widget_instance = ApiAlertListWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiAlertListWidget.to_json())
+print(api_alert_list_widget_instance.to_json())
 
 # convert the object into a dict
 api_alert_list_widget_dict = api_alert_list_widget_instance.to_dict()

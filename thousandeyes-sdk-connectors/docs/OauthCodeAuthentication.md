@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.oauth_code_authentication import OauthCodeAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for OauthCodeAuthentication that includes all required properties
 json = "{}"
 # create an instance of OauthCodeAuthentication from a JSON string
 oauth_code_authentication_instance = OauthCodeAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(OauthCodeAuthentication.to_json())
+print(oauth_code_authentication_instance.to_json())
 
 # convert the object into a dict
 oauth_code_authentication_dict = oauth_code_authentication_instance.to_dict()

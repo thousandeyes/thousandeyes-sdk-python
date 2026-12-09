@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_probe_connection_score import EndpointProbeConnectionScore
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointProbeConnectionScore that includes all required properties
 json = "{}"
 # create an instance of EndpointProbeConnectionScore from a JSON string
 endpoint_probe_connection_score_instance = EndpointProbeConnectionScore.from_json(json)
 # print the JSON string representation of the object
-print(EndpointProbeConnectionScore.to_json())
+print(endpoint_probe_connection_score_instance.to_json())
 
 # convert the object into a dict
 endpoint_probe_connection_score_dict = endpoint_probe_connection_score_instance.to_dict()

@@ -21,10 +21,12 @@ Returns network test results for every agent and round. If no window, start time
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.test_results
 from thousandeyes_sdk.test_results.models.network_test_results import NetworkTestResults
 from thousandeyes_sdk.test_results.models.test_direction import TestDirection
-from thousandeyes_sdk.test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -39,9 +41,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -60,11 +60,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_test_network_results(test_id, aid=aid, window=window, start_date=start_date, end_date=end_date, cursor=cursor, direction=direction)
         print("The response of NetworkTestResultsApi->get_test_network_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling NetworkTestResultsApi->get_test_network_results: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_test_network_results` returns a single page. To iterate over the items on every page, call
+`get_test_network_results_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_test_network_results_paginated(test_id=test_id, aid=aid, window=window, start_date=start_date, end_date=end_date, direction=direction):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -120,10 +131,12 @@ Returns a summary of the path trace data collected during path visualization for
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.test_results
 from thousandeyes_sdk.test_results.models.path_vis_detail_test_results import PathVisDetailTestResults
 from thousandeyes_sdk.test_results.models.path_vis_direction import PathVisDirection
-from thousandeyes_sdk.test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -138,9 +151,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -157,7 +168,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_test_path_vis_agent_round_results(test_id, agent_id, round_id, aid=aid, direction=direction)
         print("The response of NetworkTestResultsApi->get_test_path_vis_agent_round_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling NetworkTestResultsApi->get_test_path_vis_agent_round_results: %s\n" % e)
 ```
 
@@ -215,10 +226,12 @@ Returns a summary of the path trace data collected during path visualization for
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.test_results
 from thousandeyes_sdk.test_results.models.path_vis_direction import PathVisDirection
 from thousandeyes_sdk.test_results.models.path_vis_test_results import PathVisTestResults
-from thousandeyes_sdk.test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -233,9 +246,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -254,11 +265,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_test_path_vis_results(test_id, aid=aid, window=window, start_date=start_date, end_date=end_date, cursor=cursor, direction=direction)
         print("The response of NetworkTestResultsApi->get_test_path_vis_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling NetworkTestResultsApi->get_test_path_vis_results: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_test_path_vis_results` returns a single page. To iterate over the items on every page, call
+`get_test_path_vis_results_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_test_path_vis_results_paginated(test_id=test_id, aid=aid, window=window, start_date=start_date, end_date=end_date, direction=direction):
+        pprint(item)
+```
 
 ### Parameters
 

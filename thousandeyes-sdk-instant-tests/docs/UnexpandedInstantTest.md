@@ -22,12 +22,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.unexpanded_instant_test import UnexpandedInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedInstantTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedInstantTest from a JSON string
 unexpanded_instant_test_instance = UnexpandedInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedInstantTest.to_json())
+print(unexpanded_instant_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_instant_test_dict = unexpanded_instant_test_instance.to_dict()

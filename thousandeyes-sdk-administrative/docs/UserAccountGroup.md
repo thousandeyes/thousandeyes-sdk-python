@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.user_account_group import UserAccountGroup
 
-# TODO update the JSON string below
+# Replace with a JSON object for UserAccountGroup that includes all required properties
 json = "{}"
 # create an instance of UserAccountGroup from a JSON string
 user_account_group_instance = UserAccountGroup.from_json(json)
 # print the JSON string representation of the object
-print(UserAccountGroup.to_json())
+print(user_account_group_instance.to_json())
 
 # convert the object into a dict
 user_account_group_dict = user_account_group_instance.to_dict()

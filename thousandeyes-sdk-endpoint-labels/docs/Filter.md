@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_labels.models.filter import Filter
 
-# TODO update the JSON string below
+# Replace with a JSON object for Filter that includes all required properties
 json = "{}"
 # create an instance of Filter from a JSON string
 filter_instance = Filter.from_json(json)
 # print the JSON string representation of the object
-print(Filter.to_json())
+print(filter_instance.to_json())
 
 # convert the object into a dict
 filter_dict = filter_instance.to_dict()

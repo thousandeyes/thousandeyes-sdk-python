@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.network_event_detail import NetworkEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkEventDetail that includes all required properties
 json = "{}"
 # create an instance of NetworkEventDetail from a JSON string
 network_event_detail_instance = NetworkEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(NetworkEventDetail.to_json())
+print(network_event_detail_instance.to_json())
 
 # convert the object into a dict
 network_event_detail_dict = network_event_detail_instance.to_dict()

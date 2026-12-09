@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.cloud_insights_integrations.models.aws_monitoring_integrations import AwsMonitoringIntegrations
 
-# TODO update the JSON string below
+# Replace with a JSON object for AwsMonitoringIntegrations that includes all required properties
 json = "{}"
 # create an instance of AwsMonitoringIntegrations from a JSON string
 aws_monitoring_integrations_instance = AwsMonitoringIntegrations.from_json(json)
 # print the JSON string representation of the object
-print(AwsMonitoringIntegrations.to_json())
+print(aws_monitoring_integrations_instance.to_json())
 
 # convert the object into a dict
 aws_monitoring_integrations_dict = aws_monitoring_integrations_instance.to_dict()

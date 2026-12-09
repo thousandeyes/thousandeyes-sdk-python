@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.provider_location import ProviderLocation
 
-# TODO update the JSON string below
+# Replace with a JSON object for ProviderLocation that includes all required properties
 json = "{}"
 # create an instance of ProviderLocation from a JSON string
 provider_location_instance = ProviderLocation.from_json(json)
 # print the JSON string representation of the object
-print(ProviderLocation.to_json())
+print(provider_location_instance.to_json())
 
 # convert the object into a dict
 provider_location_dict = provider_location_instance.to_dict()

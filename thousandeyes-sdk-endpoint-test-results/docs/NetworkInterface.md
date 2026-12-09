@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.network_interface import NetworkInterface
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkInterface that includes all required properties
 json = "{}"
 # create an instance of NetworkInterface from a JSON string
 network_interface_instance = NetworkInterface.from_json(json)
 # print the JSON string representation of the object
-print(NetworkInterface.to_json())
+print(network_interface_instance.to_json())
 
 # convert the object into a dict
 network_interface_dict = network_interface_instance.to_dict()

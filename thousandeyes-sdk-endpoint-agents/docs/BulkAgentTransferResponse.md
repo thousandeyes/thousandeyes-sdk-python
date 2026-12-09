@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.bulk_agent_transfer_response import BulkAgentTransferResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for BulkAgentTransferResponse that includes all required properties
 json = "{}"
 # create an instance of BulkAgentTransferResponse from a JSON string
 bulk_agent_transfer_response_instance = BulkAgentTransferResponse.from_json(json)
 # print the JSON string representation of the object
-print(BulkAgentTransferResponse.to_json())
+print(bulk_agent_transfer_response_instance.to_json())
 
 # convert the object into a dict
 bulk_agent_transfer_response_dict = bulk_agent_transfer_response_instance.to_dict()

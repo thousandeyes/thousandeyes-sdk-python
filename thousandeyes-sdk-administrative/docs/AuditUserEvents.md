@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.audit_user_events import AuditUserEvents
 
-# TODO update the JSON string below
+# Replace with a JSON object for AuditUserEvents that includes all required properties
 json = "{}"
 # create an instance of AuditUserEvents from a JSON string
 audit_user_events_instance = AuditUserEvents.from_json(json)
 # print the JSON string representation of the object
-print(AuditUserEvents.to_json())
+print(audit_user_events_instance.to_json())
 
 # convert the object into a dict
 audit_user_events_dict = audit_user_events_instance.to_dict()

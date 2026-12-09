@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.unit_allocation_summary import UnitAllocationSummary
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnitAllocationSummary that includes all required properties
 json = "{}"
 # create an instance of UnitAllocationSummary from a JSON string
 unit_allocation_summary_instance = UnitAllocationSummary.from_json(json)
 # print the JSON string representation of the object
-print(UnitAllocationSummary.to_json())
+print(unit_allocation_summary_instance.to_json())
 
 # convert the object into a dict
 unit_allocation_summary_dict = unit_allocation_summary_instance.to_dict()

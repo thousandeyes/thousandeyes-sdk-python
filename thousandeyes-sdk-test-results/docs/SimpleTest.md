@@ -26,12 +26,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.simple_test import SimpleTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for SimpleTest that includes all required properties
 json = "{}"
 # create an instance of SimpleTest from a JSON string
 simple_test_instance = SimpleTest.from_json(json)
 # print the JSON string representation of the object
-print(SimpleTest.to_json())
+print(simple_test_instance.to_json())
 
 # convert the object into a dict
 simple_test_dict = simple_test_instance.to_dict()

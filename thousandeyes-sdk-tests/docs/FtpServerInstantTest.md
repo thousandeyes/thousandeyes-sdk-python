@@ -44,12 +44,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.ftp_server_instant_test import FtpServerInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for FtpServerInstantTest that includes all required properties
 json = "{}"
 # create an instance of FtpServerInstantTest from a JSON string
 ftp_server_instant_test_instance = FtpServerInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(FtpServerInstantTest.to_json())
+print(ftp_server_instant_test_instance.to_json())
 
 # convert the object into a dict
 ftp_server_instant_test_dict = ftp_server_instant_test_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.network_event_grouping import NetworkEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkEventGrouping that includes all required properties
 json = "{}"
 # create an instance of NetworkEventGrouping from a JSON string
 network_event_grouping_instance = NetworkEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(NetworkEventGrouping.to_json())
+print(network_event_grouping_instance.to_json())
 
 # convert the object into a dict
 network_event_grouping_dict = network_event_grouping_instance.to_dict()

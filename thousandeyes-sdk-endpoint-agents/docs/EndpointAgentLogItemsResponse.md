@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_log_items_response import EndpointAgentLogItemsResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentLogItemsResponse that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentLogItemsResponse from a JSON string
 endpoint_agent_log_items_response_instance = EndpointAgentLogItemsResponse.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentLogItemsResponse.to_json())
+print(endpoint_agent_log_items_response_instance.to_json())
 
 # convert the object into a dict
 endpoint_agent_log_items_response_dict = endpoint_agent_log_items_response_instance.to_dict()

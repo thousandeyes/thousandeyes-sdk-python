@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.agent_label import AgentLabel
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentLabel that includes all required properties
 json = "{}"
 # create an instance of AgentLabel from a JSON string
 agent_label_instance = AgentLabel.from_json(json)
 # print the JSON string representation of the object
-print(AgentLabel.to_json())
+print(agent_label_instance.to_json())
 
 # convert the object into a dict
 agent_label_dict = agent_label_instance.to_dict()

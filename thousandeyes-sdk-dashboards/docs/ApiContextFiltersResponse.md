@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_context_filters_response import ApiContextFiltersResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiContextFiltersResponse that includes all required properties
 json = "{}"
 # create an instance of ApiContextFiltersResponse from a JSON string
 api_context_filters_response_instance = ApiContextFiltersResponse.from_json(json)
 # print the JSON string representation of the object
-print(ApiContextFiltersResponse.to_json())
+print(api_context_filters_response_instance.to_json())
 
 # convert the object into a dict
 api_context_filters_response_dict = api_context_filters_response_instance.to_dict()

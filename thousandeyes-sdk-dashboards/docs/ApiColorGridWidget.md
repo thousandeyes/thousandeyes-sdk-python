@@ -39,12 +39,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_color_grid_widget import ApiColorGridWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiColorGridWidget that includes all required properties
 json = "{}"
 # create an instance of ApiColorGridWidget from a JSON string
 api_color_grid_widget_instance = ApiColorGridWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiColorGridWidget.to_json())
+print(api_color_grid_widget_instance.to_json())
 
 # convert the object into a dict
 api_color_grid_widget_dict = api_color_grid_widget_instance.to_dict()

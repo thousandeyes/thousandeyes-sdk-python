@@ -26,12 +26,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.network_profile import NetworkProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkProfile that includes all required properties
 json = "{}"
 # create an instance of NetworkProfile from a JSON string
 network_profile_instance = NetworkProfile.from_json(json)
 # print the JSON string representation of the object
-print(NetworkProfile.to_json())
+print(network_profile_instance.to_json())
 
 # convert the object into a dict
 network_profile_dict = network_profile_instance.to_dict()

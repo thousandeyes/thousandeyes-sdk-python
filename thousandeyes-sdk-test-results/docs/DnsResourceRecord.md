@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.dns_resource_record import DnsResourceRecord
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsResourceRecord that includes all required properties
 json = "{}"
 # create an instance of DnsResourceRecord from a JSON string
 dns_resource_record_instance = DnsResourceRecord.from_json(json)
 # print the JSON string representation of the object
-print(DnsResourceRecord.to_json())
+print(dns_resource_record_instance.to_json())
 
 # convert the object into a dict
 dns_resource_record_dict = dns_resource_record_instance.to_dict()
