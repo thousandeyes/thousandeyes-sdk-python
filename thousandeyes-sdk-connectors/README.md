@@ -116,6 +116,18 @@ Class | Method | HTTP request | Description
 *GenericConnectorsApi* | [**list_generic_connector_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/GenericConnectorsApi.md#list_generic_connector_operations) | **GET** /connectors/generic/{id}/operations | List operation IDs for a connector
 *GenericConnectorsApi* | [**set_generic_connector_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/GenericConnectorsApi.md#set_generic_connector_operations) | **PUT** /connectors/generic/{id}/operations | Assign operations to a connector
 *GenericConnectorsApi* | [**update_generic_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/GenericConnectorsApi.md#update_generic_connector) | **PUT** /connectors/generic/{id} | Update connector
+*OpenTelemetryConnectorsApi* | [**create_open_telemetry_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorsApi.md#create_open_telemetry_connector) | **POST** /connectors/opentelemetry | Create OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**delete_open_telemetry_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorsApi.md#delete_open_telemetry_connector) | **DELETE** /connectors/opentelemetry/{id} | Delete OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**get_open_telemetry_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorsApi.md#get_open_telemetry_connector) | **GET** /connectors/opentelemetry/{id} | Retrieve OpenTelemetry Connector
+*OpenTelemetryConnectorsApi* | [**get_open_telemetry_connectors**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorsApi.md#get_open_telemetry_connectors) | **GET** /connectors/opentelemetry | List OpenTelemetry Connectors
+*OpenTelemetryConnectorsApi* | [**list_open_telemetry_connector_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorsApi.md#list_open_telemetry_connector_operations) | **GET** /connectors/opentelemetry/{id}/operations | List assigned Operation IDs
+*OpenTelemetryConnectorsApi* | [**set_open_telemetry_connector_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorsApi.md#set_open_telemetry_connector_operations) | **PUT** /connectors/opentelemetry/{id}/operations | Replace assigned Operation
+*OpenTelemetryConnectorsApi* | [**update_open_telemetry_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorsApi.md#update_open_telemetry_connector) | **PUT** /connectors/opentelemetry/{id} | Update OpenTelemetry Connector
+*OpenTelemetryOperationsApi* | [**create_open_telemetry_operation**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperationsApi.md#create_open_telemetry_operation) | **POST** /operations/opentelemetry | Create OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**delete_open_telemetry_operation**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperationsApi.md#delete_open_telemetry_operation) | **DELETE** /operations/opentelemetry/{id} | Delete OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**get_open_telemetry_operation**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperationsApi.md#get_open_telemetry_operation) | **GET** /operations/opentelemetry/{id} | Retrieve OpenTelemetry Operation
+*OpenTelemetryOperationsApi* | [**get_open_telemetry_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperationsApi.md#get_open_telemetry_operations) | **GET** /operations/opentelemetry | List OpenTelemetry Operations
+*OpenTelemetryOperationsApi* | [**update_open_telemetry_operation**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperationsApi.md#update_open_telemetry_operation) | **PUT** /operations/opentelemetry/{id} | Replace OpenTelemetry Operation
 *OperationConnectorsApi* | [**get_operation_connectors**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OperationConnectorsApi.md#get_operation_connectors) | **GET** /operations/{type}/{id}/connectors | Retrieve connectors assigned to an operation
 *OperationConnectorsApi* | [**set_operation_connectors**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OperationConnectorsApi.md#set_operation_connectors) | **PUT** /operations/{type}/{id}/connectors | Assign connectors to an operation
 *PanoramaConnectorsApi* | [**create_panorama_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/PanoramaConnectorsApi.md#create_panorama_connector) | **POST** /connectors/panorama | Create Panorama connector
@@ -125,6 +137,13 @@ Class | Method | HTTP request | Description
 *PanoramaConnectorsApi* | [**get_panorama_connectors**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/PanoramaConnectorsApi.md#get_panorama_connectors) | **GET** /connectors/panorama | List Panorama connectors
 *PanoramaConnectorsApi* | [**set_panorama_connector_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/PanoramaConnectorsApi.md#set_panorama_connector_operations) | **PUT** /connectors/panorama/{id}/operations | Assign operations to Panorama connector
 *PanoramaConnectorsApi* | [**update_panorama_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/PanoramaConnectorsApi.md#update_panorama_connector) | **PUT** /connectors/panorama/{id} | Update Panorama connector
+*SplunkHECConnectorsApi* | [**create_splunk_hec_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHECConnectorsApi.md#create_splunk_hec_connector) | **POST** /connectors/splunk-hec | Create Splunk HEC Connector
+*SplunkHECConnectorsApi* | [**delete_splunk_hec_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHECConnectorsApi.md#delete_splunk_hec_connector) | **DELETE** /connectors/splunk-hec/{id} | Delete Splunk HEC Connector
+*SplunkHECConnectorsApi* | [**get_splunk_hec_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHECConnectorsApi.md#get_splunk_hec_connector) | **GET** /connectors/splunk-hec/{id} | Retrieve Splunk HEC Connector
+*SplunkHECConnectorsApi* | [**get_splunk_hec_connectors**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHECConnectorsApi.md#get_splunk_hec_connectors) | **GET** /connectors/splunk-hec | List Splunk HEC Connectors
+*SplunkHECConnectorsApi* | [**list_splunk_hec_connector_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHECConnectorsApi.md#list_splunk_hec_connector_operations) | **GET** /connectors/splunk-hec/{id}/operations | List assigned Operation IDs
+*SplunkHECConnectorsApi* | [**set_splunk_hec_connector_operations**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHECConnectorsApi.md#set_splunk_hec_connector_operations) | **PUT** /connectors/splunk-hec/{id}/operations | Replace assigned Operation
+*SplunkHECConnectorsApi* | [**update_splunk_hec_connector**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHECConnectorsApi.md#update_splunk_hec_connector) | **PUT** /connectors/splunk-hec/{id} | Update Splunk HEC Connector
 *WebhookOperationsApi* | [**create_webhook_operation**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/WebhookOperationsApi.md#create_webhook_operation) | **POST** /operations/webhooks | Create webhook operation
 *WebhookOperationsApi* | [**delete_webhook_operation**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/WebhookOperationsApi.md#delete_webhook_operation) | **DELETE** /operations/webhooks/{id} | Delete webhook operation
 *WebhookOperationsApi* | [**get_webhook_operation**](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/WebhookOperationsApi.md#get_webhook_operation) | **GET** /operations/webhooks/{id} | Retrieve webhook operation
@@ -141,6 +160,8 @@ Class | Method | HTTP request | Description
  - [ConjurConnector](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ConjurConnector.md)
  - [ConjurConnectors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ConjurConnectors.md)
  - [ConjurHostAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ConjurHostAuthentication.md)
+ - [ConnectorAssignments](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ConnectorAssignments.md)
+ - [ConnectorReference](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ConnectorReference.md)
  - [ConnectorType](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ConnectorType.md)
  - [CredentialVaultOperation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/CredentialVaultOperation.md)
  - [CredentialVaultOperations](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/CredentialVaultOperations.md)
@@ -153,7 +174,50 @@ Class | Method | HTTP request | Description
  - [Link](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/Link.md)
  - [OauthClientCredentialsAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OauthClientCredentialsAuthentication.md)
  - [OauthCodeAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OauthCodeAuthentication.md)
+ - [OpenTelemetryConnector](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnector.md)
+ - [OpenTelemetryConnectorAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorAuthentication.md)
+ - [OpenTelemetryConnectorType](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectorType.md)
+ - [OpenTelemetryConnectors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryConnectors.md)
+ - [OpenTelemetryEndpointAgentSelectors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryEndpointAgentSelectors.md)
+ - [OpenTelemetryLogOperation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryLogOperation.md)
+ - [OpenTelemetryLogV2AttributeExclusions](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryLogV2AttributeExclusions.md)
+ - [OpenTelemetryLogV2Filter](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryLogV2Filter.md)
+ - [OpenTelemetryLogV2Input](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryLogV2Input.md)
+ - [OpenTelemetryLogV2Operation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryLogV2Operation.md)
+ - [OpenTelemetryLogV2Processors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryLogV2Processors.md)
+ - [OpenTelemetryLogV2Source](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryLogV2Source.md)
+ - [OpenTelemetryMetricOperation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricOperation.md)
+ - [OpenTelemetryMetricV1AttributeExclusions](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV1AttributeExclusions.md)
+ - [OpenTelemetryMetricV1Filter](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV1Filter.md)
+ - [OpenTelemetryMetricV1Input](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV1Input.md)
+ - [OpenTelemetryMetricV1MetricExclusions](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV1MetricExclusions.md)
+ - [OpenTelemetryMetricV1Operation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV1Operation.md)
+ - [OpenTelemetryMetricV1Processors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV1Processors.md)
+ - [OpenTelemetryMetricV1Source](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV1Source.md)
+ - [OpenTelemetryMetricV2AttributeExclusions](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV2AttributeExclusions.md)
+ - [OpenTelemetryMetricV2Filter](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV2Filter.md)
+ - [OpenTelemetryMetricV2Input](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV2Input.md)
+ - [OpenTelemetryMetricV2MetricExclusions](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV2MetricExclusions.md)
+ - [OpenTelemetryMetricV2Operation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV2Operation.md)
+ - [OpenTelemetryMetricV2Processors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV2Processors.md)
+ - [OpenTelemetryMetricV2Source](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryMetricV2Source.md)
+ - [OpenTelemetryOperation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperation.md)
+ - [OpenTelemetryOperationType](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperationType.md)
+ - [OpenTelemetryOperations](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryOperations.md)
+ - [OpenTelemetrySelectors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetrySelectors.md)
+ - [OpenTelemetryTestSelectors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTestSelectors.md)
+ - [OpenTelemetryTestTypesFilter](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTestTypesFilter.md)
+ - [OpenTelemetryTraceOperation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTraceOperation.md)
+ - [OpenTelemetryTraceV2AttributeExclusions](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTraceV2AttributeExclusions.md)
+ - [OpenTelemetryTraceV2Filter](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTraceV2Filter.md)
+ - [OpenTelemetryTraceV2Input](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTraceV2Input.md)
+ - [OpenTelemetryTraceV2Operation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTraceV2Operation.md)
+ - [OpenTelemetryTraceV2Processors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTraceV2Processors.md)
+ - [OpenTelemetryTraceV2Source](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTraceV2Source.md)
+ - [OpenTelemetryTransport](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OpenTelemetryTransport.md)
+ - [OperationAssignments](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OperationAssignments.md)
  - [OperationCategory](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OperationCategory.md)
+ - [OperationReference](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OperationReference.md)
  - [OperationStatus](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OperationStatus.md)
  - [OperationType](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OperationType.md)
  - [OtherTokenAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/OtherTokenAuthentication.md)
@@ -163,7 +227,18 @@ Class | Method | HTTP request | Description
  - [PanoramaKeyGenAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/PanoramaKeyGenAuthentication.md)
  - [PanoramaTokenAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/PanoramaTokenAuthentication.md)
  - [SelfLinks](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SelfLinks.md)
+ - [SplunkHecConnector](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHecConnector.md)
+ - [SplunkHecConnectorType](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHecConnectorType.md)
+ - [SplunkHecConnectors](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHecConnectors.md)
+ - [SplunkHecTokenAuthentication](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/SplunkHecTokenAuthentication.md)
+ - [TestType](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/TestType.md)
  - [UnauthorizedError](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/UnauthorizedError.md)
+ - [V1MetricAttributeFilterName](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/V1MetricAttributeFilterName.md)
+ - [V1MetricFilterName](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/V1MetricFilterName.md)
+ - [V2LogAttributeFilterName](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/V2LogAttributeFilterName.md)
+ - [V2MetricAttributeFilterName](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/V2MetricAttributeFilterName.md)
+ - [V2MetricFilterName](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/V2MetricFilterName.md)
+ - [V2TraceAttributeFilterName](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/V2TraceAttributeFilterName.md)
  - [ValidationError](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ValidationError.md)
  - [ValidationErrorItem](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/ValidationErrorItem.md)
  - [WebhookOperation](https://github.com/thousandeyes/thousandeyes-sdk-python//tree/main/thousandeyes-sdk-connectors/docs/WebhookOperation.md)

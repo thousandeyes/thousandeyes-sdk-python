@@ -1,0 +1,38 @@
+# OpenTelemetryOperation
+
+An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Partner-managed operations are read-only.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **str** | The unique ID of the resource. | [optional] [readonly]
+**last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
+**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
+**name** | **str** | The operation name, up to 255 characters after trimming. |
+**enabled** | **bool** | Whether the operation is enabled. Unassigned operations do not export data. |
+**signal** | **str** | The OpenTelemetry signal. Cannot be changed after creation. |
+**data_model_version** | **str** | The data model version. Cannot be changed after creation. |
+**type** | [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional]
+**input** | [**OpenTelemetryTraceV2Input**](OpenTelemetryTraceV2Input.md) |  |
+**processors** | [**OpenTelemetryTraceV2Processors**](OpenTelemetryTraceV2Processors.md) |  | [optional]
+**status** | [**OperationStatus**](OperationStatus.md) | The delivery status, independent of whether the operation is enabled. | [optional] [readonly]
+
+## Example
+
+```python
+from thousandeyes_sdk.connectors.models.open_telemetry_operation import OpenTelemetryOperation
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of OpenTelemetryOperation from a JSON string
+open_telemetry_operation_instance = OpenTelemetryOperation.from_json(json)
+# print the JSON string representation of the object
+print(OpenTelemetryOperation.to_json())
+
+# convert the object into a dict
+open_telemetry_operation_dict = open_telemetry_operation_instance.to_dict()
+# create an instance of OpenTelemetryOperation from a dict
+open_telemetry_operation_from_dict = OpenTelemetryOperation.from_dict(open_telemetry_operation_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

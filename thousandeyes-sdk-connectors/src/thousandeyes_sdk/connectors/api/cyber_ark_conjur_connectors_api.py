@@ -21,9 +21,9 @@ import thousandeyes_sdk.connectors.models
 from pydantic import Field, StrictBool, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
-from thousandeyes_sdk.connectors.models.assignments import Assignments
 from thousandeyes_sdk.connectors.models.conjur_connector import ConjurConnector
 from thousandeyes_sdk.connectors.models.conjur_connectors import ConjurConnectors
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 
 from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
@@ -973,7 +973,7 @@ class CyberArkConjurConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
+    ) -> OperationAssignments:
         """List operation IDs for a Conjur connector
 
         Returns a list of operation IDs assigned to a CyberArk Conjur connector.
@@ -1014,7 +1014,7 @@ class CyberArkConjurConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1050,7 +1050,7 @@ class CyberArkConjurConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
+    ) -> ApiResponse[OperationAssignments]:
         """List operation IDs for a Conjur connector
 
         Returns a list of operation IDs assigned to a CyberArk Conjur connector.
@@ -1091,7 +1091,7 @@ class CyberArkConjurConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1168,7 +1168,7 @@ class CyberArkConjurConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1548,7 +1548,7 @@ class CyberArkConjurConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
+    ) -> OperationAssignments:
         """Assign operations to a Conjur connector
 
         Assigns operations to a CyberArk Conjur connector. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if operations are changed.
@@ -1595,7 +1595,7 @@ class CyberArkConjurConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1633,7 +1633,7 @@ class CyberArkConjurConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
+    ) -> ApiResponse[OperationAssignments]:
         """Assign operations to a Conjur connector
 
         Assigns operations to a CyberArk Conjur connector. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if operations are changed.
@@ -1680,7 +1680,7 @@ class CyberArkConjurConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1765,7 +1765,7 @@ class CyberArkConjurConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",

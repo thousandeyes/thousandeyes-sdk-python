@@ -1,0 +1,38 @@
+# OpenTelemetryMetricV1Operation
+
+An OpenTelemetry operation.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **str** | The unique ID of the resource. | [optional] [readonly]
+**last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
+**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
+**name** | **str** | The operation name, up to 255 characters after trimming. |
+**enabled** | **bool** | Whether the operation is enabled. Unassigned operations do not export data. |
+**signal** | **str** | The OpenTelemetry signal. Cannot be changed after creation. |
+**data_model_version** | **str** | The data model version. Cannot be changed after creation. |
+**type** | [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional]
+**input** | [**OpenTelemetryMetricV1Input**](OpenTelemetryMetricV1Input.md) |  |
+**processors** | [**OpenTelemetryMetricV1Processors**](OpenTelemetryMetricV1Processors.md) |  | [optional]
+**status** | [**OperationStatus**](OperationStatus.md) | The delivery status, independent of whether the operation is enabled. | [optional] [readonly]
+
+## Example
+
+```python
+from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_operation import OpenTelemetryMetricV1Operation
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of OpenTelemetryMetricV1Operation from a JSON string
+open_telemetry_metric_v1_operation_instance = OpenTelemetryMetricV1Operation.from_json(json)
+# print the JSON string representation of the object
+print(OpenTelemetryMetricV1Operation.to_json())
+
+# convert the object into a dict
+open_telemetry_metric_v1_operation_dict = open_telemetry_metric_v1_operation_instance.to_dict()
+# create an instance of OpenTelemetryMetricV1Operation from a dict
+open_telemetry_metric_v1_operation_from_dict = OpenTelemetryMetricV1Operation.from_dict(open_telemetry_metric_v1_operation_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

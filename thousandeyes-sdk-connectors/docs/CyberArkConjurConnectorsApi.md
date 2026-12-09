@@ -268,7 +268,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_conjur_connector_operations**
-> Assignments get_conjur_connector_operations(id, aid=aid)
+> OperationAssignments get_conjur_connector_operations(id, aid=aid)
 
 List operation IDs for a Conjur connector
 
@@ -280,7 +280,7 @@ Returns a list of operation IDs assigned to a CyberArk Conjur connector.
 
 ```python
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.connectors.rest import ApiException
 from pprint import pprint
 
@@ -328,7 +328,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -436,7 +436,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_conjur_connector_operations**
-> Assignments set_conjur_connector_operations(id, confirm_disabled_objects, request_body, aid=aid)
+> OperationAssignments set_conjur_connector_operations(id, confirm_disabled_objects, request_body, aid=aid)
 
 Assign operations to a Conjur connector
 
@@ -448,7 +448,7 @@ Assigns operations to a CyberArk Conjur connector. This replaces any existing as
 
 ```python
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.connectors.rest import ApiException
 from pprint import pprint
 
@@ -500,7 +500,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 

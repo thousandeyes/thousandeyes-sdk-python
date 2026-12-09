@@ -1,0 +1,30 @@
+# OperationReference
+
+An assigned operation. Resource links are included when available.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **str** | The operation ID. |
+**type** | **str** | The operation type. |
+**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
+
+## Example
+
+```python
+from thousandeyes_sdk.connectors.models.operation_reference import OperationReference
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of OperationReference from a JSON string
+operation_reference_instance = OperationReference.from_json(json)
+# print the JSON string representation of the object
+print(OperationReference.to_json())
+
+# convert the object into a dict
+operation_reference_dict = operation_reference_instance.to_dict()
+# create an instance of OperationReference from a dict
+operation_reference_from_dict = OperationReference.from_dict(operation_reference_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

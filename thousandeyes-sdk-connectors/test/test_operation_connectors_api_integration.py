@@ -36,6 +36,37 @@ class TestOperationConnectorsApiIntegration(IntegrationTestBase):
         aid = '1234'
         response_body_json = """
                 {
+                  "connectors" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "splunk-hec"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "splunk-hec"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
@@ -242,6 +273,37 @@ class TestOperationConnectorsApiIntegration(IntegrationTestBase):
         aid = '1234'
         response_body_json = """
                 {
+                  "connectors" : [ {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "splunk-hec"
+                  }, {
+                    "_links" : {
+                      "self" : {
+                        "hreflang" : "hreflang",
+                        "templated" : true,
+                        "profile" : "profile",
+                        "name" : "name",
+                        "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                        "type" : "type",
+                        "deprecation" : "deprecation",
+                        "title" : "title"
+                      }
+                    },
+                    "id" : "ca39314d-eb4f-496f-9435-b5d20b1bfbff",
+                    "type" : "splunk-hec"
+                  } ],
                   "_links" : {
                     "self" : {
                       "hreflang" : "hreflang",
