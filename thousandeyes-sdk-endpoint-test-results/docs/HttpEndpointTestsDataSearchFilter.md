@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.http_endpoint_tests_data_search_filter import HttpEndpointTestsDataSearchFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpEndpointTestsDataSearchFilter that includes all required properties
 json = "{}"
 # create an instance of HttpEndpointTestsDataSearchFilter from a JSON string
 http_endpoint_tests_data_search_filter_instance = HttpEndpointTestsDataSearchFilter.from_json(json)
 # print the JSON string representation of the object
-print(HttpEndpointTestsDataSearchFilter.to_json())
+print(http_endpoint_tests_data_search_filter_instance.to_json())
 
 # convert the object into a dict
 http_endpoint_tests_data_search_filter_dict = http_endpoint_tests_data_search_filter_instance.to_dict()

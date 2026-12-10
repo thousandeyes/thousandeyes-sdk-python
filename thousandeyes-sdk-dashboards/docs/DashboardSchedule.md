@@ -23,12 +23,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_schedule import DashboardSchedule
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardSchedule that includes all required properties
 json = "{}"
 # create an instance of DashboardSchedule from a JSON string
 dashboard_schedule_instance = DashboardSchedule.from_json(json)
 # print the JSON string representation of the object
-print(DashboardSchedule.to_json())
+print(dashboard_schedule_instance.to_json())
 
 # convert the object into a dict
 dashboard_schedule_dict = dashboard_schedule_instance.to_dict()

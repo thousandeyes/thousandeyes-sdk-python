@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.system_metrics import SystemMetrics
 
-# TODO update the JSON string below
+# Replace with a JSON object for SystemMetrics that includes all required properties
 json = "{}"
 # create an instance of SystemMetrics from a JSON string
 system_metrics_instance = SystemMetrics.from_json(json)
 # print the JSON string representation of the object
-print(SystemMetrics.to_json())
+print(system_metrics_instance.to_json())
 
 # convert the object into a dict
 system_metrics_dict = system_metrics_instance.to_dict()

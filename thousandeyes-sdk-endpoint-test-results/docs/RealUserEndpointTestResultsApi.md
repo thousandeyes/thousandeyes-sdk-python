@@ -23,10 +23,12 @@ Returns a list of all endpoint real user tests. Sessions from the last round are
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_test_results
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_network_results import RealUserEndpointTestNetworkResults
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_results_request import RealUserEndpointTestResultsRequest
-from thousandeyes_sdk.endpoint_test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -41,9 +43,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -54,18 +54,30 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     start_date = '2022-07-17T22:00:54Z' # datetime | Use with the `endDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`. (optional)
     end_date = '2022-07-18T22:00:54Z' # datetime | Defaults to current time the request is made. Use with the `startDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`. (optional)
     cursor = 'cursor_example' # str | (Optional) Opaque cursor used for pagination. Clients should use `next` value from `_links` instead of this parameter. (optional)
-    real_user_endpoint_test_results_request = thousandeyes_sdk.endpoint_test_results.RealUserEndpointTestResultsRequest() # RealUserEndpointTestResultsRequest |  (optional)
+    # Example with only the required properties of RealUserEndpointTestResultsRequest; replace the values, including any <placeholders>, with your own
+    real_user_endpoint_test_results_request = thousandeyes_sdk.endpoint_test_results.RealUserEndpointTestResultsRequest.from_json(r'''{ }''') # RealUserEndpointTestResultsRequest |  (optional)
 
     try:
         # List endpoint real user tests networks
         api_response = api_instance.filter_real_user_tests_network_results(aid=aid, window=window, start_date=start_date, end_date=end_date, cursor=cursor, real_user_endpoint_test_results_request=real_user_endpoint_test_results_request)
         print("The response of RealUserEndpointTestResultsApi->filter_real_user_tests_network_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RealUserEndpointTestResultsApi->filter_real_user_tests_network_results: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`filter_real_user_tests_network_results` returns a single page. To iterate over the items on every page, call
+`filter_real_user_tests_network_results_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.filter_real_user_tests_network_results_paginated(aid=aid, window=window, start_date=start_date, end_date=end_date, real_user_endpoint_test_results_request=real_user_endpoint_test_results_request):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -119,10 +131,12 @@ Returns a list of all endpoint real user tests. All results are provided, oldest
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_test_results
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_results import RealUserEndpointTestResults
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_results_request import RealUserEndpointTestResultsRequest
-from thousandeyes_sdk.endpoint_test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -137,9 +151,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -150,18 +162,30 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     start_date = '2022-07-17T22:00:54Z' # datetime | Use with the `endDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`. (optional)
     end_date = '2022-07-18T22:00:54Z' # datetime | Defaults to current time the request is made. Use with the `startDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`. (optional)
     cursor = 'cursor_example' # str | (Optional) Opaque cursor used for pagination. Clients should use `next` value from `_links` instead of this parameter. (optional)
-    real_user_endpoint_test_results_request = thousandeyes_sdk.endpoint_test_results.RealUserEndpointTestResultsRequest() # RealUserEndpointTestResultsRequest |  (optional)
+    # Example with only the required properties of RealUserEndpointTestResultsRequest; replace the values, including any <placeholders>, with your own
+    real_user_endpoint_test_results_request = thousandeyes_sdk.endpoint_test_results.RealUserEndpointTestResultsRequest.from_json(r'''{ }''') # RealUserEndpointTestResultsRequest |  (optional)
 
     try:
         # List endpoint real user tests
         api_response = api_instance.filter_real_user_tests_results(aid=aid, window=window, start_date=start_date, end_date=end_date, cursor=cursor, real_user_endpoint_test_results_request=real_user_endpoint_test_results_request)
         print("The response of RealUserEndpointTestResultsApi->filter_real_user_tests_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RealUserEndpointTestResultsApi->filter_real_user_tests_results: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`filter_real_user_tests_results` returns a single page. To iterate over the items on every page, call
+`filter_real_user_tests_results_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.filter_real_user_tests_results_paginated(aid=aid, window=window, start_date=start_date, end_date=end_date, real_user_endpoint_test_results_request=real_user_endpoint_test_results_request):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -215,10 +239,12 @@ Returns a list of all endpoint real user tests visited pages. Sessions from the 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_test_results
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_page_results import RealUserEndpointTestPageResults
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_result_request_filter import RealUserEndpointTestResultRequestFilter
-from thousandeyes_sdk.endpoint_test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -233,9 +259,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -246,18 +270,30 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     start_date = '2022-07-17T22:00:54Z' # datetime | Use with the `endDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`. (optional)
     end_date = '2022-07-18T22:00:54Z' # datetime | Defaults to current time the request is made. Use with the `startDate` parameter. Include the complete time (hours, minutes, and seconds) in UTC time zone, following the ISO 8601 date-time format. See the example for reference. Please note that this parameter can't be used with `window`. (optional)
     cursor = 'cursor_example' # str | (Optional) Opaque cursor used for pagination. Clients should use `next` value from `_links` instead of this parameter. (optional)
-    real_user_endpoint_test_result_request_filter = thousandeyes_sdk.endpoint_test_results.RealUserEndpointTestResultRequestFilter() # RealUserEndpointTestResultRequestFilter |  (optional)
+    # Example with only the required properties of RealUserEndpointTestResultRequestFilter; replace the values, including any <placeholders>, with your own
+    real_user_endpoint_test_result_request_filter = thousandeyes_sdk.endpoint_test_results.RealUserEndpointTestResultRequestFilter.from_json(r'''{ }''') # RealUserEndpointTestResultRequestFilter |  (optional)
 
     try:
         # List endpoint real user tests visited pages
         api_response = api_instance.filter_real_user_tests_visited_pages_results(aid=aid, window=window, start_date=start_date, end_date=end_date, cursor=cursor, real_user_endpoint_test_result_request_filter=real_user_endpoint_test_result_request_filter)
         print("The response of RealUserEndpointTestResultsApi->filter_real_user_tests_visited_pages_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RealUserEndpointTestResultsApi->filter_real_user_tests_visited_pages_results: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`filter_real_user_tests_visited_pages_results` returns a single page. To iterate over the items on every page, call
+`filter_real_user_tests_visited_pages_results_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.filter_real_user_tests_visited_pages_results_paginated(aid=aid, window=window, start_date=start_date, end_date=end_date, real_user_endpoint_test_result_request_filter=real_user_endpoint_test_result_request_filter):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -311,9 +347,11 @@ Returns details for endpoint real user test web page request. Provides complete 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_test_results
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_page_detail_result import RealUserEndpointTestPageDetailResult
-from thousandeyes_sdk.endpoint_test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -328,9 +366,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -345,7 +381,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_real_user_test_page_results(id, page_id, aid=aid)
         print("The response of RealUserEndpointTestResultsApi->get_real_user_test_page_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RealUserEndpointTestResultsApi->get_real_user_test_page_results: %s\n" % e)
 ```
 
@@ -399,9 +435,11 @@ Provides details for an endpoint real user test. Returns a results array contain
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_test_results
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_detail_results import RealUserEndpointTestDetailResults
-from thousandeyes_sdk.endpoint_test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -416,9 +454,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -432,7 +468,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_real_user_test_results(id, aid=aid)
         print("The response of RealUserEndpointTestResultsApi->get_real_user_test_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling RealUserEndpointTestResultsApi->get_real_user_test_results: %s\n" % e)
 ```
 

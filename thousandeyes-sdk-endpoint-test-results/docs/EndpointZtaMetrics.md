@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_zta_metrics import EndpointZtaMetrics
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointZtaMetrics that includes all required properties
 json = "{}"
 # create an instance of EndpointZtaMetrics from a JSON string
 endpoint_zta_metrics_instance = EndpointZtaMetrics.from_json(json)
 # print the JSON string representation of the object
-print(EndpointZtaMetrics.to_json())
+print(endpoint_zta_metrics_instance.to_json())
 
 # convert the object into a dict
 endpoint_zta_metrics_dict = endpoint_zta_metrics_instance.to_dict()

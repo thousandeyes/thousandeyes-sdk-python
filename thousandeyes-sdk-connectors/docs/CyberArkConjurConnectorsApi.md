@@ -25,9 +25,11 @@ Creates a new CyberArk Conjur connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.conjur_connector import ConjurConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,24 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.CyberArkConjurConnectorsApi(api_client)
-    conjur_connector = thousandeyes_sdk.connectors.ConjurConnector() # ConjurConnector | 
+    # Example with only the required properties of ConjurConnector; replace the values, including any <placeholders>, with your own
+    conjur_connector = thousandeyes_sdk.connectors.ConjurConnector.from_json(r'''{
+  "type" : "generic",
+  "name" : "Cisco Slack",
+  "target" : "https://eval.conjur.org/secrets",
+  "account" : "My CyberArk Account",
+  "authentication" : {
+    "hostId" : "host1",
+    "apiKey" : "abc123",
+    "type" : "basic"
+  }
+}''') # ConjurConnector | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -58,7 +69,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_conjur_connector(conjur_connector, aid=aid)
         print("The response of CyberArkConjurConnectorsApi->create_conjur_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CyberArkConjurConnectorsApi->create_conjur_connector: %s\n" % e)
 ```
 
@@ -110,8 +121,10 @@ Deleted the CyberArk Conjur connector specified by ID. Note: This operation may 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -126,9 +139,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -141,7 +152,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete a Conjur connector
         api_instance.delete_conjur_connector(id, confirm_disabled_objects, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CyberArkConjurConnectorsApi->delete_conjur_connector: %s\n" % e)
 ```
 
@@ -194,9 +205,11 @@ Retrieves details of a CyberArk Conjur connector by its ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.conjur_connector import ConjurConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -211,9 +224,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -227,7 +238,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_conjur_connector(id, aid=aid)
         print("The response of CyberArkConjurConnectorsApi->get_conjur_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CyberArkConjurConnectorsApi->get_conjur_connector: %s\n" % e)
 ```
 
@@ -279,9 +290,11 @@ Returns a list of operation IDs assigned to a CyberArk Conjur connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.assignments import Assignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -296,9 +309,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -312,7 +323,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_conjur_connector_operations(id, aid=aid)
         print("The response of CyberArkConjurConnectorsApi->get_conjur_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CyberArkConjurConnectorsApi->get_conjur_connector_operations: %s\n" % e)
 ```
 
@@ -364,9 +375,11 @@ Returns a list of CyberArk Conjur connectors in the specified account group. If 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.conjur_connectors import ConjurConnectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -381,9 +394,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -396,7 +407,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_conjur_connectors(aid=aid)
         print("The response of CyberArkConjurConnectorsApi->get_conjur_connectors:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CyberArkConjurConnectorsApi->get_conjur_connectors: %s\n" % e)
 ```
 
@@ -447,9 +458,11 @@ Assigns operations to a CyberArk Conjur connector. This replaces any existing as
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.assignments import Assignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -464,9 +477,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -482,7 +493,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.set_conjur_connector_operations(id, confirm_disabled_objects, request_body, aid=aid)
         print("The response of CyberArkConjurConnectorsApi->set_conjur_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CyberArkConjurConnectorsApi->set_conjur_connector_operations: %s\n" % e)
 ```
 
@@ -495,7 +506,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| The connector ID. | 
  **confirm_disabled_objects** | **bool**| Confirmation to disable affected objects (for example, tests) for Conjur connectors. | [default to False]
- **request_body** | [**List[str]**](str.md)| List of operation IDs to assign to the connector. | 
+ **request_body** | **List[str]**| List of operation IDs to assign to the connector. | 
  **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] 
 
 ### Return type
@@ -536,9 +547,11 @@ Updates the CyberArk Conjur connector specified by ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.conjur_connector import ConjurConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -553,16 +566,25 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.CyberArkConjurConnectorsApi(api_client)
     id = 'cb1b8033-ea2d-4e9b-a920-fe87850693cf' # str | The connector ID.
-    conjur_connector = thousandeyes_sdk.connectors.ConjurConnector() # ConjurConnector | 
+    # Example with only the required properties of ConjurConnector; replace the values, including any <placeholders>, with your own
+    conjur_connector = thousandeyes_sdk.connectors.ConjurConnector.from_json(r'''{
+  "type" : "generic",
+  "name" : "Cisco Slack",
+  "target" : "https://eval.conjur.org/secrets",
+  "account" : "My CyberArk Account",
+  "authentication" : {
+    "hostId" : "host1",
+    "apiKey" : "abc123",
+    "type" : "basic"
+  }
+}''') # ConjurConnector | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -570,7 +592,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_conjur_connector(id, conjur_connector, aid=aid)
         print("The response of CyberArkConjurConnectorsApi->update_conjur_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CyberArkConjurConnectorsApi->update_conjur_connector: %s\n" % e)
 ```
 

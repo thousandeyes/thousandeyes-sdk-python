@@ -24,12 +24,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.agent_response import AgentResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentResponse that includes all required properties
 json = "{}"
 # create an instance of AgentResponse from a JSON string
 agent_response_instance = AgentResponse.from_json(json)
 # print the JSON string representation of the object
-print(AgentResponse.to_json())
+print(agent_response_instance.to_json())
 
 # convert the object into a dict
 agent_response_dict = agent_response_instance.to_dict()

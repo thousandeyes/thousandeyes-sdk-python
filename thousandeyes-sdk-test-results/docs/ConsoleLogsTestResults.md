@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.console_logs_test_results import ConsoleLogsTestResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for ConsoleLogsTestResults that includes all required properties
 json = "{}"
 # create an instance of ConsoleLogsTestResults from a JSON string
 console_logs_test_results_instance = ConsoleLogsTestResults.from_json(json)
 # print the JSON string representation of the object
-print(ConsoleLogsTestResults.to_json())
+print(console_logs_test_results_instance.to_json())
 
 # convert the object into a dict
 console_logs_test_results_dict = console_logs_test_results_instance.to_dict()

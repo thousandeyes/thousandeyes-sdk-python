@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.alert_meta import AlertMeta
 
-# TODO update the JSON string below
+# Replace with a JSON object for AlertMeta that includes all required properties
 json = "{}"
 # create an instance of AlertMeta from a JSON string
 alert_meta_instance = AlertMeta.from_json(json)
 # print the JSON string representation of the object
-print(AlertMeta.to_json())
+print(alert_meta_instance.to_json())
 
 # convert the object into a dict
 alert_meta_dict = alert_meta_instance.to_dict()

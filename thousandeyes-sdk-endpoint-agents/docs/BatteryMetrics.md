@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.battery_metrics import BatteryMetrics
 
-# TODO update the JSON string below
+# Replace with a JSON object for BatteryMetrics that includes all required properties
 json = "{}"
 # create an instance of BatteryMetrics from a JSON string
 battery_metrics_instance = BatteryMetrics.from_json(json)
 # print the JSON string representation of the object
-print(BatteryMetrics.to_json())
+print(battery_metrics_instance.to_json())
 
 # convert the object into a dict
 battery_metrics_dict = battery_metrics_instance.to_dict()

@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.interface_profile import InterfaceProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for InterfaceProfile that includes all required properties
 json = "{}"
 # create an instance of InterfaceProfile from a JSON string
 interface_profile_instance = InterfaceProfile.from_json(json)
 # print the JSON string representation of the object
-print(InterfaceProfile.to_json())
+print(interface_profile_instance.to_json())
 
 # convert the object into a dict
 interface_profile_dict = interface_profile_instance.to_dict()

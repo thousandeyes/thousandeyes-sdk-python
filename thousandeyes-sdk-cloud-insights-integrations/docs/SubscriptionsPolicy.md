@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.cloud_insights_integrations.models.subscriptions_policy import SubscriptionsPolicy
 
-# TODO update the JSON string below
+# Replace with a JSON object for SubscriptionsPolicy that includes all required properties
 json = "{}"
 # create an instance of SubscriptionsPolicy from a JSON string
 subscriptions_policy_instance = SubscriptionsPolicy.from_json(json)
 # print the JSON string representation of the object
-print(SubscriptionsPolicy.to_json())
+print(subscriptions_policy_instance.to_json())
 
 # convert the object into a dict
 subscriptions_policy_dict = subscriptions_policy_instance.to_dict()

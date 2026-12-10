@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.role_request_body import RoleRequestBody
 
-# TODO update the JSON string below
+# Replace with a JSON object for RoleRequestBody that includes all required properties
 json = "{}"
 # create an instance of RoleRequestBody from a JSON string
 role_request_body_instance = RoleRequestBody.from_json(json)
 # print the JSON string representation of the object
-print(RoleRequestBody.to_json())
+print(role_request_body_instance.to_json())
 
 # convert the object into a dict
 role_request_body_dict = role_request_body_instance.to_dict()

@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.dynamic_endpoint_tests_data_search_filter import DynamicEndpointTestsDataSearchFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for DynamicEndpointTestsDataSearchFilter that includes all required properties
 json = "{}"
 # create an instance of DynamicEndpointTestsDataSearchFilter from a JSON string
 dynamic_endpoint_tests_data_search_filter_instance = DynamicEndpointTestsDataSearchFilter.from_json(json)
 # print the JSON string representation of the object
-print(DynamicEndpointTestsDataSearchFilter.to_json())
+print(dynamic_endpoint_tests_data_search_filter_instance.to_json())
 
 # convert the object into a dict
 dynamic_endpoint_tests_data_search_filter_dict = dynamic_endpoint_tests_data_search_filter_instance.to_dict()

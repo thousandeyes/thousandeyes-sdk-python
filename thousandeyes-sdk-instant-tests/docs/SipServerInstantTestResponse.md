@@ -44,12 +44,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.sip_server_instant_test_response import SipServerInstantTestResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for SipServerInstantTestResponse that includes all required properties
 json = "{}"
 # create an instance of SipServerInstantTestResponse from a JSON string
 sip_server_instant_test_response_instance = SipServerInstantTestResponse.from_json(json)
 # print the JSON string representation of the object
-print(SipServerInstantTestResponse.to_json())
+print(sip_server_instant_test_response_instance.to_json())
 
 # convert the object into a dict
 sip_server_instant_test_response_dict = sip_server_instant_test_response_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.agent_transfer import AgentTransfer
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentTransfer that includes all required properties
 json = "{}"
 # create an instance of AgentTransfer from a JSON string
 agent_transfer_instance = AgentTransfer.from_json(json)
 # print the JSON string representation of the object
-print(AgentTransfer.to_json())
+print(agent_transfer_instance.to_json())
 
 # convert the object into a dict
 agent_transfer_dict = agent_transfer_instance.to_dict()

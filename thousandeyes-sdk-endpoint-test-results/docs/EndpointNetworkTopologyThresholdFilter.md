@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_network_topology_threshold_filter import EndpointNetworkTopologyThresholdFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointNetworkTopologyThresholdFilter that includes all required properties
 json = "{}"
 # create an instance of EndpointNetworkTopologyThresholdFilter from a JSON string
 endpoint_network_topology_threshold_filter_instance = EndpointNetworkTopologyThresholdFilter.from_json(json)
 # print the JSON string representation of the object
-print(EndpointNetworkTopologyThresholdFilter.to_json())
+print(endpoint_network_topology_threshold_filter_instance.to_json())
 
 # convert the object into a dict
 endpoint_network_topology_threshold_filter_dict = endpoint_network_topology_threshold_filter_instance.to_dict()

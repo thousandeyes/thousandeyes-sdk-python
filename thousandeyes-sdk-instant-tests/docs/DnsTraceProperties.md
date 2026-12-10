@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.dns_trace_properties import DnsTraceProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsTraceProperties that includes all required properties
 json = "{}"
 # create an instance of DnsTraceProperties from a JSON string
 dns_trace_properties_instance = DnsTraceProperties.from_json(json)
 # print the JSON string representation of the object
-print(DnsTraceProperties.to_json())
+print(dns_trace_properties_instance.to_json())
 
 # convert the object into a dict
 dns_trace_properties_dict = dns_trace_properties_instance.to_dict()

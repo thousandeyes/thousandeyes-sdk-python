@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.cloud_insights_integrations.models.azure_monitoring_integrations import AzureMonitoringIntegrations
 
-# TODO update the JSON string below
+# Replace with a JSON object for AzureMonitoringIntegrations that includes all required properties
 json = "{}"
 # create an instance of AzureMonitoringIntegrations from a JSON string
 azure_monitoring_integrations_instance = AzureMonitoringIntegrations.from_json(json)
 # print the JSON string representation of the object
-print(AzureMonitoringIntegrations.to_json())
+print(azure_monitoring_integrations_instance.to_json())
 
 # convert the object into a dict
 azure_monitoring_integrations_dict = azure_monitoring_integrations_instance.to_dict()

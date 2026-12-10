@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.traceroute_hop import TracerouteHop
 
-# TODO update the JSON string below
+# Replace with a JSON object for TracerouteHop that includes all required properties
 json = "{}"
 # create an instance of TracerouteHop from a JSON string
 traceroute_hop_instance = TracerouteHop.from_json(json)
 # print the JSON string representation of the object
-print(TracerouteHop.to_json())
+print(traceroute_hop_instance.to_json())
 
 # convert the object into a dict
 traceroute_hop_dict = traceroute_hop_instance.to_dict()

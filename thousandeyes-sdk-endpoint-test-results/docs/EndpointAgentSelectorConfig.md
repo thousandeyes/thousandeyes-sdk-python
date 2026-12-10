@@ -2,27 +2,32 @@
 
 Agents selection object based on agentSelectorType.
 
-## Properties
+## Composed model
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
-**agent_selector_type** | **str** |  | 
-**max_machines** | **int** | Maximum number of agents which can execute the test. | [optional] [default to 25]
-**agents** | **List[str]** | List of endpoint agent IDs (obtained from &#x60;/endpoint/agents&#x60; endpoint). Required when &#x60;agentSelectorType&#x60; is set to &#x60;specific-agent&#x60;. | [optional] 
-**endpoint_agent_labels** | **List[str]** | Deprecated. Use &#x60;tagIds&#x60; instead.  List of endpoint agent label IDs (obtained from &#x60;/endpoint/labels&#x60; endpoint), required when &#x60;agentSelectorType&#x60; is set to &#x60;agent-labels&#x60;.  | [optional] 
-**tag_ids** | **List[str]** | List of tag IDs (obtained from &#x60;/tags&#x60; endpoint). | [optional] 
+`EndpointAgentSelectorConfig` is one of the following types. The value is stored in its `actual_instance` attribute.
+
+- [EndpointAllAgentsSelectorConfig](EndpointAllAgentsSelectorConfig.md)
+- [EndpointSpecificAgentsSelectorConfig](EndpointSpecificAgentsSelectorConfig.md)
+- [EndpointAgentLabelsSelectorConfig](EndpointAgentLabelsSelectorConfig.md)
+- [EndpointAgentTagsSelectorConfig](EndpointAgentTagsSelectorConfig.md)
+
+The `agentSelectorType` property determines which type is used.
 
 ## Example
 
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_agent_selector_config import EndpointAgentSelectorConfig
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentSelectorConfig that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentSelectorConfig from a JSON string
 endpoint_agent_selector_config_instance = EndpointAgentSelectorConfig.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentSelectorConfig.to_json())
+print(endpoint_agent_selector_config_instance.to_json())
+# the deserialized value is an instance of one of the types listed above
+print(type(endpoint_agent_selector_config_instance.actual_instance).__name__)
+# wrap an instance of one of the types listed above
+endpoint_agent_selector_config_wrapped = EndpointAgentSelectorConfig(actual_instance=endpoint_agent_selector_config_instance.actual_instance)
 
 # convert the object into a dict
 endpoint_agent_selector_config_dict = endpoint_agent_selector_config_instance.to_dict()

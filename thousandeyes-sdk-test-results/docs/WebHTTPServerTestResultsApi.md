@@ -19,10 +19,12 @@ Returns results for requests made over HTTP. Components include DNS, Connect, Wa
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.test_results
 from thousandeyes_sdk.test_results.models.expand import Expand
 from thousandeyes_sdk.test_results.models.http_test_results import HttpTestResults
-from thousandeyes_sdk.test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -37,9 +39,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -58,11 +58,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_test_http_server_results(test_id, aid=aid, window=window, start_date=start_date, end_date=end_date, cursor=cursor, expand=expand)
         print("The response of WebHTTPServerTestResultsApi->get_test_http_server_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling WebHTTPServerTestResultsApi->get_test_http_server_results: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_test_http_server_results` returns a single page. To iterate over the items on every page, call
+`get_test_http_server_results_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_test_http_server_results_paginated(test_id=test_id, aid=aid, window=window, start_date=start_date, end_date=end_date, expand=expand):
+        pprint(item)
+```
 
 ### Parameters
 

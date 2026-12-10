@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.gateway_event_grouping import GatewayEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for GatewayEventGrouping that includes all required properties
 json = "{}"
 # create an instance of GatewayEventGrouping from a JSON string
 gateway_event_grouping_instance = GatewayEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(GatewayEventGrouping.to_json())
+print(gateway_event_grouping_instance.to_json())
 
 # convert the object into a dict
 gateway_event_grouping_dict = gateway_event_grouping_instance.to_dict()

@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.quotas_assign_response import QuotasAssignResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for QuotasAssignResponse that includes all required properties
 json = "{}"
 # create an instance of QuotasAssignResponse from a JSON string
 quotas_assign_response_instance = QuotasAssignResponse.from_json(json)
 # print the JSON string representation of the object
-print(QuotasAssignResponse.to_json())
+print(quotas_assign_response_instance.to_json())
 
 # convert the object into a dict
 quotas_assign_response_dict = quotas_assign_response_instance.to_dict()

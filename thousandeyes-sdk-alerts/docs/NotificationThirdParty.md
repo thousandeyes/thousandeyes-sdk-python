@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.notification_third_party import NotificationThirdParty
 
-# TODO update the JSON string below
+# Replace with a JSON object for NotificationThirdParty that includes all required properties
 json = "{}"
 # create an instance of NotificationThirdParty from a JSON string
 notification_third_party_instance = NotificationThirdParty.from_json(json)
 # print the JSON string representation of the object
-print(NotificationThirdParty.to_json())
+print(notification_third_party_instance.to_json())
 
 # convert the object into a dict
 notification_third_party_dict = notification_third_party_instance.to_dict()

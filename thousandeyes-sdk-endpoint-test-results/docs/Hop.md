@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.hop import Hop
 
-# TODO update the JSON string below
+# Replace with a JSON object for Hop that includes all required properties
 json = "{}"
 # create an instance of Hop from a JSON string
 hop_instance = Hop.from_json(json)
 # print the JSON string representation of the object
-print(Hop.to_json())
+print(hop_instance.to_json())
 
 # convert the object into a dict
 hop_dict = hop_instance.to_dict()

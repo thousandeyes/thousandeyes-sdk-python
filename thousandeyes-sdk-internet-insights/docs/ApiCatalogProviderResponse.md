@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.api_catalog_provider_response import ApiCatalogProviderResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiCatalogProviderResponse that includes all required properties
 json = "{}"
 # create an instance of ApiCatalogProviderResponse from a JSON string
 api_catalog_provider_response_instance = ApiCatalogProviderResponse.from_json(json)
 # print the JSON string representation of the object
-print(ApiCatalogProviderResponse.to_json())
+print(api_catalog_provider_response_instance.to_json())
 
 # convert the object into a dict
 api_catalog_provider_response_dict = api_catalog_provider_response_instance.to_dict()

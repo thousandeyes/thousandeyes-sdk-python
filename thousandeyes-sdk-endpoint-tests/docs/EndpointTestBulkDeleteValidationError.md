@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.endpoint_test_bulk_delete_validation_error import EndpointTestBulkDeleteValidationError
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointTestBulkDeleteValidationError that includes all required properties
 json = "{}"
 # create an instance of EndpointTestBulkDeleteValidationError from a JSON string
 endpoint_test_bulk_delete_validation_error_instance = EndpointTestBulkDeleteValidationError.from_json(json)
 # print the JSON string representation of the object
-print(EndpointTestBulkDeleteValidationError.to_json())
+print(endpoint_test_bulk_delete_validation_error_instance.to_json())
 
 # convert the object into a dict
 endpoint_test_bulk_delete_validation_error_dict = endpoint_test_bulk_delete_validation_error_instance.to_dict()

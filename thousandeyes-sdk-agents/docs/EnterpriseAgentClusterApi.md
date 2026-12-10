@@ -20,11 +20,13 @@ Assigns agents to an Enterprise Agent cluster. If the agent specified by `agentI
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_cluster_assign_request import AgentClusterAssignRequest
 from thousandeyes_sdk.agents.models.agent_details import AgentDetails
 from thousandeyes_sdk.agents.models.agent_details_expand import AgentDetailsExpand
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -39,16 +41,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.agents.EnterpriseAgentClusterApi(api_client)
     agent_id = '281474976710706' # str | Unique ID for the Enterprise Agent cluster to add new agents to.
-    agent_cluster_assign_request = thousandeyes_sdk.agents.AgentClusterAssignRequest() # AgentClusterAssignRequest | 
+    # Example with only the required properties of AgentClusterAssignRequest; replace the values, including any <placeholders>, with your own
+    agent_cluster_assign_request = thousandeyes_sdk.agents.AgentClusterAssignRequest.from_json(r'''{ }''') # AgentClusterAssignRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["cluster-member"] # List[AgentDetailsExpand] | Optional parameter, off by default. Indicates which agent sub-resource to expand. For example, if you wish to expand the `clusterMembers` sub-resource, pass the `?expand=cluster-member` query. (optional)
 
@@ -57,7 +58,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.assign_agent_to_cluster(agent_id, agent_cluster_assign_request, aid=aid, expand=expand)
         print("The response of EnterpriseAgentClusterApi->assign_agent_to_cluster:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EnterpriseAgentClusterApi->assign_agent_to_cluster: %s\n" % e)
 ```
 
@@ -114,11 +115,13 @@ Converts a cluster with a single or multiple Enterprise Agent members back to a 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_cluster_unassign_request import AgentClusterUnassignRequest
 from thousandeyes_sdk.agents.models.agent_details_expand import AgentDetailsExpand
 from thousandeyes_sdk.agents.models.cloud_enterprise_agents import CloudEnterpriseAgents
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -133,16 +136,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.agents.EnterpriseAgentClusterApi(api_client)
     agent_id = '281474976710706' # str | Unique ID for the Enterprise Agent cluster to remove agents from.
-    agent_cluster_unassign_request = thousandeyes_sdk.agents.AgentClusterUnassignRequest() # AgentClusterUnassignRequest | 
+    # Example with only the required properties of AgentClusterUnassignRequest; replace the values, including any <placeholders>, with your own
+    agent_cluster_unassign_request = thousandeyes_sdk.agents.AgentClusterUnassignRequest.from_json(r'''{ }''') # AgentClusterUnassignRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["cluster-member"] # List[AgentDetailsExpand] | Optional parameter, off by default. Indicates which agent sub-resource to expand. For example, if you wish to expand the `clusterMembers` sub-resource, pass the `?expand=cluster-member` query. (optional)
 
@@ -151,7 +153,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.unassign_agent_from_cluster(agent_id, agent_cluster_unassign_request, aid=aid, expand=expand)
         print("The response of EnterpriseAgentClusterApi->unassign_agent_from_cluster:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EnterpriseAgentClusterApi->unassign_agent_from_cluster: %s\n" % e)
 ```
 

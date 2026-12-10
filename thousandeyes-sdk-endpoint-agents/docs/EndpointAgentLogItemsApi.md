@@ -19,9 +19,11 @@ Returns paginated logs for an endpoint agent within the requested time range.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_agents
 from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_log_items_response import EndpointAgentLogItemsResponse
-from thousandeyes_sdk.endpoint_agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -36,9 +38,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -57,11 +57,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_endpoint_agent_log_items(agent_id, aid=aid, max=max, cursor=cursor, window=window, start_date=start_date, end_date=end_date)
         print("The response of EndpointAgentLogItemsApi->get_endpoint_agent_log_items:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentLogItemsApi->get_endpoint_agent_log_items: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_endpoint_agent_log_items` returns a single page. To iterate over the items on every page, call
+`get_endpoint_agent_log_items_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_endpoint_agent_log_items_paginated(agent_id=agent_id, aid=aid, max=max, window=window, start_date=start_date, end_date=end_date):
+        pprint(item)
+```
 
 ### Parameters
 

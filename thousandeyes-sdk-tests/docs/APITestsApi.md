@@ -23,11 +23,13 @@ Creates a new API test. This method requires Account Admin permissions.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.api_test_request import ApiTestRequest
 from thousandeyes_sdk.tests.models.api_test_response import ApiTestResponse
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,24 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.APITestsApi(api_client)
-    api_test_request = thousandeyes_sdk.tests.ApiTestRequest() # ApiTestRequest | 
+    # Example with only the required properties of ApiTestRequest; replace the values, including any <placeholders>, with your own
+    api_test_request = thousandeyes_sdk.tests.ApiTestRequest.from_json(r'''{
+  "interval" : 60,
+  "requests" : [ {
+    "name" : "Step 1",
+    "url" : "https://api.thousandeyes.com/v7/status"
+  } ],
+  "url" : "www.thousandeyes.com",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # ApiTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -59,7 +70,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_api_test(api_test_request, aid=aid, expand=expand)
         print("The response of APITestsApi->create_api_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling APITestsApi->create_api_test: %s\n" % e)
 ```
 
@@ -115,8 +126,10 @@ Deletes the specified API test. This method requires write permissions.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -131,9 +144,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -145,7 +156,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete API test
         api_instance.delete_api_test(test_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling APITestsApi->delete_api_test: %s\n" % e)
 ```
 
@@ -199,10 +210,12 @@ Returns details for a API test configuration. Please use `expand` parameter to a
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.api_test_response import ApiTestResponse
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -217,9 +230,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -235,7 +246,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_api_test(test_id, aid=aid, version_id=version_id, expand=expand)
         print("The response of APITestsApi->get_api_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling APITestsApi->get_api_test: %s\n" % e)
 ```
 
@@ -291,9 +302,11 @@ Returns a list of all API tests and saved events.  **Note**: **Saved Events** ar
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.api_tests import ApiTests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -308,9 +321,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -323,7 +334,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_api_tests(aid=aid)
         print("The response of APITestsApi->get_api_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling APITestsApi->get_api_tests: %s\n" % e)
 ```
 
@@ -376,11 +387,13 @@ Updates an API test. Shared tests have limited updating capabilities. Only accou
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.api_test_request import ApiTestRequest
 from thousandeyes_sdk.tests.models.api_test_response import ApiTestResponse
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -395,16 +408,25 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.APITestsApi(api_client)
     test_id = '202701' # str | Test ID
-    api_test_request = thousandeyes_sdk.tests.ApiTestRequest() # ApiTestRequest | 
+    # Example with only the required properties of ApiTestRequest; replace the values, including any <placeholders>, with your own
+    api_test_request = thousandeyes_sdk.tests.ApiTestRequest.from_json(r'''{
+  "interval" : 60,
+  "requests" : [ {
+    "name" : "Step 1",
+    "url" : "https://api.thousandeyes.com/v7/status"
+  } ],
+  "url" : "www.thousandeyes.com",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # ApiTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -413,7 +435,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_api_test(test_id, api_test_request, aid=aid, expand=expand)
         print("The response of APITestsApi->update_api_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling APITestsApi->update_api_test: %s\n" % e)
 ```
 

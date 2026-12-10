@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.dns_sec_properties import DnsSecProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsSecProperties that includes all required properties
 json = "{}"
 # create an instance of DnsSecProperties from a JSON string
 dns_sec_properties_instance = DnsSecProperties.from_json(json)
 # print the JSON string representation of the object
-print(DnsSecProperties.to_json())
+print(dns_sec_properties_instance.to_json())
 
 # convert the object into a dict
 dns_sec_properties_dict = dns_sec_properties_instance.to_dict()

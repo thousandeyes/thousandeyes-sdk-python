@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.test_agent import TestAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestAgent that includes all required properties
 json = "{}"
 # create an instance of TestAgent from a JSON string
 test_agent_instance = TestAgent.from_json(json)
 # print the JSON string representation of the object
-print(TestAgent.to_json())
+print(test_agent_instance.to_json())
 
 # convert the object into a dict
 test_agent_dict = test_agent_instance.to_dict()

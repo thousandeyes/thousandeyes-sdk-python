@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.credentials.models.credentials import Credentials
 
-# TODO update the JSON string below
+# Replace with a JSON object for Credentials that includes all required properties
 json = "{}"
 # create an instance of Credentials from a JSON string
 credentials_instance = Credentials.from_json(json)
 # print the JSON string representation of the object
-print(Credentials.to_json())
+print(credentials_instance.to_json())
 
 # convert the object into a dict
 credentials_dict = credentials_instance.to_dict()

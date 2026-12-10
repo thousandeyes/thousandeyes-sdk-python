@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_widget_measure import ApiWidgetMeasure
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiWidgetMeasure that includes all required properties
 json = "{}"
 # create an instance of ApiWidgetMeasure from a JSON string
 api_widget_measure_instance = ApiWidgetMeasure.from_json(json)
 # print the JSON string representation of the object
-print(ApiWidgetMeasure.to_json())
+print(api_widget_measure_instance.to_json())
 
 # convert the object into a dict
 api_widget_measure_dict = api_widget_measure_instance.to_dict()

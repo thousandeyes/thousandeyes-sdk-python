@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.base_request import BaseRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for BaseRequest that includes all required properties
 json = "{}"
 # create an instance of BaseRequest from a JSON string
 base_request_instance = BaseRequest.from_json(json)
 # print the JSON string representation of the object
-print(BaseRequest.to_json())
+print(base_request_instance.to_json())
 
 # convert the object into a dict
 base_request_dict = base_request_instance.to_dict()

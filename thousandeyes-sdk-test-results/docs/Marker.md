@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.marker import Marker
 
-# TODO update the JSON string below
+# Replace with a JSON object for Marker that includes all required properties
 json = "{}"
 # create an instance of Marker from a JSON string
 marker_instance = Marker.from_json(json)
 # print the JSON string representation of the object
-print(Marker.to_json())
+print(marker_instance.to_json())
 
 # convert the object into a dict
 marker_dict = marker_instance.to_dict()

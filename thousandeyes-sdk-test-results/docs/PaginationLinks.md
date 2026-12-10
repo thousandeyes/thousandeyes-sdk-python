@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.pagination_links import PaginationLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for PaginationLinks that includes all required properties
 json = "{}"
 # create an instance of PaginationLinks from a JSON string
 pagination_links_instance = PaginationLinks.from_json(json)
 # print the JSON string representation of the object
-print(PaginationLinks.to_json())
+print(pagination_links_instance.to_json())
 
 # convert the object into a dict
 pagination_links_dict = pagination_links_instance.to_dict()

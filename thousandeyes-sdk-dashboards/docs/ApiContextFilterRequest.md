@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_context_filter_request import ApiContextFilterRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiContextFilterRequest that includes all required properties
 json = "{}"
 # create an instance of ApiContextFilterRequest from a JSON string
 api_context_filter_request_instance = ApiContextFilterRequest.from_json(json)
 # print the JSON string representation of the object
-print(ApiContextFilterRequest.to_json())
+print(api_context_filter_request_instance.to_json())
 
 # convert the object into a dict
 api_context_filter_request_dict = api_context_filter_request_instance.to_dict()

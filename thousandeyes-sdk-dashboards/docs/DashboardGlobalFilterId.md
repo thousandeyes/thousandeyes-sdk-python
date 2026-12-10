@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_global_filter_id import DashboardGlobalFilterId
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardGlobalFilterId that includes all required properties
 json = "{}"
 # create an instance of DashboardGlobalFilterId from a JSON string
 dashboard_global_filter_id_instance = DashboardGlobalFilterId.from_json(json)
 # print the JSON string representation of the object
-print(DashboardGlobalFilterId.to_json())
+print(dashboard_global_filter_id_instance.to_json())
 
 # convert the object into a dict
 dashboard_global_filter_id_dict = dashboard_global_filter_id_instance.to_dict()

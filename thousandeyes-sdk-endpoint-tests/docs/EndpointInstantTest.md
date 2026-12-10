@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.endpoint_instant_test import EndpointInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointInstantTest that includes all required properties
 json = "{}"
 # create an instance of EndpointInstantTest from a JSON string
 endpoint_instant_test_instance = EndpointInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(EndpointInstantTest.to_json())
+print(endpoint_instant_test_instance.to_json())
 
 # convert the object into a dict
 endpoint_instant_test_dict = endpoint_instant_test_instance.to_dict()

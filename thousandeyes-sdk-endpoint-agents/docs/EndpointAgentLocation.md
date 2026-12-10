@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_location import EndpointAgentLocation
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentLocation that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentLocation from a JSON string
 endpoint_agent_location_instance = EndpointAgentLocation.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentLocation.to_json())
+print(endpoint_agent_location_instance.to_json())
 
 # convert the object into a dict
 endpoint_agent_location_dict = endpoint_agent_location_instance.to_dict()

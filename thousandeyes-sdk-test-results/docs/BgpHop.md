@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.bgp_hop import BgpHop
 
-# TODO update the JSON string below
+# Replace with a JSON object for BgpHop that includes all required properties
 json = "{}"
 # create an instance of BgpHop from a JSON string
 bgp_hop_instance = BgpHop.from_json(json)
 # print the JSON string representation of the object
-print(BgpHop.to_json())
+print(bgp_hop_instance.to_json())
 
 # convert the object into a dict
 bgp_hop_dict = bgp_hop_instance.to_dict()

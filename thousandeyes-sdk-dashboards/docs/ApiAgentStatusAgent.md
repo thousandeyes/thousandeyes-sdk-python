@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_agent_status_agent import ApiAgentStatusAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiAgentStatusAgent that includes all required properties
 json = "{}"
 # create an instance of ApiAgentStatusAgent from a JSON string
 api_agent_status_agent_instance = ApiAgentStatusAgent.from_json(json)
 # print the JSON string representation of the object
-print(ApiAgentStatusAgent.to_json())
+print(api_agent_status_agent_instance.to_json())
 
 # convert the object into a dict
 api_agent_status_agent_dict = api_agent_status_agent_instance.to_dict()

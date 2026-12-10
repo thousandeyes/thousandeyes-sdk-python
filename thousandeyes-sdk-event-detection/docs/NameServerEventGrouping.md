@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.name_server_event_grouping import NameServerEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for NameServerEventGrouping that includes all required properties
 json = "{}"
 # create an instance of NameServerEventGrouping from a JSON string
 name_server_event_grouping_instance = NameServerEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(NameServerEventGrouping.to_json())
+print(name_server_event_grouping_instance.to_json())
 
 # convert the object into a dict
 name_server_event_grouping_dict = name_server_event_grouping_instance.to_dict()

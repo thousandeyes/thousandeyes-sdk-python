@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.scalable_widget import ScalableWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ScalableWidget that includes all required properties
 json = "{}"
 # create an instance of ScalableWidget from a JSON string
 scalable_widget_instance = ScalableWidget.from_json(json)
 # print the JSON string representation of the object
-print(ScalableWidget.to_json())
+print(scalable_widget_instance.to_json())
 
 # convert the object into a dict
 scalable_widget_dict = scalable_widget_instance.to_dict()

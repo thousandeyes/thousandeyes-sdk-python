@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_cron_spec_base_not import DashboardScheduleCronSpecBaseNot
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardScheduleCronSpecBaseNot that includes all required properties
 json = "{}"
 # create an instance of DashboardScheduleCronSpecBaseNot from a JSON string
 dashboard_schedule_cron_spec_base_not_instance = DashboardScheduleCronSpecBaseNot.from_json(json)
 # print the JSON string representation of the object
-print(DashboardScheduleCronSpecBaseNot.to_json())
+print(dashboard_schedule_cron_spec_base_not_instance.to_json())
 
 # convert the object into a dict
 dashboard_schedule_cron_spec_base_not_dict = dashboard_schedule_cron_spec_base_not_instance.to_dict()

@@ -48,12 +48,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.agent_to_server_test_response import AgentToServerTestResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentToServerTestResponse that includes all required properties
 json = "{}"
 # create an instance of AgentToServerTestResponse from a JSON string
 agent_to_server_test_response_instance = AgentToServerTestResponse.from_json(json)
 # print the JSON string representation of the object
-print(AgentToServerTestResponse.to_json())
+print(agent_to_server_test_response_instance.to_json())
 
 # convert the object into a dict
 agent_to_server_test_response_dict = agent_to_server_test_response_instance.to_dict()

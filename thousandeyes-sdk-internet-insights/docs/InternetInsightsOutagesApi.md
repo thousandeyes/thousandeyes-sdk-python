@@ -21,10 +21,12 @@ Returns a list of network and application outages using a filter object. Advance
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.internet_insights
 from thousandeyes_sdk.internet_insights.models.api_outage_filter import ApiOutageFilter
 from thousandeyes_sdk.internet_insights.models.api_outages_response import ApiOutagesResponse
-from thousandeyes_sdk.internet_insights.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -39,15 +41,20 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.internet_insights.InternetInsightsOutagesApi(api_client)
-    api_outage_filter = thousandeyes_sdk.internet_insights.ApiOutageFilter() # ApiOutageFilter | 
+    api_outage_filter = thousandeyes_sdk.internet_insights.ApiOutageFilter.from_json(r'''{
+  "startDate" : "2022-03-01T01:30:00Z",
+  "endDate" : "2022-03-01T23:30:15Z",
+  "outageScope" : "all",
+  "providerName" : [ "Telia", "Amazon" ],
+  "interfaceNetwork" : [ "Telianet", "Cloudflare" ],
+  "applicationName" : [ "slack", "facebook" ]
+}''') # ApiOutageFilter | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -55,7 +62,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.filter_outages(api_outage_filter, aid=aid)
         print("The response of InternetInsightsOutagesApi->filter_outages:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling InternetInsightsOutagesApi->filter_outages: %s\n" % e)
 ```
 
@@ -110,9 +117,11 @@ Returns the details of an application outage.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.internet_insights
 from thousandeyes_sdk.internet_insights.models.api_application_outage_details import ApiApplicationOutageDetails
-from thousandeyes_sdk.internet_insights.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -127,9 +136,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -143,7 +150,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_app_outage(outage_id, aid=aid)
         print("The response of InternetInsightsOutagesApi->get_app_outage:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling InternetInsightsOutagesApi->get_app_outage: %s\n" % e)
 ```
 
@@ -198,9 +205,11 @@ Returns the details of a network outage.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.internet_insights
 from thousandeyes_sdk.internet_insights.models.api_network_outage_details import ApiNetworkOutageDetails
-from thousandeyes_sdk.internet_insights.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -215,9 +224,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -231,7 +238,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_network_outage(outage_id, aid=aid)
         print("The response of InternetInsightsOutagesApi->get_network_outage:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling InternetInsightsOutagesApi->get_network_outage: %s\n" % e)
 ```
 

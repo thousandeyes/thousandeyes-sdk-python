@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.network_proxy_profile import NetworkProxyProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkProxyProfile that includes all required properties
 json = "{}"
 # create an instance of NetworkProxyProfile from a JSON string
 network_proxy_profile_instance = NetworkProxyProfile.from_json(json)
 # print the JSON string representation of the object
-print(NetworkProxyProfile.to_json())
+print(network_proxy_profile_instance.to_json())
 
 # convert the object into a dict
 network_proxy_profile_dict = network_proxy_profile_instance.to_dict()

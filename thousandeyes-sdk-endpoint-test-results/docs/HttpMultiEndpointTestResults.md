@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.http_multi_endpoint_test_results import HttpMultiEndpointTestResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpMultiEndpointTestResults that includes all required properties
 json = "{}"
 # create an instance of HttpMultiEndpointTestResults from a JSON string
 http_multi_endpoint_test_results_instance = HttpMultiEndpointTestResults.from_json(json)
 # print the JSON string representation of the object
-print(HttpMultiEndpointTestResults.to_json())
+print(http_multi_endpoint_test_results_instance.to_json())
 
 # convert the object into a dict
 http_multi_endpoint_test_results_dict = http_multi_endpoint_test_results_instance.to_dict()

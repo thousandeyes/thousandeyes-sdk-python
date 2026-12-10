@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_labels.models.labels import Labels
 
-# TODO update the JSON string below
+# Replace with a JSON object for Labels that includes all required properties
 json = "{}"
 # create an instance of Labels from a JSON string
 labels_instance = Labels.from_json(json)
 # print the JSON string representation of the object
-print(Labels.to_json())
+print(labels_instance.to_json())
 
 # convert the object into a dict
 labels_dict = labels_instance.to_dict()

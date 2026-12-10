@@ -46,12 +46,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_ftp_server_test import UnexpandedFtpServerTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedFtpServerTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedFtpServerTest from a JSON string
 unexpanded_ftp_server_test_instance = UnexpandedFtpServerTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedFtpServerTest.to_json())
+print(unexpanded_ftp_server_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_ftp_server_test_dict = unexpanded_ftp_server_test_instance.to_dict()

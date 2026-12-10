@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_timeseries_widget_properties import ApiTimeseriesWidgetProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiTimeseriesWidgetProperties that includes all required properties
 json = "{}"
 # create an instance of ApiTimeseriesWidgetProperties from a JSON string
 api_timeseries_widget_properties_instance = ApiTimeseriesWidgetProperties.from_json(json)
 # print the JSON string representation of the object
-print(ApiTimeseriesWidgetProperties.to_json())
+print(api_timeseries_widget_properties_instance.to_json())
 
 # convert the object into a dict
 api_timeseries_widget_properties_dict = api_timeseries_widget_properties_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.api_tests import ApiTests
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiTests that includes all required properties
 json = "{}"
 # create an instance of ApiTests from a JSON string
 api_tests_instance = ApiTests.from_json(json)
 # print the JSON string representation of the object
-print(ApiTests.to_json())
+print(api_tests_instance.to_json())
 
 # convert the object into a dict
 api_tests_dict = api_tests_instance.to_dict()

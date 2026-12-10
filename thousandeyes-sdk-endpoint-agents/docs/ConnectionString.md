@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.connection_string import ConnectionString
 
-# TODO update the JSON string below
+# Replace with a JSON object for ConnectionString that includes all required properties
 json = "{}"
 # create an instance of ConnectionString from a JSON string
 connection_string_instance = ConnectionString.from_json(json)
 # print the JSON string representation of the object
-print(ConnectionString.to_json())
+print(connection_string_instance.to_json())
 
 # convert the object into a dict
 connection_string_dict = connection_string_instance.to_dict()

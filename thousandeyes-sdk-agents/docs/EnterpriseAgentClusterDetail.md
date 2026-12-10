@@ -44,12 +44,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.enterprise_agent_cluster_detail import EnterpriseAgentClusterDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for EnterpriseAgentClusterDetail that includes all required properties
 json = "{}"
 # create an instance of EnterpriseAgentClusterDetail from a JSON string
 enterprise_agent_cluster_detail_instance = EnterpriseAgentClusterDetail.from_json(json)
 # print the JSON string representation of the object
-print(EnterpriseAgentClusterDetail.to_json())
+print(enterprise_agent_cluster_detail_instance.to_json())
 
 # convert the object into a dict
 enterprise_agent_cluster_detail_dict = enterprise_agent_cluster_detail_instance.to_dict()

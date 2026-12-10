@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_default_timespan import ApiDefaultTimespan
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiDefaultTimespan that includes all required properties
 json = "{}"
 # create an instance of ApiDefaultTimespan from a JSON string
 api_default_timespan_instance = ApiDefaultTimespan.from_json(json)
 # print the JSON string representation of the object
-print(ApiDefaultTimespan.to_json())
+print(api_default_timespan_instance.to_json())
 
 # convert the object into a dict
 api_default_timespan_dict = api_default_timespan_instance.to_dict()

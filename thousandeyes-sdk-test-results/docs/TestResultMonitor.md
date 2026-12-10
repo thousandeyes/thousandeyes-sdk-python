@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.test_result_monitor import TestResultMonitor
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestResultMonitor that includes all required properties
 json = "{}"
 # create an instance of TestResultMonitor from a JSON string
 test_result_monitor_instance = TestResultMonitor.from_json(json)
 # print the JSON string representation of the object
-print(TestResultMonitor.to_json())
+print(test_result_monitor_instance.to_json())
 
 # convert the object into a dict
 test_result_monitor_dict = test_result_monitor_instance.to_dict()

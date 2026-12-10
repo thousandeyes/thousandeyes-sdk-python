@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.path_vis_hop import PathVisHop
 
-# TODO update the JSON string below
+# Replace with a JSON object for PathVisHop that includes all required properties
 json = "{}"
 # create an instance of PathVisHop from a JSON string
 path_vis_hop_instance = PathVisHop.from_json(json)
 # print the JSON string representation of the object
-print(PathVisHop.to_json())
+print(path_vis_hop_instance.to_json())
 
 # convert the object into a dict
 path_vis_hop_dict = path_vis_hop_instance.to_dict()

@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.proxy_event_grouping import ProxyEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for ProxyEventGrouping that includes all required properties
 json = "{}"
 # create an instance of ProxyEventGrouping from a JSON string
 proxy_event_grouping_instance = ProxyEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(ProxyEventGrouping.to_json())
+print(proxy_event_grouping_instance.to_json())
 
 # convert the object into a dict
 proxy_event_grouping_dict = proxy_event_grouping_instance.to_dict()

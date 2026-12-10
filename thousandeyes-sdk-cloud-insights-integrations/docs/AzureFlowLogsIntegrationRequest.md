@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.cloud_insights_integrations.models.azure_flow_logs_integration_request import AzureFlowLogsIntegrationRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for AzureFlowLogsIntegrationRequest that includes all required properties
 json = "{}"
 # create an instance of AzureFlowLogsIntegrationRequest from a JSON string
 azure_flow_logs_integration_request_instance = AzureFlowLogsIntegrationRequest.from_json(json)
 # print the JSON string representation of the object
-print(AzureFlowLogsIntegrationRequest.to_json())
+print(azure_flow_logs_integration_request_instance.to_json())
 
 # convert the object into a dict
 azure_flow_logs_integration_request_dict = azure_flow_logs_integration_request_instance.to_dict()

@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.path_vis_test_results import PathVisTestResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for PathVisTestResults that includes all required properties
 json = "{}"
 # create an instance of PathVisTestResults from a JSON string
 path_vis_test_results_instance = PathVisTestResults.from_json(json)
 # print the JSON string representation of the object
-print(PathVisTestResults.to_json())
+print(path_vis_test_results_instance.to_json())
 
 # convert the object into a dict
 path_vis_test_results_dict = path_vis_test_results_instance.to_dict()

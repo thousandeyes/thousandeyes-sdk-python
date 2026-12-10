@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.legacy_api_dashboard import LegacyApiDashboard
 
-# TODO update the JSON string below
+# Replace with a JSON object for LegacyApiDashboard that includes all required properties
 json = "{}"
 # create an instance of LegacyApiDashboard from a JSON string
 legacy_api_dashboard_instance = LegacyApiDashboard.from_json(json)
 # print the JSON string representation of the object
-print(LegacyApiDashboard.to_json())
+print(legacy_api_dashboard_instance.to_json())
 
 # convert the object into a dict
 legacy_api_dashboard_dict = legacy_api_dashboard_instance.to_dict()

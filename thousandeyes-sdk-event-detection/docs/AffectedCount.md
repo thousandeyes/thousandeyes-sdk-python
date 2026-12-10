@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.affected_count import AffectedCount
 
-# TODO update the JSON string below
+# Replace with a JSON object for AffectedCount that includes all required properties
 json = "{}"
 # create an instance of AffectedCount from a JSON string
 affected_count_instance = AffectedCount.from_json(json)
 # print the JSON string representation of the object
-print(AffectedCount.to_json())
+print(affected_count_instance.to_json())
 
 # convert the object into a dict
 affected_count_dict = affected_count_instance.to_dict()

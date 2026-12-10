@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.default_timespan import DefaultTimespan
 
-# TODO update the JSON string below
+# Replace with a JSON object for DefaultTimespan that includes all required properties
 json = "{}"
 # create an instance of DefaultTimespan from a JSON string
 default_timespan_instance = DefaultTimespan.from_json(json)
 # print the JSON string representation of the object
-print(DefaultTimespan.to_json())
+print(default_timespan_instance.to_json())
 
 # convert the object into a dict
 default_timespan_dict = default_timespan_instance.to_dict()

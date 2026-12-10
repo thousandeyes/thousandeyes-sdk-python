@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.active_within import ActiveWithin
 
-# TODO update the JSON string below
+# Replace with a JSON object for ActiveWithin that includes all required properties
 json = "{}"
 # create an instance of ActiveWithin from a JSON string
 active_within_instance = ActiveWithin.from_json(json)
 # print the JSON string representation of the object
-print(ActiveWithin.to_json())
+print(active_within_instance.to_json())
 
 # convert the object into a dict
 active_within_dict = active_within_instance.to_dict()

@@ -22,10 +22,12 @@ Assigns a static tag to one or more objects. This operation has cumulative behav
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.bulk_tag_assignment import BulkTagAssignment
 from thousandeyes_sdk.tags.models.tag_assignment import TagAssignment
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -40,16 +42,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tags.TagAssignmentApi(api_client)
     id = 'c6b78e57-81a2-4c5f-a11a-d96c3c664d55' # str | Tag ID
-    tag_assignment = thousandeyes_sdk.tags.TagAssignment() # TagAssignment | 
+    # Example with only the required properties of TagAssignment; replace the values, including any <placeholders>, with your own
+    tag_assignment = thousandeyes_sdk.tags.TagAssignment.from_json(r'''{ }''') # TagAssignment | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -57,7 +58,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.assign_tag(id, tag_assignment, aid=aid)
         print("The response of TagAssignmentApi->assign_tag:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagAssignmentApi->assign_tag: %s\n" % e)
 ```
 
@@ -110,9 +111,11 @@ Assigns the specified static tags to the specified objects. This operation has c
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.bulk_tag_assignments import BulkTagAssignments
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -127,15 +130,14 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tags.TagAssignmentApi(api_client)
-    bulk_tag_assignments = thousandeyes_sdk.tags.BulkTagAssignments() # BulkTagAssignments | 
+    # Example with only the required properties of BulkTagAssignments; replace the values, including any <placeholders>, with your own
+    bulk_tag_assignments = thousandeyes_sdk.tags.BulkTagAssignments.from_json(r'''{ }''') # BulkTagAssignments | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -143,7 +145,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.assign_tags(bulk_tag_assignments, aid=aid)
         print("The response of TagAssignmentApi->assign_tags:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagAssignmentApi->assign_tags: %s\n" % e)
 ```
 
@@ -195,9 +197,11 @@ Removes a static tag from one or more objects. Note: This endpoint does not supp
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.tag_assignment import TagAssignment
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -212,22 +216,21 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tags.TagAssignmentApi(api_client)
     id = 'c6b78e57-81a2-4c5f-a11a-d96c3c664d55' # str | Tag ID
-    tag_assignment = thousandeyes_sdk.tags.TagAssignment() # TagAssignment | 
+    # Example with only the required properties of TagAssignment; replace the values, including any <placeholders>, with your own
+    tag_assignment = thousandeyes_sdk.tags.TagAssignment.from_json(r'''{ }''') # TagAssignment | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
         # Remove tag from multiple objects
         api_instance.unassign_tag(id, tag_assignment, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagAssignmentApi->unassign_tag: %s\n" % e)
 ```
 
@@ -280,9 +283,11 @@ Removes the specified static tags from one or more objects. Note: This endpoint 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.bulk_tag_assignments import BulkTagAssignments
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -297,15 +302,14 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tags.TagAssignmentApi(api_client)
-    bulk_tag_assignments = thousandeyes_sdk.tags.BulkTagAssignments() # BulkTagAssignments | 
+    # Example with only the required properties of BulkTagAssignments; replace the values, including any <placeholders>, with your own
+    bulk_tag_assignments = thousandeyes_sdk.tags.BulkTagAssignments.from_json(r'''{ }''') # BulkTagAssignments | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -313,7 +317,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.unassign_tags(bulk_tag_assignments, aid=aid)
         print("The response of TagAssignmentApi->unassign_tags:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagAssignmentApi->unassign_tags: %s\n" % e)
 ```
 

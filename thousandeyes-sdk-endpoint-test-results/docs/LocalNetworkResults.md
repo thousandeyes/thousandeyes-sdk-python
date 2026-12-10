@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.local_network_results import LocalNetworkResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for LocalNetworkResults that includes all required properties
 json = "{}"
 # create an instance of LocalNetworkResults from a JSON string
 local_network_results_instance = LocalNetworkResults.from_json(json)
 # print the JSON string representation of the object
-print(LocalNetworkResults.to_json())
+print(local_network_results_instance.to_json())
 
 # convert the object into a dict
 local_network_results_dict = local_network_results_instance.to_dict()

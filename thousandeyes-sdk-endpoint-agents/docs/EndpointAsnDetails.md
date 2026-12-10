@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_asn_details import EndpointAsnDetails
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAsnDetails that includes all required properties
 json = "{}"
 # create an instance of EndpointAsnDetails from a JSON string
 endpoint_asn_details_instance = EndpointAsnDetails.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAsnDetails.to_json())
+print(endpoint_asn_details_instance.to_json())
 
 # convert the object into a dict
 endpoint_asn_details_dict = endpoint_asn_details_instance.to_dict()

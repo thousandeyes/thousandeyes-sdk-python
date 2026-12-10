@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_result_request_filter import RealUserEndpointTestResultRequestFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for RealUserEndpointTestResultRequestFilter that includes all required properties
 json = "{}"
 # create an instance of RealUserEndpointTestResultRequestFilter from a JSON string
 real_user_endpoint_test_result_request_filter_instance = RealUserEndpointTestResultRequestFilter.from_json(json)
 # print the JSON string representation of the object
-print(RealUserEndpointTestResultRequestFilter.to_json())
+print(real_user_endpoint_test_result_request_filter_instance.to_json())
 
 # convert the object into a dict
 real_user_endpoint_test_result_request_filter_dict = real_user_endpoint_test_result_request_filter_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.header import Header
 
-# TODO update the JSON string below
+# Replace with a JSON object for Header that includes all required properties
 json = "{}"
 # create an instance of Header from a JSON string
 header_instance = Header.from_json(json)
 # print the JSON string representation of the object
-print(Header.to_json())
+print(header_instance.to_json())
 
 # convert the object into a dict
 header_dict = header_instance.to_dict()

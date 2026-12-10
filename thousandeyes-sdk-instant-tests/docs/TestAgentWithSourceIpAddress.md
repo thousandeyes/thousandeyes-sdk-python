@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.test_agent_with_source_ip_address import TestAgentWithSourceIpAddress
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestAgentWithSourceIpAddress that includes all required properties
 json = "{}"
 # create an instance of TestAgentWithSourceIpAddress from a JSON string
 test_agent_with_source_ip_address_instance = TestAgentWithSourceIpAddress.from_json(json)
 # print the JSON string representation of the object
-print(TestAgentWithSourceIpAddress.to_json())
+print(test_agent_with_source_ip_address_instance.to_json())
 
 # convert the object into a dict
 test_agent_with_source_ip_address_dict = test_agent_with_source_ip_address_instance.to_dict()

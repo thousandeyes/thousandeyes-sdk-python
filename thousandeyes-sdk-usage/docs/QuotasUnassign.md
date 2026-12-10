@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.quotas_unassign import QuotasUnassign
 
-# TODO update the JSON string below
+# Replace with a JSON object for QuotasUnassign that includes all required properties
 json = "{}"
 # create an instance of QuotasUnassign from a JSON string
 quotas_unassign_instance = QuotasUnassign.from_json(json)
 # print the JSON string representation of the object
-print(QuotasUnassign.to_json())
+print(quotas_unassign_instance.to_json())
 
 # convert the object into a dict
 quotas_unassign_dict = quotas_unassign_instance.to_dict()

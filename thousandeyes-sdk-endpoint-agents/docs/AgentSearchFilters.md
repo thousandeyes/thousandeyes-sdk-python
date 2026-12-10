@@ -26,12 +26,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.agent_search_filters import AgentSearchFilters
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentSearchFilters that includes all required properties
 json = "{}"
 # create an instance of AgentSearchFilters from a JSON string
 agent_search_filters_instance = AgentSearchFilters.from_json(json)
 # print the JSON string representation of the object
-print(AgentSearchFilters.to_json())
+print(agent_search_filters_instance.to_json())
 
 # convert the object into a dict
 agent_search_filters_dict = agent_search_filters_instance.to_dict()

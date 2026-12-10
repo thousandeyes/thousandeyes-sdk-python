@@ -23,12 +23,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.snapshots.models.snapshot_response import SnapshotResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for SnapshotResponse that includes all required properties
 json = "{}"
 # create an instance of SnapshotResponse from a JSON string
 snapshot_response_instance = SnapshotResponse.from_json(json)
 # print the JSON string representation of the object
-print(SnapshotResponse.to_json())
+print(snapshot_response_instance.to_json())
 
 # convert the object into a dict
 snapshot_response_dict = snapshot_response_instance.to_dict()

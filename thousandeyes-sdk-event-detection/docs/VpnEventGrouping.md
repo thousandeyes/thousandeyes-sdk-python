@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.vpn_event_grouping import VpnEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for VpnEventGrouping that includes all required properties
 json = "{}"
 # create an instance of VpnEventGrouping from a JSON string
 vpn_event_grouping_instance = VpnEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(VpnEventGrouping.to_json())
+print(vpn_event_grouping_instance.to_json())
 
 # convert the object into a dict
 vpn_event_grouping_dict = vpn_event_grouping_instance.to_dict()

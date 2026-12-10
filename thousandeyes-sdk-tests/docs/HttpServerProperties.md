@@ -52,12 +52,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.http_server_properties import HttpServerProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpServerProperties that includes all required properties
 json = "{}"
 # create an instance of HttpServerProperties from a JSON string
 http_server_properties_instance = HttpServerProperties.from_json(json)
 # print the JSON string representation of the object
-print(HttpServerProperties.to_json())
+print(http_server_properties_instance.to_json())
 
 # convert the object into a dict
 http_server_properties_dict = http_server_properties_instance.to_dict()

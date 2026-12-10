@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_layout import DashboardLayout
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardLayout that includes all required properties
 json = "{}"
 # create an instance of DashboardLayout from a JSON string
 dashboard_layout_instance = DashboardLayout.from_json(json)
 # print the JSON string representation of the object
-print(DashboardLayout.to_json())
+print(dashboard_layout_instance.to_json())
 
 # convert the object into a dict
 dashboard_layout_dict = dashboard_layout_instance.to_dict()

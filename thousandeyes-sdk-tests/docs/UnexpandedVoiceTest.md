@@ -37,12 +37,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_voice_test import UnexpandedVoiceTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedVoiceTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedVoiceTest from a JSON string
 unexpanded_voice_test_instance = UnexpandedVoiceTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedVoiceTest.to_json())
+print(unexpanded_voice_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_voice_test_dict = unexpanded_voice_test_instance.to_dict()

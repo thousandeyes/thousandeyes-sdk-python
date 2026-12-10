@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.enterprise_agent_units import EnterpriseAgentUnits
 
-# TODO update the JSON string below
+# Replace with a JSON object for EnterpriseAgentUnits that includes all required properties
 json = "{}"
 # create an instance of EnterpriseAgentUnits from a JSON string
 enterprise_agent_units_instance = EnterpriseAgentUnits.from_json(json)
 # print the JSON string representation of the object
-print(EnterpriseAgentUnits.to_json())
+print(enterprise_agent_units_instance.to_json())
 
 # convert the object into a dict
 enterprise_agent_units_dict = enterprise_agent_units_instance.to_dict()

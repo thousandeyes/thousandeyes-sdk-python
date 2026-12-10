@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_report_data_component_label_map import ApiReportDataComponentLabelMap
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiReportDataComponentLabelMap that includes all required properties
 json = "{}"
 # create an instance of ApiReportDataComponentLabelMap from a JSON string
 api_report_data_component_label_map_instance = ApiReportDataComponentLabelMap.from_json(json)
 # print the JSON string representation of the object
-print(ApiReportDataComponentLabelMap.to_json())
+print(api_report_data_component_label_map_instance.to_json())
 
 # convert the object into a dict
 api_report_data_component_label_map_dict = api_report_data_component_label_map_instance.to_dict()

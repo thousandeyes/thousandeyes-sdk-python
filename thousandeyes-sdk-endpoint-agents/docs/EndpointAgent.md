@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **last_seen** | **datetime** | The last time the agent checked-in. | [optional] [readonly] 
 **status** | [**Status**](Status.md) |  | [optional] 
 **deleted** | **bool** |  | [optional] [readonly] 
+**deleted_at** | **datetime** | Date and time when the agent was deleted. Omitted for active agents or when the deletion timestamp is unavailable.  | [optional] [readonly] 
 **version** | **str** | Version of the agent software running. | [optional] [readonly] 
 **target_version** | **str** | The latest available version of the agent. This field is populated only if expand includes &#x60;targetVersion&#x60;. | [optional] [readonly] 
 **created_at** | **datetime** |  | [optional] [readonly] 
@@ -49,12 +50,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_agent import EndpointAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgent that includes all required properties
 json = "{}"
 # create an instance of EndpointAgent from a JSON string
 endpoint_agent_instance = EndpointAgent.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgent.to_json())
+print(endpoint_agent_instance.to_json())
 
 # convert the object into a dict
 endpoint_agent_dict = endpoint_agent_instance.to_dict()

@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_custom_repeat_not import DashboardScheduleCustomRepeatNot
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardScheduleCustomRepeatNot that includes all required properties
 json = "{}"
 # create an instance of DashboardScheduleCustomRepeatNot from a JSON string
 dashboard_schedule_custom_repeat_not_instance = DashboardScheduleCustomRepeatNot.from_json(json)
 # print the JSON string representation of the object
-print(DashboardScheduleCustomRepeatNot.to_json())
+print(dashboard_schedule_custom_repeat_not_instance.to_json())
 
 # convert the object into a dict
 dashboard_schedule_custom_repeat_not_dict = dashboard_schedule_custom_repeat_not_instance.to_dict()

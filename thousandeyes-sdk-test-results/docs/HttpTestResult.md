@@ -38,12 +38,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.http_test_result import HttpTestResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpTestResult that includes all required properties
 json = "{}"
 # create an instance of HttpTestResult from a JSON string
 http_test_result_instance = HttpTestResult.from_json(json)
 # print the JSON string representation of the object
-print(HttpTestResult.to_json())
+print(http_test_result_instance.to_json())
 
 # convert the object into a dict
 http_test_result_dict = http_test_result_instance.to_dict()

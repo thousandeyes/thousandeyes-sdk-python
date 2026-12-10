@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.optimization_data_unavailable_error import OptimizationDataUnavailableError
 
-# TODO update the JSON string below
+# Replace with a JSON object for OptimizationDataUnavailableError that includes all required properties
 json = "{}"
 # create an instance of OptimizationDataUnavailableError from a JSON string
 optimization_data_unavailable_error_instance = OptimizationDataUnavailableError.from_json(json)
 # print the JSON string representation of the object
-print(OptimizationDataUnavailableError.to_json())
+print(optimization_data_unavailable_error_instance.to_json())
 
 # convert the object into a dict
 optimization_data_unavailable_error_dict = optimization_data_unavailable_error_instance.to_dict()

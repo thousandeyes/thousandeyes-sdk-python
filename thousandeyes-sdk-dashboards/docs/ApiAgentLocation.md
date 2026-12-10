@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_agent_location import ApiAgentLocation
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiAgentLocation that includes all required properties
 json = "{}"
 # create an instance of ApiAgentLocation from a JSON string
 api_agent_location_instance = ApiAgentLocation.from_json(json)
 # print the JSON string representation of the object
-print(ApiAgentLocation.to_json())
+print(api_agent_location_instance.to_json())
 
 # convert the object into a dict
 api_agent_location_dict = api_agent_location_instance.to_dict()

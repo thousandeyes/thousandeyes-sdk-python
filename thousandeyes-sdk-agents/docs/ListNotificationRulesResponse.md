@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.list_notification_rules_response import ListNotificationRulesResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for ListNotificationRulesResponse that includes all required properties
 json = "{}"
 # create an instance of ListNotificationRulesResponse from a JSON string
 list_notification_rules_response_instance = ListNotificationRulesResponse.from_json(json)
 # print the JSON string representation of the object
-print(ListNotificationRulesResponse.to_json())
+print(list_notification_rules_response_instance.to_json())
 
 # convert the object into a dict
 list_notification_rules_response_dict = list_notification_rules_response_instance.to_dict()

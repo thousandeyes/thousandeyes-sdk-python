@@ -22,12 +22,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.cellular_profile import CellularProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for CellularProfile that includes all required properties
 json = "{}"
 # create an instance of CellularProfile from a JSON string
 cellular_profile_instance = CellularProfile.from_json(json)
 # print the JSON string representation of the object
-print(CellularProfile.to_json())
+print(cellular_profile_instance.to_json())
 
 # convert the object into a dict
 cellular_profile_dict = cellular_profile_instance.to_dict()

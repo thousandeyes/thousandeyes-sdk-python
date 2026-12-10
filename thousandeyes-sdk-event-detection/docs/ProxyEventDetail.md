@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.proxy_event_detail import ProxyEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for ProxyEventDetail that includes all required properties
 json = "{}"
 # create an instance of ProxyEventDetail from a JSON string
 proxy_event_detail_instance = ProxyEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(ProxyEventDetail.to_json())
+print(proxy_event_detail_instance.to_json())
 
 # convert the object into a dict
 proxy_event_detail_dict = proxy_event_detail_instance.to_dict()

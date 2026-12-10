@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.created_user import CreatedUser
 
-# TODO update the JSON string below
+# Replace with a JSON object for CreatedUser that includes all required properties
 json = "{}"
 # create an instance of CreatedUser from a JSON string
 created_user_instance = CreatedUser.from_json(json)
 # print the JSON string representation of the object
-print(CreatedUser.to_json())
+print(created_user_instance.to_json())
 
 # convert the object into a dict
 created_user_dict = created_user_instance.to_dict()

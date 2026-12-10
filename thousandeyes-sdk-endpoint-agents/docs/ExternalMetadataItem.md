@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.external_metadata_item import ExternalMetadataItem
 
-# TODO update the JSON string below
+# Replace with a JSON object for ExternalMetadataItem that includes all required properties
 json = "{}"
 # create an instance of ExternalMetadataItem from a JSON string
 external_metadata_item_instance = ExternalMetadataItem.from_json(json)
 # print the JSON string representation of the object
-print(ExternalMetadataItem.to_json())
+print(external_metadata_item_instance.to_json())
 
 # convert the object into a dict
 external_metadata_item_dict = external_metadata_item_instance.to_dict()

@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.path_trace import PathTrace
 
-# TODO update the JSON string below
+# Replace with a JSON object for PathTrace that includes all required properties
 json = "{}"
 # create an instance of PathTrace from a JSON string
 path_trace_instance = PathTrace.from_json(json)
 # print the JSON string representation of the object
-print(PathTrace.to_json())
+print(path_trace_instance.to_json())
 
 # convert the object into a dict
 path_trace_dict = path_trace_instance.to_dict()

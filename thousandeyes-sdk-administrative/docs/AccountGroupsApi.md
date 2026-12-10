@@ -23,11 +23,13 @@ Creates a new account group. This operation requires the `Edit all account group
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.account_group_request import AccountGroupRequest
 from thousandeyes_sdk.administrative.models.created_account_group import CreatedAccountGroup
 from thousandeyes_sdk.administrative.models.expand_account_group_options import ExpandAccountGroupOptions
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,16 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.administrative.AccountGroupsApi(api_client)
-    account_group_request = thousandeyes_sdk.administrative.AccountGroupRequest() # AccountGroupRequest | 
+    # Example with only the required properties of AccountGroupRequest; replace the values, including any <placeholders>, with your own
+    account_group_request = thousandeyes_sdk.administrative.AccountGroupRequest.from_json(r'''{
+  "accountGroupName" : "My testing account group"
+}''') # AccountGroupRequest | 
     expand = ["user"] # List[ExpandAccountGroupOptions] | Optional parameter that specifies whether or not account group related resources should be expanded. By default, no expansion takes place if the query parameter is not passed. For example, to expand the `users` resource, pass the `?expand=user` query. (optional)
 
     try:
@@ -58,7 +61,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_account_group(account_group_request, expand=expand)
         print("The response of AccountGroupsApi->create_account_group:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AccountGroupsApi->create_account_group: %s\n" % e)
 ```
 
@@ -111,8 +114,10 @@ Deletes an account group using its ID. This operation requires the following per
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -127,9 +132,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -140,7 +143,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete account group
         api_instance.delete_account_group(id)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AccountGroupsApi->delete_account_group: %s\n" % e)
 ```
 
@@ -192,10 +195,12 @@ Retrieves detailed information about an account group using its ID.  This operat
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.account_group_detail import AccountGroupDetail
 from thousandeyes_sdk.administrative.models.expand_account_group_options import ExpandAccountGroupOptions
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -210,9 +215,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +229,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_account_group(id, expand=expand)
         print("The response of AccountGroupsApi->get_account_group:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AccountGroupsApi->get_account_group: %s\n" % e)
 ```
 
@@ -279,9 +282,11 @@ Retrieves a list of account groups available to the current user.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.account_groups import AccountGroups
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -296,9 +301,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -310,7 +313,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_account_groups()
         print("The response of AccountGroupsApi->get_account_groups:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AccountGroupsApi->get_account_groups: %s\n" % e)
 ```
 
@@ -359,11 +362,13 @@ Updates an account group using its ID. You can modify the account group’s name
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.administrative
 from thousandeyes_sdk.administrative.models.account_group_detail import AccountGroupDetail
 from thousandeyes_sdk.administrative.models.account_group_request import AccountGroupRequest
 from thousandeyes_sdk.administrative.models.expand_account_group_options import ExpandAccountGroupOptions
-from thousandeyes_sdk.administrative.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -378,16 +383,17 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.administrative.AccountGroupsApi(api_client)
     id = '1234' # str | Identifier for the account group.
-    account_group_request = thousandeyes_sdk.administrative.AccountGroupRequest() # AccountGroupRequest | 
+    # Example with only the required properties of AccountGroupRequest; replace the values, including any <placeholders>, with your own
+    account_group_request = thousandeyes_sdk.administrative.AccountGroupRequest.from_json(r'''{
+  "accountGroupName" : "My testing account group"
+}''') # AccountGroupRequest | 
     expand = ["user"] # List[ExpandAccountGroupOptions] | Optional parameter that specifies whether or not account group related resources should be expanded. By default, no expansion takes place if the query parameter is not passed. For example, to expand the `users` resource, pass the `?expand=user` query. (optional)
 
     try:
@@ -395,7 +401,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_account_group(id, account_group_request, expand=expand)
         print("The response of AccountGroupsApi->update_account_group:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling AccountGroupsApi->update_account_group: %s\n" % e)
 ```
 

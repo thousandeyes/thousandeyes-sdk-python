@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_snapshots_page import DashboardSnapshotsPage
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardSnapshotsPage that includes all required properties
 json = "{}"
 # create an instance of DashboardSnapshotsPage from a JSON string
 dashboard_snapshots_page_instance = DashboardSnapshotsPage.from_json(json)
 # print the JSON string representation of the object
-print(DashboardSnapshotsPage.to_json())
+print(dashboard_snapshots_page_instance.to_json())
 
 # convert the object into a dict
 dashboard_snapshots_page_dict = dashboard_snapshots_page_instance.to_dict()

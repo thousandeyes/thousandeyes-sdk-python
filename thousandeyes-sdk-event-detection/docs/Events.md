@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.events import Events
 
-# TODO update the JSON string below
+# Replace with a JSON object for Events that includes all required properties
 json = "{}"
 # create an instance of Events from a JSON string
 events_instance = Events.from_json(json)
 # print the JSON string representation of the object
-print(Events.to_json())
+print(events_instance.to_json())
 
 # convert the object into a dict
 events_dict = events_instance.to_dict()
