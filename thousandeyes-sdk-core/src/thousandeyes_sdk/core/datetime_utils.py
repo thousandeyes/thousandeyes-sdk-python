@@ -27,10 +27,6 @@ def format_datetime(value: datetime) -> str:
     """
     if value.utcoffset() is None:
         return value.isoformat()
-    try:
-        utc = value.astimezone(timezone.utc)
-    except OverflowError:
-        # at the edge of the supported range (e.g. year 1 with a positive offset) UTC is not representable
-        return value.isoformat()
+    utc = value.astimezone(timezone.utc)
     # isoformat() always writes a four-digit year, unlike strftime("%Y") on some platforms (e.g. glibc)
     return utc.replace(tzinfo=None).isoformat() + "Z"

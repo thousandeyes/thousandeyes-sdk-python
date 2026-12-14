@@ -329,7 +329,8 @@ class ApiClient:
         If obj is SecretStr, return obj.get_secret_value()
         If obj is str, int, long, float, bool, return directly.
         If obj is datetime.datetime, datetime.date
-            convert to string in iso8601 format. Aware datetimes are written in UTC with a `Z` suffix. each element in the list.
+            convert to string in iso8601 format. Aware datetimes are written in UTC with a `Z` suffix.
+        If obj is list, sanitize each element in the list.
         If obj is dict, return the dict.
         If obj is OpenAPI model, return the properties dict.
 
