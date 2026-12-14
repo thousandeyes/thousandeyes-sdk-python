@@ -1519,7 +1519,7 @@ class OpenTelemetryConnectorsApi:
     def set_open_telemetry_connector_operations(
         self,
         id: Annotated[StrictStr, Field(description="The connector ID.")],
-        request_body: Annotated[List[StrictStr], Field(min_length=0, max_length=1)],
+        request_body: Annotated[List[StrictStr], Field(max_length=1)],
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         _request_timeout: Union[
             None,
@@ -1600,7 +1600,7 @@ class OpenTelemetryConnectorsApi:
     def set_open_telemetry_connector_operations_with_http_info(
         self,
         id: Annotated[StrictStr, Field(description="The connector ID.")],
-        request_body: Annotated[List[StrictStr], Field(min_length=0, max_length=1)],
+        request_body: Annotated[List[StrictStr], Field(max_length=1)],
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         _request_timeout: Union[
             None,
@@ -1681,7 +1681,7 @@ class OpenTelemetryConnectorsApi:
     def set_open_telemetry_connector_operations_without_preload_content(
         self,
         id: Annotated[StrictStr, Field(description="The connector ID.")],
-        request_body: Annotated[List[StrictStr], Field(min_length=0, max_length=1)],
+        request_body: Annotated[List[StrictStr], Field(max_length=1)],
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         _request_timeout: Union[
             None,

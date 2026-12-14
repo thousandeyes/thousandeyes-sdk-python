@@ -16,7 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from thousandeyes_sdk.connectors.models.self_links import SelfLinks
@@ -34,19 +34,12 @@ class SplunkHecConnector(BaseModel):
     links: Optional[SelfLinks] = Field(default=None, alias="_links")
     type: SplunkHecConnectorType
     name: Annotated[str, Field(min_length=1, strict=True, max_length=255)]
-    target: Annotated[str, Field(strict=True)] = Field(description="The HTTPS HEC ingestion URL.")
+    target: StrictStr = Field(description="The HTTPS HEC ingestion URL.")
     authentication: SplunkHecTokenAuthentication
     source: Optional[StrictStr] = Field(default=None, description="The event source. Defaults to ThousandEyesOTel.")
     source_type: Optional[StrictStr] = Field(default=None, description="The event source type. Defaults to ThousandEyesOTel.", alias="sourceType")
     index: Optional[StrictStr] = Field(default=None, description="The destination index.")
     __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "type", "name", "target", "authentication", "source", "sourceType", "index"]
-
-    @field_validator('target')
-    def target_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^https:\/\/", value):
-            raise ValueError(r"must validate the regular expression /^https:\/\//")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,

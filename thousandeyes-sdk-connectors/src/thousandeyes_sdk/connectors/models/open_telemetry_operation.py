@@ -27,7 +27,7 @@ OPENTELEMETRYOPERATION_ONE_OF_SCHEMAS = ["OpenTelemetryLogOperation", "OpenTelem
 
 class OpenTelemetryOperation(BaseModel):
     """
-    An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Partner-managed operations are read-only.
+    An OpenTelemetry operation. Updates replace writable settings; omitted or null optional settings are reset. Unknown and read-only input properties are ignored. Nonempty selectors that apply to no selected source return 400 Bad Request. Partner-managed operations are read-only.
     """
     # data type: OpenTelemetryMetricOperation
     oneof_schema_1_validator: Optional[OpenTelemetryMetricOperation] = None

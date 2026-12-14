@@ -16,7 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from thousandeyes_sdk.connectors.models.header import Header
@@ -41,13 +41,6 @@ class OpenTelemetryConnector(BaseModel):
     authentication: Optional[OpenTelemetryConnectorAuthentication] = None
     headers: Optional[List[Header]] = Field(default=None, description="Custom headers. Repeated names use separate entries; currently only the last value per case-insensitive name is sent.")
     __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "type", "name", "target", "transport", "authentication", "headers"]
-
-    @field_validator('target')
-    def target_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^https:\/\/", value):
-            raise ValueError(r"must validate the regular expression /^https:\/\//")
-        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
