@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_tests_data_search_sort import EndpointTestsDataSearchSort
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointTestsDataSearchSort that includes all required properties
 json = "{}"
 # create an instance of EndpointTestsDataSearchSort from a JSON string
 endpoint_tests_data_search_sort_instance = EndpointTestsDataSearchSort.from_json(json)
 # print the JSON string representation of the object
-print(EndpointTestsDataSearchSort.to_json())
+print(endpoint_tests_data_search_sort_instance.to_json())
 
 # convert the object into a dict
 endpoint_tests_data_search_sort_dict = endpoint_tests_data_search_sort_instance.to_dict()

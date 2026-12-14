@@ -33,12 +33,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.sip_server_test_result import SipServerTestResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for SipServerTestResult that includes all required properties
 json = "{}"
 # create an instance of SipServerTestResult from a JSON string
 sip_server_test_result_instance = SipServerTestResult.from_json(json)
 # print the JSON string representation of the object
-print(SipServerTestResult.to_json())
+print(sip_server_test_result_instance.to_json())
 
 # convert the object into a dict
 sip_server_test_result_dict = sip_server_test_result_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.api_asn import ApiAsn
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiAsn that includes all required properties
 json = "{}"
 # create an instance of ApiAsn from a JSON string
 api_asn_instance = ApiAsn.from_json(json)
 # print the JSON string representation of the object
-print(ApiAsn.to_json())
+print(api_asn_instance.to_json())
 
 # convert the object into a dict
 api_asn_dict = api_asn_instance.to_dict()

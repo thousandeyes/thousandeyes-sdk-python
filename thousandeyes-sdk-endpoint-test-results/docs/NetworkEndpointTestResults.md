@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.network_endpoint_test_results import NetworkEndpointTestResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkEndpointTestResults that includes all required properties
 json = "{}"
 # create an instance of NetworkEndpointTestResults from a JSON string
 network_endpoint_test_results_instance = NetworkEndpointTestResults.from_json(json)
 # print the JSON string representation of the object
-print(NetworkEndpointTestResults.to_json())
+print(network_endpoint_test_results_instance.to_json())
 
 # convert the object into a dict
 network_endpoint_test_results_dict = network_endpoint_test_results_instance.to_dict()

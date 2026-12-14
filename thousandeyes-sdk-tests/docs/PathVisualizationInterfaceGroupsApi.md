@@ -22,9 +22,11 @@ Creates a new path visualization interface group.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.interface_group import InterfaceGroup
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -39,15 +41,14 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.PathVisualizationInterfaceGroupsApi(api_client)
-    interface_group = thousandeyes_sdk.tests.InterfaceGroup() # InterfaceGroup | 
+    # Example with only the required properties of InterfaceGroup; replace the values, including any <placeholders>, with your own
+    interface_group = thousandeyes_sdk.tests.InterfaceGroup.from_json(r'''{ }''') # InterfaceGroup | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -55,7 +56,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_path_vis_interface_groups(interface_group, aid=aid)
         print("The response of PathVisualizationInterfaceGroupsApi->create_path_vis_interface_groups:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling PathVisualizationInterfaceGroupsApi->create_path_vis_interface_groups: %s\n" % e)
 ```
 
@@ -110,8 +111,10 @@ Deletes a path visualization interface group.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -126,9 +129,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -140,7 +141,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete interface group
         api_instance.delete_path_vis_interface_group(interface_group_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling PathVisualizationInterfaceGroupsApi->delete_path_vis_interface_group: %s\n" % e)
 ```
 
@@ -194,9 +195,11 @@ Returns a list of all path visualization interface groups. For more information 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.interface_groups import InterfaceGroups
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -211,9 +214,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +227,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_path_vis_interface_groups(aid=aid)
         print("The response of PathVisualizationInterfaceGroupsApi->get_path_vis_interface_groups:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling PathVisualizationInterfaceGroupsApi->get_path_vis_interface_groups: %s\n" % e)
 ```
 
@@ -279,9 +280,11 @@ Updates a path visualization interface group..
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.interface_group import InterfaceGroup
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -296,16 +299,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.PathVisualizationInterfaceGroupsApi(api_client)
     interface_group_id = '281474976710706' # str | ID of the network path vis interface group
-    interface_group = thousandeyes_sdk.tests.InterfaceGroup() # InterfaceGroup | 
+    # Example with only the required properties of InterfaceGroup; replace the values, including any <placeholders>, with your own
+    interface_group = thousandeyes_sdk.tests.InterfaceGroup.from_json(r'''{ }''') # InterfaceGroup | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -313,7 +315,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_path_vis_interface_group(interface_group_id, interface_group, aid=aid)
         print("The response of PathVisualizationInterfaceGroupsApi->update_path_vis_interface_group:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling PathVisualizationInterfaceGroupsApi->update_path_vis_interface_group: %s\n" % e)
 ```
 

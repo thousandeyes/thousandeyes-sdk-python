@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.api_outage import ApiOutage
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiOutage that includes all required properties
 json = "{}"
 # create an instance of ApiOutage from a JSON string
 api_outage_instance = ApiOutage.from_json(json)
 # print the JSON string representation of the object
-print(ApiOutage.to_json())
+print(api_outage_instance.to_json())
 
 # convert the object into a dict
 api_outage_dict = api_outage_instance.to_dict()

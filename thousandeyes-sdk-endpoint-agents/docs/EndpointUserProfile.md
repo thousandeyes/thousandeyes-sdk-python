@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_user_profile import EndpointUserProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointUserProfile that includes all required properties
 json = "{}"
 # create an instance of EndpointUserProfile from a JSON string
 endpoint_user_profile_instance = EndpointUserProfile.from_json(json)
 # print the JSON string representation of the object
-print(EndpointUserProfile.to_json())
+print(endpoint_user_profile_instance.to_json())
 
 # convert the object into a dict
 endpoint_user_profile_dict = endpoint_user_profile_instance.to_dict()

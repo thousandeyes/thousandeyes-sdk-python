@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tags.models.bulk_tag_assignment import BulkTagAssignment
 
-# TODO update the JSON string below
+# Replace with a JSON object for BulkTagAssignment that includes all required properties
 json = "{}"
 # create an instance of BulkTagAssignment from a JSON string
 bulk_tag_assignment_instance = BulkTagAssignment.from_json(json)
 # print the JSON string representation of the object
-print(BulkTagAssignment.to_json())
+print(bulk_tag_assignment_instance.to_json())
 
 # convert the object into a dict
 bulk_tag_assignment_dict = bulk_tag_assignment_instance.to_dict()

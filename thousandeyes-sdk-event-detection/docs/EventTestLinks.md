@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.event_test_links import EventTestLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for EventTestLinks that includes all required properties
 json = "{}"
 # create an instance of EventTestLinks from a JSON string
 event_test_links_instance = EventTestLinks.from_json(json)
 # print the JSON string representation of the object
-print(EventTestLinks.to_json())
+print(event_test_links_instance.to_json())
 
 # convert the object into a dict
 event_test_links_dict = event_test_links_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.wireless_event_grouping import WirelessEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for WirelessEventGrouping that includes all required properties
 json = "{}"
 # create an instance of WirelessEventGrouping from a JSON string
 wireless_event_grouping_instance = WirelessEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(WirelessEventGrouping.to_json())
+print(wireless_event_grouping_instance.to_json())
 
 # convert the object into a dict
 wireless_event_grouping_dict = wireless_event_grouping_instance.to_dict()

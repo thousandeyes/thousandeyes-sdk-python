@@ -32,12 +32,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard import Dashboard
 
-# TODO update the JSON string below
+# Replace with a JSON object for Dashboard that includes all required properties
 json = "{}"
 # create an instance of Dashboard from a JSON string
 dashboard_instance = Dashboard.from_json(json)
 # print the JSON string representation of the object
-print(Dashboard.to_json())
+print(dashboard_instance.to_json())
 
 # convert the object into a dict
 dashboard_dict = dashboard_instance.to_dict()

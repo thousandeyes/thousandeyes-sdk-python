@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_never_end_condition import DashboardScheduleNeverEndCondition
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardScheduleNeverEndCondition that includes all required properties
 json = "{}"
 # create an instance of DashboardScheduleNeverEndCondition from a JSON string
 dashboard_schedule_never_end_condition_instance = DashboardScheduleNeverEndCondition.from_json(json)
 # print the JSON string representation of the object
-print(DashboardScheduleNeverEndCondition.to_json())
+print(dashboard_schedule_never_end_condition_instance.to_json())
 
 # convert the object into a dict
 dashboard_schedule_never_end_condition_dict = dashboard_schedule_never_end_condition_instance.to_dict()

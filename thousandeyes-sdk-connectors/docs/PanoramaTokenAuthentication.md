@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.panorama_token_authentication import PanoramaTokenAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for PanoramaTokenAuthentication that includes all required properties
 json = "{}"
 # create an instance of PanoramaTokenAuthentication from a JSON string
 panorama_token_authentication_instance = PanoramaTokenAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(PanoramaTokenAuthentication.to_json())
+print(panorama_token_authentication_instance.to_json())
 
 # convert the object into a dict
 panorama_token_authentication_dict = panorama_token_authentication_instance.to_dict()

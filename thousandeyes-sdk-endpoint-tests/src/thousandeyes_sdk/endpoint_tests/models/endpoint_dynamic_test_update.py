@@ -18,6 +18,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
+from thousandeyes_sdk.endpoint_tests.models.endpoint_test_patch_agent_selector_type import EndpointTestPatchAgentSelectorType
 from thousandeyes_sdk.endpoint_tests.models.endpoint_test_protocol import EndpointTestProtocol
 from thousandeyes_sdk.endpoint_tests.models.test_interval import TestInterval
 from thousandeyes_sdk.endpoint_tests.models.test_probe_mode import TestProbeMode
@@ -33,8 +35,12 @@ class EndpointDynamicTestUpdate(BaseModel):
     protocol: Optional[EndpointTestProtocol] = None
     is_enabled: Optional[StrictBool] = Field(default=True, description="Indicates if test is enabled.", alias="isEnabled")
     tcp_probe_mode: Optional[TestProbeMode] = Field(default=None, alias="tcpProbeMode")
+    agent_selector_type: Optional[EndpointTestPatchAgentSelectorType] = Field(default=None, alias="agentSelectorType")
+    agents: Optional[Annotated[List[StrictStr], Field(min_length=1)]] = Field(default=None, description="Replacement agent UUIDs. Only valid for specific-agents.")
+    tag_ids: Optional[Annotated[List[Annotated[str, Field(min_length=1, strict=True)]], Field(min_length=1)]] = Field(default=None, description="Replacement tag IDs, resolved in the caller's account group. Only valid for agent-tags, or an existing tag selector when the type is omitted.", alias="tagIds")
+    max_machines: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Maximum number of agents executing the test, subject to the account's scheduled or dynamic test limit.", alias="maxMachines")
     application: Optional[StrictStr] = Field(default=None, description="Which supported application to monitor, can be one of `webex`, `zoom`, `microsoft-teams`.")
-    __properties: ClassVar[List[str]] = ["interval", "testName", "protocol", "isEnabled", "tcpProbeMode", "application"]
+    __properties: ClassVar[List[str]] = ["interval", "testName", "protocol", "isEnabled", "tcpProbeMode", "agentSelectorType", "agents", "tagIds", "maxMachines", "application"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -76,6 +82,21 @@ class EndpointDynamicTestUpdate(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if agents (nullable) is None
+        # and model_fields_set contains the field
+        if self.agents is None and "agents" in self.model_fields_set:
+            _dict['agents'] = None
+
+        # set to None if tag_ids (nullable) is None
+        # and model_fields_set contains the field
+        if self.tag_ids is None and "tag_ids" in self.model_fields_set:
+            _dict['tagIds'] = None
+
+        # set to None if max_machines (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_machines is None and "max_machines" in self.model_fields_set:
+            _dict['maxMachines'] = None
+
         return _dict
 
     @classmethod
@@ -94,6 +115,10 @@ class EndpointDynamicTestUpdate(BaseModel):
             "protocol": obj.get("protocol"),
             "isEnabled": obj.get("isEnabled") if obj.get("isEnabled") is not None else True,
             "tcpProbeMode": obj.get("tcpProbeMode"),
+            "agentSelectorType": obj.get("agentSelectorType"),
+            "agents": obj.get("agents"),
+            "tagIds": obj.get("tagIds"),
+            "maxMachines": obj.get("maxMachines"),
             "application": obj.get("application")
         })
         return _obj

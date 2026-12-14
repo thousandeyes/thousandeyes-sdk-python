@@ -77,12 +77,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.web_transaction_instant_test import WebTransactionInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for WebTransactionInstantTest that includes all required properties
 json = "{}"
 # create an instance of WebTransactionInstantTest from a JSON string
 web_transaction_instant_test_instance = WebTransactionInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(WebTransactionInstantTest.to_json())
+print(web_transaction_instant_test_instance.to_json())
 
 # convert the object into a dict
 web_transaction_instant_test_dict = web_transaction_instant_test_instance.to_dict()

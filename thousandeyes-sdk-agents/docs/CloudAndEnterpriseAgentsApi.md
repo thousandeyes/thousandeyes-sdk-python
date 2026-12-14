@@ -22,8 +22,10 @@ Deletes an Enterprise Agent.  Important notes related to agent removal: * If an 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -38,9 +40,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -52,7 +52,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete Enterprise Agent
         api_instance.delete_agent(agent_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CloudAndEnterpriseAgentsApi->delete_agent: %s\n" % e)
 ```
 
@@ -106,10 +106,12 @@ Returns details for an agent, including assigned tests.  For Enterprise Agents, 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_details import AgentDetails
 from thousandeyes_sdk.agents.models.agent_details_expand import AgentDetailsExpand
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -124,9 +126,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -141,7 +141,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_agent(agent_id, aid=aid, expand=expand)
         print("The response of CloudAndEnterpriseAgentsApi->get_agent:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CloudAndEnterpriseAgentsApi->get_agent: %s\n" % e)
 ```
 
@@ -196,11 +196,13 @@ List the Cloud and Enterprise Agents available to your account in ThousandEyes. 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_list_expand import AgentListExpand
 from thousandeyes_sdk.agents.models.cloud_enterprise_agent_type import CloudEnterpriseAgentType
 from thousandeyes_sdk.agents.models.cloud_enterprise_agents import CloudEnterpriseAgents
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -215,9 +217,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -236,7 +236,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_agents(aid=aid, expand=expand, agent_types=agent_types, labels=labels, tag_keys=tag_keys)
         print("The response of CloudAndEnterpriseAgentsApi->get_agents:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CloudAndEnterpriseAgentsApi->get_agents: %s\n" % e)
 ```
 
@@ -250,8 +250,8 @@ Name | Type | Description  | Notes
  **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] 
  **expand** | [**List[AgentListExpand]**](AgentListExpand.md)| Optional parameter, off by default. Indicates which agent sub-resource to expand. For example, if you wish to expand the &#x60;clusterMembers&#x60; sub-resource, pass the &#x60;?expand&#x3D;cluster-member&#x60; query. | [optional] 
  **agent_types** | [**List[CloudEnterpriseAgentType]**](CloudEnterpriseAgentType.md)| Specifies the type of agent to request. | [optional] 
- **labels** | [**List[str]**](str.md)| Specifies the labels of the agents to request. | [optional] 
- **tag_keys** | [**List[str]**](str.md)| Specifies which tag keys to request from the agents. | [optional] 
+ **labels** | **List[str]**| Specifies the labels of the agents to request. | [optional] 
+ **tag_keys** | **List[str]**| Specifies which tag keys to request from the agents. | [optional] 
 
 ### Return type
 
@@ -293,11 +293,13 @@ Updates details for an Enterprise Agent. This operation can only be used for Ent
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_details import AgentDetails
 from thousandeyes_sdk.agents.models.agent_details_expand import AgentDetailsExpand
 from thousandeyes_sdk.agents.models.agent_request import AgentRequest
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -312,16 +314,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.agents.CloudAndEnterpriseAgentsApi(api_client)
     agent_id = '281474976710706' # str | Unique ID for the agent.
-    agent_request = thousandeyes_sdk.agents.AgentRequest() # AgentRequest | 
+    # Example with only the required properties of AgentRequest; replace the values, including any <placeholders>, with your own
+    agent_request = thousandeyes_sdk.agents.AgentRequest.from_json(r'''{ }''') # AgentRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["cluster-member"] # List[AgentDetailsExpand] | Optional parameter, off by default. Indicates which agent sub-resource to expand. For example, if you wish to expand the `clusterMembers` sub-resource, pass the `?expand=cluster-member` query. (optional)
 
@@ -330,7 +331,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_agent(agent_id, agent_request, aid=aid, expand=expand)
         print("The response of CloudAndEnterpriseAgentsApi->update_agent:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling CloudAndEnterpriseAgentsApi->update_agent: %s\n" % e)
 ```
 

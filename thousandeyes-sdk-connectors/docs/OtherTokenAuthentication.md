@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.other_token_authentication import OtherTokenAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for OtherTokenAuthentication that includes all required properties
 json = "{}"
 # create an instance of OtherTokenAuthentication from a JSON string
 other_token_authentication_instance = OtherTokenAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(OtherTokenAuthentication.to_json())
+print(other_token_authentication_instance.to_json())
 
 # convert the object into a dict
 other_token_authentication_dict = other_token_authentication_instance.to_dict()

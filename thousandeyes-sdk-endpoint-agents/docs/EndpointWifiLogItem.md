@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_wifi_log_item import EndpointWifiLogItem
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointWifiLogItem that includes all required properties
 json = "{}"
 # create an instance of EndpointWifiLogItem from a JSON string
 endpoint_wifi_log_item_instance = EndpointWifiLogItem.from_json(json)
 # print the JSON string representation of the object
-print(EndpointWifiLogItem.to_json())
+print(endpoint_wifi_log_item_instance.to_json())
 
 # convert the object into a dict
 endpoint_wifi_log_item_dict = endpoint_wifi_log_item_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.error_detail import ErrorDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for ErrorDetail that includes all required properties
 json = "{}"
 # create an instance of ErrorDetail from a JSON string
 error_detail_instance = ErrorDetail.from_json(json)
 # print the JSON string representation of the object
-print(ErrorDetail.to_json())
+print(error_detail_instance.to_json())
 
 # convert the object into a dict
 error_detail_dict = error_detail_instance.to_dict()

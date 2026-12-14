@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_data_point_group import ApiDataPointGroup
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiDataPointGroup that includes all required properties
 json = "{}"
 # create an instance of ApiDataPointGroup from a JSON string
 api_data_point_group_instance = ApiDataPointGroup.from_json(json)
 # print the JSON string representation of the object
-print(ApiDataPointGroup.to_json())
+print(api_data_point_group_instance.to_json())
 
 # convert the object into a dict
 api_data_point_group_dict = api_data_point_group_instance.to_dict()

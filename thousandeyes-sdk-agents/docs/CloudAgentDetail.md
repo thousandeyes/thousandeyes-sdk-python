@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.cloud_agent_detail import CloudAgentDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for CloudAgentDetail that includes all required properties
 json = "{}"
 # create an instance of CloudAgentDetail from a JSON string
 cloud_agent_detail_instance = CloudAgentDetail.from_json(json)
 # print the JSON string representation of the object
-print(CloudAgentDetail.to_json())
+print(cloud_agent_detail_instance.to_json())
 
 # convert the object into a dict
 cloud_agent_detail_dict = cloud_agent_detail_instance.to_dict()

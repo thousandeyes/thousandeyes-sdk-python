@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.domain_event_detail import DomainEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for DomainEventDetail that includes all required properties
 json = "{}"
 # create an instance of DomainEventDetail from a JSON string
 domain_event_detail_instance = DomainEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(DomainEventDetail.to_json())
+print(domain_event_detail_instance.to_json())
 
 # convert the object into a dict
 domain_event_detail_dict = domain_event_detail_instance.to_dict()

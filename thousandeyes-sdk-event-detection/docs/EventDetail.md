@@ -1,38 +1,45 @@
 # EventDetail
 
 
-## Properties
+## Composed model
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
-**id** | **str** | A unique ID for each event. | [optional] [readonly] 
-**type_name** | **str** | Event type name. Examples include, Local Agent Issue, Network Path Issue, Network Outage, DNS Issue, Server Issue, and Proxy Issue. | [optional] [readonly] 
-**state** | [**EventState**](EventState.md) |  | [optional] 
-**start_date** | **datetime** | The start date and time (in UTC, ISO 8601 format) when the event was first detected. | [optional] [readonly] 
-**end_date** | **datetime** | The end date and time (in UTC, ISO 8601 format) when the event was resolved (due to timeout). This value is null for \&quot;ongoing\&quot; (active) events and is populated once the event is resolved. | [optional] [readonly] 
-**severity** | [**EventAlertSeverity**](EventAlertSeverity.md) |  | [optional] 
-**aid** | **str** | A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. | [optional] 
-**summary** | **str** | A brief summary describing the cause of the event. | [optional] [readonly] 
-**agent_type** | [**EventAgentType**](EventAgentType.md) |  | [optional] 
-**affected_tests** | [**AffectedTests**](AffectedTests.md) |  | [optional] 
-**affected_targets** | [**AffectedTargets**](AffectedTargets.md) |  | [optional] 
-**affected_agents** | [**AffectedAgents**](AffectedAgents.md) |  | [optional] 
-**cause** | **List[str]** | The cause of the error. | [optional] 
-**links** | [**SelfLinks**](SelfLinks.md) |  | [optional] 
-**type** | **str** | Name server event type. | 
-**grouping** | [**NameServerEventGrouping**](NameServerEventGrouping.md) |  | [optional] 
+`EventDetail` is one of the following types. The value is stored in its `actual_instance` attribute.
+
+- [TargetEventDetail](TargetEventDetail.md)
+- [TargetNetworkEventDetail](TargetNetworkEventDetail.md)
+- [ProxyEventDetail](ProxyEventDetail.md)
+- [DnsEventDetail](DnsEventDetail.md)
+- [AgentLocalEventDetail](AgentLocalEventDetail.md)
+- [NetworkEventDetail](NetworkEventDetail.md)
+- [NetworkPopEventDetail](NetworkPopEventDetail.md)
+- [AgentEventDetail](AgentEventDetail.md)
+- [ApplicationEventDetail](ApplicationEventDetail.md)
+- [WirelessEventDetail](WirelessEventDetail.md)
+- [GatewayEventDetail](GatewayEventDetail.md)
+- [DnsServerEventDetail](DnsServerEventDetail.md)
+- [DnsNameEventDetail](DnsNameEventDetail.md)
+- [VpnEventDetail](VpnEventDetail.md)
+- [AgentBranchEventDetail](AgentBranchEventDetail.md)
+- [DomainEventDetail](DomainEventDetail.md)
+- [NameServerEventDetail](NameServerEventDetail.md)
+
+The `type` property determines which type is used.
 
 ## Example
 
 ```python
 from thousandeyes_sdk.event_detection.models.event_detail import EventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for EventDetail that includes all required properties
 json = "{}"
 # create an instance of EventDetail from a JSON string
 event_detail_instance = EventDetail.from_json(json)
 # print the JSON string representation of the object
-print(EventDetail.to_json())
+print(event_detail_instance.to_json())
+# the deserialized value is an instance of one of the types listed above
+print(type(event_detail_instance.actual_instance).__name__)
+# wrap an instance of one of the types listed above
+event_detail_wrapped = EventDetail(actual_instance=event_detail_instance.actual_instance)
 
 # convert the object into a dict
 event_detail_dict = event_detail_instance.to_dict()

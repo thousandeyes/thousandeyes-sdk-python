@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_links import DashboardLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardLinks that includes all required properties
 json = "{}"
 # create an instance of DashboardLinks from a JSON string
 dashboard_links_instance = DashboardLinks.from_json(json)
 # print the JSON string representation of the object
-print(DashboardLinks.to_json())
+print(dashboard_links_instance.to_json())
 
 # convert the object into a dict
 dashboard_links_dict = dashboard_links_instance.to_dict()

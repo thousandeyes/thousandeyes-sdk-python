@@ -24,6 +24,8 @@ from typing_extensions import Annotated
 from thousandeyes_sdk.endpoint_agents.models.agent_search_request import AgentSearchRequest
 from thousandeyes_sdk.endpoint_agents.models.connection_string import ConnectionString
 from thousandeyes_sdk.endpoint_agents.models.endpoint_agent import EndpointAgent
+from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_bulk_restore_request import EndpointAgentBulkRestoreRequest
+from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_bulk_restore_response import EndpointAgentBulkRestoreResponse
 from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_update import EndpointAgentUpdate
 from thousandeyes_sdk.endpoint_agents.models.expand_endpoint_agent_options import ExpandEndpointAgentOptions
 from thousandeyes_sdk.endpoint_agents.models.filter_endpoint_agents_response import FilterEndpointAgentsResponse
@@ -47,6 +49,313 @@ class EndpointAgentsApi:
             api_client = ApiClient.get_default()
         api_client.user_agent = "ThousandEyesSDK-Python/{0}".format(version("thousandeyes-sdk-endpoint-agents"))
         self.api_client = api_client
+
+
+    @validate_call
+    def bulk_restore_endpoint_agents(
+        self,
+        endpoint_agent_bulk_restore_request: Annotated[EndpointAgentBulkRestoreRequest, Field(description="Agent IDs to restore.")],
+        aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> EndpointAgentBulkRestoreResponse:
+        """Bulk restore endpoint agents
+
+        Restores recoverable Endpoint Agents in the specified account group that were deleted up to one year ago. Provide the IDs of the agents to restore in the `agentIds` request property.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit endpoint agent settings* permission (`SETTINGS_ENDPOINT_AGENTS_UPDATE`).  If the required permission is missing, the API returns a request-level `403 Forbidden` and no agents are processed.  Submit 1 to 1,000 nonblank agent IDs per request. Duplicate IDs are processed once, and results are returned in the order of each ID's first occurrence. Repeat the request with additional agent IDs to restore more than 1,000 agents. Use `deletedOnly=true` when listing agents to find recoverable deleted agents.  Each agent receives an independent result. Unknown agent IDs and IDs outside the selected account group return `404`. Already-active agents return `200` without a state change.  Restored agents retain their license type and enabled or disabled state. Previous labels, test assignments, and wireless sensor configurations are not restored. If restoring the eligible agents would exceed the available license or account capacity, none of those agents are restored and each returns an item status of `403` within a `207 Multi-Status` response. Results for unknown, unrecoverable, or already-active agents are still returned.  A `202` item status means the API accepted the restore request. Restoration may still be pending. To check the agent's current state, follow the item's `agent` link. This follow-up request requires the permissions listed in [Retrieve endpoint agent](https://developer.cisco.com/docs/thousandeyes/v7/retrieve-endpoint-agent/).  Requests that pass request-level validation and authorization return `207 Multi-Status`, even if every item fails. Malformed requests return `400 Bad Request`. An unexpected server or transport failure can occur after some restore requests have been accepted. Retrying an already-active agent is a successful no-op. 
+
+        :param endpoint_agent_bulk_restore_request: Agent IDs to restore. (required)
+        :type endpoint_agent_bulk_restore_request: EndpointAgentBulkRestoreRequest
+        :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
+        :type aid: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_restore_endpoint_agents_serialize(
+            endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+            aid=aid,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '207': "EndpointAgentBulkRestoreResponse",
+            '400': "ValidationError",
+            '401': "UnauthorizedError",
+            '403': "Error",
+            '429': "Error",
+            '500': "Error",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+            models=thousandeyes_sdk.endpoint_agents.models,
+        ).data
+
+
+    @validate_call
+    def bulk_restore_endpoint_agents_with_http_info(
+        self,
+        endpoint_agent_bulk_restore_request: Annotated[EndpointAgentBulkRestoreRequest, Field(description="Agent IDs to restore.")],
+        aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[EndpointAgentBulkRestoreResponse]:
+        """Bulk restore endpoint agents
+
+        Restores recoverable Endpoint Agents in the specified account group that were deleted up to one year ago. Provide the IDs of the agents to restore in the `agentIds` request property.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit endpoint agent settings* permission (`SETTINGS_ENDPOINT_AGENTS_UPDATE`).  If the required permission is missing, the API returns a request-level `403 Forbidden` and no agents are processed.  Submit 1 to 1,000 nonblank agent IDs per request. Duplicate IDs are processed once, and results are returned in the order of each ID's first occurrence. Repeat the request with additional agent IDs to restore more than 1,000 agents. Use `deletedOnly=true` when listing agents to find recoverable deleted agents.  Each agent receives an independent result. Unknown agent IDs and IDs outside the selected account group return `404`. Already-active agents return `200` without a state change.  Restored agents retain their license type and enabled or disabled state. Previous labels, test assignments, and wireless sensor configurations are not restored. If restoring the eligible agents would exceed the available license or account capacity, none of those agents are restored and each returns an item status of `403` within a `207 Multi-Status` response. Results for unknown, unrecoverable, or already-active agents are still returned.  A `202` item status means the API accepted the restore request. Restoration may still be pending. To check the agent's current state, follow the item's `agent` link. This follow-up request requires the permissions listed in [Retrieve endpoint agent](https://developer.cisco.com/docs/thousandeyes/v7/retrieve-endpoint-agent/).  Requests that pass request-level validation and authorization return `207 Multi-Status`, even if every item fails. Malformed requests return `400 Bad Request`. An unexpected server or transport failure can occur after some restore requests have been accepted. Retrying an already-active agent is a successful no-op. 
+
+        :param endpoint_agent_bulk_restore_request: Agent IDs to restore. (required)
+        :type endpoint_agent_bulk_restore_request: EndpointAgentBulkRestoreRequest
+        :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
+        :type aid: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_restore_endpoint_agents_serialize(
+            endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+            aid=aid,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '207': "EndpointAgentBulkRestoreResponse",
+            '400': "ValidationError",
+            '401': "UnauthorizedError",
+            '403': "Error",
+            '429': "Error",
+            '500': "Error",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+            models=thousandeyes_sdk.endpoint_agents.models,
+        )
+
+
+    @validate_call
+    def bulk_restore_endpoint_agents_without_preload_content(
+        self,
+        endpoint_agent_bulk_restore_request: Annotated[EndpointAgentBulkRestoreRequest, Field(description="Agent IDs to restore.")],
+        aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Bulk restore endpoint agents
+
+        Restores recoverable Endpoint Agents in the specified account group that were deleted up to one year ago. Provide the IDs of the agents to restore in the `agentIds` request property.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit endpoint agent settings* permission (`SETTINGS_ENDPOINT_AGENTS_UPDATE`).  If the required permission is missing, the API returns a request-level `403 Forbidden` and no agents are processed.  Submit 1 to 1,000 nonblank agent IDs per request. Duplicate IDs are processed once, and results are returned in the order of each ID's first occurrence. Repeat the request with additional agent IDs to restore more than 1,000 agents. Use `deletedOnly=true` when listing agents to find recoverable deleted agents.  Each agent receives an independent result. Unknown agent IDs and IDs outside the selected account group return `404`. Already-active agents return `200` without a state change.  Restored agents retain their license type and enabled or disabled state. Previous labels, test assignments, and wireless sensor configurations are not restored. If restoring the eligible agents would exceed the available license or account capacity, none of those agents are restored and each returns an item status of `403` within a `207 Multi-Status` response. Results for unknown, unrecoverable, or already-active agents are still returned.  A `202` item status means the API accepted the restore request. Restoration may still be pending. To check the agent's current state, follow the item's `agent` link. This follow-up request requires the permissions listed in [Retrieve endpoint agent](https://developer.cisco.com/docs/thousandeyes/v7/retrieve-endpoint-agent/).  Requests that pass request-level validation and authorization return `207 Multi-Status`, even if every item fails. Malformed requests return `400 Bad Request`. An unexpected server or transport failure can occur after some restore requests have been accepted. Retrying an already-active agent is a successful no-op. 
+
+        :param endpoint_agent_bulk_restore_request: Agent IDs to restore. (required)
+        :type endpoint_agent_bulk_restore_request: EndpointAgentBulkRestoreRequest
+        :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
+        :type aid: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._bulk_restore_endpoint_agents_serialize(
+            endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+            aid=aid,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '207': "EndpointAgentBulkRestoreResponse",
+            '400': "ValidationError",
+            '401': "UnauthorizedError",
+            '403': "Error",
+            '429': "Error",
+            '500': "Error",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _bulk_restore_endpoint_agents_serialize(
+        self,
+        endpoint_agent_bulk_restore_request,
+        aid,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[str, Union[str, bytes]] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if aid is not None:
+            
+            _query_params.append(('aid', aid))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if endpoint_agent_bulk_restore_request is not None:
+            _body_params = endpoint_agent_bulk_restore_request
+
+
+        # set the HTTP header `Accept`
+        _header_params['Accept'] = self.api_client.select_header_accept(
+            [
+                'application/hal+json', 
+                'application/json', 
+                'application/problem+json'
+            ]
+        )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'BearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/endpoint/agents/restore/bulk',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
 
 
     @validate_call
@@ -1715,6 +2024,7 @@ class EndpointAgentsApi:
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         expand: Annotated[Optional[List[ExpandEndpointAgentOptions]], Field(description="This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \"clients\" resource, include the query parameter `?expand=clients`.  For multiple expansions, you have two options:    * Separate the values with commas. For example, `?expandAgent=clients,tasks`. * Specify the parameter multiple times. For example, `?expandAgent=clients&expandAgent=tasks`.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent. ")] = None,
         include_deleted: Annotated[Optional[StrictBool], Field(description="When requesting entities, set to `true` if you want to see deleted entities.")] = None,
+        deleted_only: Annotated[Optional[StrictBool], Field(description="When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. ")] = None,
         use_all_permitted_aids: Annotated[Optional[StrictBool], Field(description="Set to `true` to load data from all accounts the user has access to.")] = None,
         agent_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified name.  This is an exact match only. ")] = None,
         computer_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified computer name. This is an exact match only. ")] = None,
@@ -1733,7 +2043,7 @@ class EndpointAgentsApi:
     ) -> PaginationIterable:
         """List endpoint agents
 
-        Retrieves a list of endpoint agents in a given account group.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
+        Retrieves a list of endpoint agents in a given account group.  Set `includeDeleted=true` to include recoverable deleted agents alongside active agents, or set `deletedOnly=true` to list only recoverable deleted agents. Both options return deleted agents only if they were deleted up to one year ago. Use the `id` values returned for deleted agents as `agentIds` in a bulk restore request.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
 
         :param max: (Optional) Maximum number of objects to return.
         :type max: int
@@ -1745,6 +2055,8 @@ class EndpointAgentsApi:
         :type expand: List[ExpandEndpointAgentOptions]
         :param include_deleted: When requesting entities, set to `true` if you want to see deleted entities.
         :type include_deleted: bool
+        :param deleted_only: When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. 
+        :type deleted_only: bool
         :param use_all_permitted_aids: Set to `true` to load data from all accounts the user has access to.
         :type use_all_permitted_aids: bool
         :param agent_name: Returns only agents with the specified name.  This is an exact match only. 
@@ -1775,7 +2087,7 @@ class EndpointAgentsApi:
         return PaginationIterable(
             self.get_endpoint_agents,
             lambda data: data.agents if data and data.agents else [],
-            max = max, cursor = cursor, aid = aid, expand = expand, include_deleted = include_deleted, use_all_permitted_aids = use_all_permitted_aids, agent_name = agent_name, computer_name = computer_name,
+            max = max, cursor = cursor, aid = aid, expand = expand, include_deleted = include_deleted, deleted_only = deleted_only, use_all_permitted_aids = use_all_permitted_aids, agent_name = agent_name, computer_name = computer_name,
             _request_timeout=_request_timeout,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -1792,6 +2104,7 @@ class EndpointAgentsApi:
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         expand: Annotated[Optional[List[ExpandEndpointAgentOptions]], Field(description="This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \"clients\" resource, include the query parameter `?expand=clients`.  For multiple expansions, you have two options:    * Separate the values with commas. For example, `?expandAgent=clients,tasks`. * Specify the parameter multiple times. For example, `?expandAgent=clients&expandAgent=tasks`.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent. ")] = None,
         include_deleted: Annotated[Optional[StrictBool], Field(description="When requesting entities, set to `true` if you want to see deleted entities.")] = None,
+        deleted_only: Annotated[Optional[StrictBool], Field(description="When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. ")] = None,
         use_all_permitted_aids: Annotated[Optional[StrictBool], Field(description="Set to `true` to load data from all accounts the user has access to.")] = None,
         agent_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified name.  This is an exact match only. ")] = None,
         computer_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified computer name. This is an exact match only. ")] = None,
@@ -1810,7 +2123,7 @@ class EndpointAgentsApi:
     ) -> ListEndpointAgentsResponse:
         """List endpoint agents
 
-        Retrieves a list of endpoint agents in a given account group.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
+        Retrieves a list of endpoint agents in a given account group.  Set `includeDeleted=true` to include recoverable deleted agents alongside active agents, or set `deletedOnly=true` to list only recoverable deleted agents. Both options return deleted agents only if they were deleted up to one year ago. Use the `id` values returned for deleted agents as `agentIds` in a bulk restore request.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
 
         :param max: (Optional) Maximum number of objects to return.
         :type max: int
@@ -1822,6 +2135,8 @@ class EndpointAgentsApi:
         :type expand: List[ExpandEndpointAgentOptions]
         :param include_deleted: When requesting entities, set to `true` if you want to see deleted entities.
         :type include_deleted: bool
+        :param deleted_only: When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. 
+        :type deleted_only: bool
         :param use_all_permitted_aids: Set to `true` to load data from all accounts the user has access to.
         :type use_all_permitted_aids: bool
         :param agent_name: Returns only agents with the specified name.  This is an exact match only. 
@@ -1856,6 +2171,7 @@ class EndpointAgentsApi:
             aid=aid,
             expand=expand,
             include_deleted=include_deleted,
+            deleted_only=deleted_only,
             use_all_permitted_aids=use_all_permitted_aids,
             agent_name=agent_name,
             computer_name=computer_name,
@@ -1891,6 +2207,7 @@ class EndpointAgentsApi:
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         expand: Annotated[Optional[List[ExpandEndpointAgentOptions]], Field(description="This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \"clients\" resource, include the query parameter `?expand=clients`.  For multiple expansions, you have two options:    * Separate the values with commas. For example, `?expandAgent=clients,tasks`. * Specify the parameter multiple times. For example, `?expandAgent=clients&expandAgent=tasks`.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent. ")] = None,
         include_deleted: Annotated[Optional[StrictBool], Field(description="When requesting entities, set to `true` if you want to see deleted entities.")] = None,
+        deleted_only: Annotated[Optional[StrictBool], Field(description="When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. ")] = None,
         use_all_permitted_aids: Annotated[Optional[StrictBool], Field(description="Set to `true` to load data from all accounts the user has access to.")] = None,
         agent_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified name.  This is an exact match only. ")] = None,
         computer_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified computer name. This is an exact match only. ")] = None,
@@ -1909,7 +2226,7 @@ class EndpointAgentsApi:
     ) -> ApiResponse[ListEndpointAgentsResponse]:
         """List endpoint agents
 
-        Retrieves a list of endpoint agents in a given account group.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
+        Retrieves a list of endpoint agents in a given account group.  Set `includeDeleted=true` to include recoverable deleted agents alongside active agents, or set `deletedOnly=true` to list only recoverable deleted agents. Both options return deleted agents only if they were deleted up to one year ago. Use the `id` values returned for deleted agents as `agentIds` in a bulk restore request.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
 
         :param max: (Optional) Maximum number of objects to return.
         :type max: int
@@ -1921,6 +2238,8 @@ class EndpointAgentsApi:
         :type expand: List[ExpandEndpointAgentOptions]
         :param include_deleted: When requesting entities, set to `true` if you want to see deleted entities.
         :type include_deleted: bool
+        :param deleted_only: When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. 
+        :type deleted_only: bool
         :param use_all_permitted_aids: Set to `true` to load data from all accounts the user has access to.
         :type use_all_permitted_aids: bool
         :param agent_name: Returns only agents with the specified name.  This is an exact match only. 
@@ -1955,6 +2274,7 @@ class EndpointAgentsApi:
             aid=aid,
             expand=expand,
             include_deleted=include_deleted,
+            deleted_only=deleted_only,
             use_all_permitted_aids=use_all_permitted_aids,
             agent_name=agent_name,
             computer_name=computer_name,
@@ -1990,6 +2310,7 @@ class EndpointAgentsApi:
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         expand: Annotated[Optional[List[ExpandEndpointAgentOptions]], Field(description="This optional parameter allows you to control the expansion of test resources associated with the agent. By default, no expansion occurs when this query parameter is omitted. To expand the \"clients\" resource, include the query parameter `?expand=clients`.  For multiple expansions, you have two options:    * Separate the values with commas. For example, `?expandAgent=clients,tasks`. * Specify the parameter multiple times. For example, `?expandAgent=clients&expandAgent=tasks`.  This parameter offers flexibility for users to customize the expansion of specific resources related to the agent. ")] = None,
         include_deleted: Annotated[Optional[StrictBool], Field(description="When requesting entities, set to `true` if you want to see deleted entities.")] = None,
+        deleted_only: Annotated[Optional[StrictBool], Field(description="When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. ")] = None,
         use_all_permitted_aids: Annotated[Optional[StrictBool], Field(description="Set to `true` to load data from all accounts the user has access to.")] = None,
         agent_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified name.  This is an exact match only. ")] = None,
         computer_name: Annotated[Optional[StrictStr], Field(description="Returns only agents with the specified computer name. This is an exact match only. ")] = None,
@@ -2008,7 +2329,7 @@ class EndpointAgentsApi:
     ) -> RESTResponseType:
         """List endpoint agents
 
-        Retrieves a list of endpoint agents in a given account group.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
+        Retrieves a list of endpoint agents in a given account group.  Set `includeDeleted=true` to include recoverable deleted agents alongside active agents, or set `deletedOnly=true` to list only recoverable deleted agents. Both options return deleted agents only if they were deleted up to one year ago. Use the `id` values returned for deleted agents as `agentIds` in a bulk restore request.  **Required permissions**  This operation requires all of the following permissions:  * View endpoint agent settings (`SETTINGS_ENDPOINT_AGENTS_READ`) * View endpoint experience data that identifies network (`VIEWS_ENDPOINT_AGENTS_PII_NETWORK_DATA`) * View endpoint experience data that identifies users (`VIEWS_ENDPOINT_AGENTS_PII_USER_DATA`) * View endpoint experience data that identifies Endpoint Agents (`VIEWS_ENDPOINT_AGENTS_PII_AGENT_DATA`) * View endpoint experience data that identifies location (`VIEWS_ENDPOINT_AGENTS_PII_LOCATION_DATA`)  If any required permission is missing, the API returns `403 Forbidden`.  If there are no agents in the specified account group, the API returns an empty array. 
 
         :param max: (Optional) Maximum number of objects to return.
         :type max: int
@@ -2020,6 +2341,8 @@ class EndpointAgentsApi:
         :type expand: List[ExpandEndpointAgentOptions]
         :param include_deleted: When requesting entities, set to `true` if you want to see deleted entities.
         :type include_deleted: bool
+        :param deleted_only: When `true`, returns only recoverable agents deleted up to one year ago. This takes precedence over `includeDeleted`. 
+        :type deleted_only: bool
         :param use_all_permitted_aids: Set to `true` to load data from all accounts the user has access to.
         :type use_all_permitted_aids: bool
         :param agent_name: Returns only agents with the specified name.  This is an exact match only. 
@@ -2054,6 +2377,7 @@ class EndpointAgentsApi:
             aid=aid,
             expand=expand,
             include_deleted=include_deleted,
+            deleted_only=deleted_only,
             use_all_permitted_aids=use_all_permitted_aids,
             agent_name=agent_name,
             computer_name=computer_name,
@@ -2083,6 +2407,7 @@ class EndpointAgentsApi:
         aid,
         expand,
         include_deleted,
+        deleted_only,
         use_all_permitted_aids,
         agent_name,
         computer_name,
@@ -2126,6 +2451,10 @@ class EndpointAgentsApi:
         if include_deleted is not None:
             
             _query_params.append(('includeDeleted', include_deleted))
+            
+        if deleted_only is not None:
+            
+            _query_params.append(('deletedOnly', deleted_only))
             
         if use_all_permitted_aids is not None:
             

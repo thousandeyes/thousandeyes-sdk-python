@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.snapshots.models.snapshot_links import SnapshotLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for SnapshotLinks that includes all required properties
 json = "{}"
 # create an instance of SnapshotLinks from a JSON string
 snapshot_links_instance = SnapshotLinks.from_json(json)
 # print the JSON string representation of the object
-print(SnapshotLinks.to_json())
+print(snapshot_links_instance.to_json())
 
 # convert the object into a dict
 snapshot_links_dict = snapshot_links_instance.to_dict()

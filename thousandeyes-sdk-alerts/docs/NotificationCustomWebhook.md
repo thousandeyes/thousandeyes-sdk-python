@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.notification_custom_webhook import NotificationCustomWebhook
 
-# TODO update the JSON string below
+# Replace with a JSON object for NotificationCustomWebhook that includes all required properties
 json = "{}"
 # create an instance of NotificationCustomWebhook from a JSON string
 notification_custom_webhook_instance = NotificationCustomWebhook.from_json(json)
 # print the JSON string representation of the object
-print(NotificationCustomWebhook.to_json())
+print(notification_custom_webhook_instance.to_json())
 
 # convert the object into a dict
 notification_custom_webhook_dict = notification_custom_webhook_instance.to_dict()

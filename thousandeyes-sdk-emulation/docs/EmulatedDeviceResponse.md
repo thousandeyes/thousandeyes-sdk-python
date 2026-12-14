@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.emulation.models.emulated_device_response import EmulatedDeviceResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for EmulatedDeviceResponse that includes all required properties
 json = "{}"
 # create an instance of EmulatedDeviceResponse from a JSON string
 emulated_device_response_instance = EmulatedDeviceResponse.from_json(json)
 # print the JSON string representation of the object
-print(EmulatedDeviceResponse.to_json())
+print(emulated_device_response_instance.to_json())
 
 # convert the object into a dict
 emulated_device_response_dict = emulated_device_response_instance.to_dict()

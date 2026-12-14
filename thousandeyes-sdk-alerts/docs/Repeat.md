@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.repeat import Repeat
 
-# TODO update the JSON string below
+# Replace with a JSON object for Repeat that includes all required properties
 json = "{}"
 # create an instance of Repeat from a JSON string
 repeat_instance = Repeat.from_json(json)
 # print the JSON string representation of the object
-print(Repeat.to_json())
+print(repeat_instance.to_json())
 
 # convert the object into a dict
 repeat_dict = repeat_instance.to_dict()

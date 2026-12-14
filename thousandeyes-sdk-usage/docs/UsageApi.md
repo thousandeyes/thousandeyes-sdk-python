@@ -21,9 +21,11 @@ This operation returns the organization's enterprise agents usage for a specific
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.enterprise_agents_usage import EnterpriseAgentsUsage
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -38,9 +40,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -55,11 +55,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_enterprise_agents_units_usage(start_date=start_date, end_date=end_date, cursor=cursor)
         print("The response of UsageApi->get_enterprise_agents_units_usage:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling UsageApi->get_enterprise_agents_units_usage: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_enterprise_agents_units_usage` returns a single page. To iterate over the items on every page, call
+`get_enterprise_agents_units_usage_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_enterprise_agents_units_usage_paginated(start_date=start_date, end_date=end_date):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -109,9 +120,11 @@ This operation returns the cloud and enterprise agents usage for all the tests f
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.tests_usage import TestsUsage
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -126,9 +139,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -144,11 +155,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_tests_units_usage(aid=aid, start_date=start_date, end_date=end_date, cursor=cursor)
         print("The response of UsageApi->get_tests_units_usage:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling UsageApi->get_tests_units_usage: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_tests_units_usage` returns a single page. To iterate over the items on every page, call
+`get_tests_units_usage_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_tests_units_usage_paginated(aid=aid, start_date=start_date, end_date=end_date):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -199,10 +221,12 @@ This operation returns usage for the current period. It provides visibility acro
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.expand_usage_options import ExpandUsageOptions
 from thousandeyes_sdk.usage.models.usage import Usage
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -217,9 +241,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -233,7 +255,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_usage(aid=aid, expand=expand)
         print("The response of UsageApi->get_usage:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling UsageApi->get_usage: %s\n" % e)
 ```
 

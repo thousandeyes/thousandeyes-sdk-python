@@ -66,12 +66,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.http_server_instant_test_request import HttpServerInstantTestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpServerInstantTestRequest that includes all required properties
 json = "{}"
 # create an instance of HttpServerInstantTestRequest from a JSON string
 http_server_instant_test_request_instance = HttpServerInstantTestRequest.from_json(json)
 # print the JSON string representation of the object
-print(HttpServerInstantTestRequest.to_json())
+print(http_server_instant_test_request_instance.to_json())
 
 # convert the object into a dict
 http_server_instant_test_request_dict = http_server_instant_test_request_instance.to_dict()

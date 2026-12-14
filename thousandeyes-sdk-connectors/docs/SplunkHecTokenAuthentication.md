@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.splunk_hec_token_authentication import SplunkHecTokenAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for SplunkHecTokenAuthentication that includes all required properties
 json = "{}"
 # create an instance of SplunkHecTokenAuthentication from a JSON string
 splunk_hec_token_authentication_instance = SplunkHecTokenAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(SplunkHecTokenAuthentication.to_json())
+print(splunk_hec_token_authentication_instance.to_json())
 
 # convert the object into a dict
 splunk_hec_token_authentication_dict = splunk_hec_token_authentication_instance.to_dict()

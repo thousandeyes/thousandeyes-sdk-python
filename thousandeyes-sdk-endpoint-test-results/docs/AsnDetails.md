@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.asn_details import AsnDetails
 
-# TODO update the JSON string below
+# Replace with a JSON object for AsnDetails that includes all required properties
 json = "{}"
 # create an instance of AsnDetails from a JSON string
 asn_details_instance = AsnDetails.from_json(json)
 # print the JSON string representation of the object
-print(AsnDetails.to_json())
+print(asn_details_instance.to_json())
 
 # convert the object into a dict
 asn_details_dict = asn_details_instance.to_dict()

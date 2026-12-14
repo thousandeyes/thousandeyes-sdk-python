@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.deployment_info_item import DeploymentInfoItem
 
-# TODO update the JSON string below
+# Replace with a JSON object for DeploymentInfoItem that includes all required properties
 json = "{}"
 # create an instance of DeploymentInfoItem from a JSON string
 deployment_info_item_instance = DeploymentInfoItem.from_json(json)
 # print the JSON string representation of the object
-print(DeploymentInfoItem.to_json())
+print(deployment_info_item_instance.to_json())
 
 # convert the object into a dict
 deployment_info_item_dict = deployment_info_item_instance.to_dict()

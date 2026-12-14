@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_bgp_test import UnexpandedBgpTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedBgpTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedBgpTest from a JSON string
 unexpanded_bgp_test_instance = UnexpandedBgpTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedBgpTest.to_json())
+print(unexpanded_bgp_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_bgp_test_dict = unexpanded_bgp_test_instance.to_dict()

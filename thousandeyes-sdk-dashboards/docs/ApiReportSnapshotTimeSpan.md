@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_report_snapshot_time_span import ApiReportSnapshotTimeSpan
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiReportSnapshotTimeSpan that includes all required properties
 json = "{}"
 # create an instance of ApiReportSnapshotTimeSpan from a JSON string
 api_report_snapshot_time_span_instance = ApiReportSnapshotTimeSpan.from_json(json)
 # print the JSON string representation of the object
-print(ApiReportSnapshotTimeSpan.to_json())
+print(api_report_snapshot_time_span_instance.to_json())
 
 # convert the object into a dict
 api_report_snapshot_time_span_dict = api_report_snapshot_time_span_instance.to_dict()

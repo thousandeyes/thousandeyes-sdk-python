@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.generate_dashboard_snapshot_request import GenerateDashboardSnapshotRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for GenerateDashboardSnapshotRequest that includes all required properties
 json = "{}"
 # create an instance of GenerateDashboardSnapshotRequest from a JSON string
 generate_dashboard_snapshot_request_instance = GenerateDashboardSnapshotRequest.from_json(json)
 # print the JSON string representation of the object
-print(GenerateDashboardSnapshotRequest.to_json())
+print(generate_dashboard_snapshot_request_instance.to_json())
 
 # convert the object into a dict
 generate_dashboard_snapshot_request_dict = generate_dashboard_snapshot_request_instance.to_dict()

@@ -47,12 +47,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.api_instant_test import ApiInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiInstantTest that includes all required properties
 json = "{}"
 # create an instance of ApiInstantTest from a JSON string
 api_instant_test_instance = ApiInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(ApiInstantTest.to_json())
+print(api_instant_test_instance.to_json())
 
 # convert the object into a dict
 api_instant_test_dict = api_instant_test_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.resource import Resource
 
-# TODO update the JSON string below
+# Replace with a JSON object for Resource that includes all required properties
 json = "{}"
 # create an instance of Resource from a JSON string
 resource_instance = Resource.from_json(json)
 # print the JSON string representation of the object
-print(Resource.to_json())
+print(resource_instance.to_json())
 
 # convert the object into a dict
 resource_dict = resource_instance.to_dict()

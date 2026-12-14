@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_browser import EndpointBrowser
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointBrowser that includes all required properties
 json = "{}"
 # create an instance of EndpointBrowser from a JSON string
 endpoint_browser_instance = EndpointBrowser.from_json(json)
 # print the JSON string representation of the object
-print(EndpointBrowser.to_json())
+print(endpoint_browser_instance.to_json())
 
 # convert the object into a dict
 endpoint_browser_dict = endpoint_browser_instance.to_dict()

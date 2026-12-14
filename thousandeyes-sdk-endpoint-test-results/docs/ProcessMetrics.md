@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.process_metrics import ProcessMetrics
 
-# TODO update the JSON string below
+# Replace with a JSON object for ProcessMetrics that includes all required properties
 json = "{}"
 # create an instance of ProcessMetrics from a JSON string
 process_metrics_instance = ProcessMetrics.from_json(json)
 # print the JSON string representation of the object
-print(ProcessMetrics.to_json())
+print(process_metrics_instance.to_json())
 
 # convert the object into a dict
 process_metrics_dict = process_metrics_instance.to_dict()

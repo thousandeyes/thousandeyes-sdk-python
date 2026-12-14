@@ -41,7 +41,9 @@ docs/EndpointTestBase.md
 docs/EndpointTestBulkDeleteResult.md
 docs/EndpointTestBulkDeleteValidationError.md
 docs/EndpointTestLinks.md
+docs/EndpointTestPatchAgentSelectorType.md
 docs/EndpointTestProtocol.md
+docs/EndpointTestSelectorUpdate.md
 docs/EndpointTestSelfLink.md
 docs/EndpointTests.md
 docs/Error.md
@@ -103,7 +105,9 @@ src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_base.py
 src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_bulk_delete_result.py
 src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_bulk_delete_validation_error.py
 src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_links.py
+src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_patch_agent_selector_type.py
 src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_protocol.py
+src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_selector_update.py
 src/thousandeyes_sdk/endpoint_tests/models/endpoint_test_self_link.py
 src/thousandeyes_sdk/endpoint_tests/models/endpoint_tests.py
 src/thousandeyes_sdk/endpoint_tests/models/error.py

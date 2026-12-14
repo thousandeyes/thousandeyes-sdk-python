@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.account_group_role import AccountGroupRole
 
-# TODO update the JSON string below
+# Replace with a JSON object for AccountGroupRole that includes all required properties
 json = "{}"
 # create an instance of AccountGroupRole from a JSON string
 account_group_role_instance = AccountGroupRole.from_json(json)
 # print the JSON string representation of the object
-print(AccountGroupRole.to_json())
+print(account_group_role_instance.to_json())
 
 # convert the object into a dict
 account_group_role_dict = account_group_role_instance.to_dict()

@@ -30,12 +30,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.dynamic_test import DynamicTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for DynamicTest that includes all required properties
 json = "{}"
 # create an instance of DynamicTest from a JSON string
 dynamic_test_instance = DynamicTest.from_json(json)
 # print the JSON string representation of the object
-print(DynamicTest.to_json())
+print(dynamic_test_instance.to_json())
 
 # convert the object into a dict
 dynamic_test_dict = dynamic_test_instance.to_dict()

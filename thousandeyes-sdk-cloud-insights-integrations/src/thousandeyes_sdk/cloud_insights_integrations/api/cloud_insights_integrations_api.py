@@ -70,7 +70,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AwsMonitoringIntegration:
         """Create AWS flow logs monitoring integration
 
-        Creates a new AWS flow logs monitoring integration.
+        Creates a new AWS flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aws_flow_logs_integration_request: (required)
         :type aws_flow_logs_integration_request: AwsFlowLogsIntegrationRequest
@@ -148,7 +148,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AwsMonitoringIntegration]:
         """Create AWS flow logs monitoring integration
 
-        Creates a new AWS flow logs monitoring integration.
+        Creates a new AWS flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aws_flow_logs_integration_request: (required)
         :type aws_flow_logs_integration_request: AwsFlowLogsIntegrationRequest
@@ -226,7 +226,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Create AWS flow logs monitoring integration
 
-        Creates a new AWS flow logs monitoring integration.
+        Creates a new AWS flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aws_flow_logs_integration_request: (required)
         :type aws_flow_logs_integration_request: AwsFlowLogsIntegrationRequest
@@ -380,7 +380,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AwsMonitoringIntegration:
         """Create AWS inventory monitoring integration
 
-        Creates a new AWS inventory monitoring integration.
+        Creates a new AWS inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aws_inventory_integration_request: (required)
         :type aws_inventory_integration_request: AwsInventoryIntegrationRequest
@@ -458,7 +458,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AwsMonitoringIntegration]:
         """Create AWS inventory monitoring integration
 
-        Creates a new AWS inventory monitoring integration.
+        Creates a new AWS inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aws_inventory_integration_request: (required)
         :type aws_inventory_integration_request: AwsInventoryIntegrationRequest
@@ -536,7 +536,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Create AWS inventory monitoring integration
 
-        Creates a new AWS inventory monitoring integration.
+        Creates a new AWS inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aws_inventory_integration_request: (required)
         :type aws_inventory_integration_request: AwsInventoryIntegrationRequest
@@ -690,7 +690,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AzureMonitoringIntegration:
         """Create Azure flow logs monitoring integration
 
-        Creates a new Azure flow logs monitoring integration.
+        Creates a new Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param azure_flow_logs_integration_request: (required)
         :type azure_flow_logs_integration_request: AzureFlowLogsIntegrationRequest
@@ -768,7 +768,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AzureMonitoringIntegration]:
         """Create Azure flow logs monitoring integration
 
-        Creates a new Azure flow logs monitoring integration.
+        Creates a new Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param azure_flow_logs_integration_request: (required)
         :type azure_flow_logs_integration_request: AzureFlowLogsIntegrationRequest
@@ -846,7 +846,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Create Azure flow logs monitoring integration
 
-        Creates a new Azure flow logs monitoring integration.
+        Creates a new Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param azure_flow_logs_integration_request: (required)
         :type azure_flow_logs_integration_request: AzureFlowLogsIntegrationRequest
@@ -1000,7 +1000,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AzureMonitoringIntegration:
         """Create Azure inventory monitoring integration
 
-        Creates a new Azure inventory monitoring integration.
+        Creates a new Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param azure_inventory_integration_request: (required)
         :type azure_inventory_integration_request: AzureInventoryIntegrationRequest
@@ -1078,7 +1078,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AzureMonitoringIntegration]:
         """Create Azure inventory monitoring integration
 
-        Creates a new Azure inventory monitoring integration.
+        Creates a new Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param azure_inventory_integration_request: (required)
         :type azure_inventory_integration_request: AzureInventoryIntegrationRequest
@@ -1156,7 +1156,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Create Azure inventory monitoring integration
 
-        Creates a new Azure inventory monitoring integration.
+        Creates a new Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param azure_inventory_integration_request: (required)
         :type azure_inventory_integration_request: AzureInventoryIntegrationRequest
@@ -1310,7 +1310,7 @@ class CloudInsightsIntegrationsApi:
     ) -> None:
         """Delete AWS integration
 
-        Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+        Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -1388,7 +1388,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[None]:
         """Delete AWS integration
 
-        Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+        Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -1466,7 +1466,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Delete AWS integration
 
-        Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.
+        Deletes a specific AWS inventory or flow logs monitoring integration using the AWS integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -1606,7 +1606,7 @@ class CloudInsightsIntegrationsApi:
     ) -> None:
         """Delete Azure integration
 
-        Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+        Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -1684,7 +1684,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[None]:
         """Delete Azure integration
 
-        Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+        Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -1762,7 +1762,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Delete Azure integration
 
-        Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.
+        Deletes a specific Azure inventory or flow logs monitoring integration using the Azure integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -1901,7 +1901,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AwsMonitoringIntegrations:
         """List AWS integrations
 
-        Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+        Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1974,7 +1974,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AwsMonitoringIntegrations]:
         """List AWS integrations
 
-        Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+        Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2047,7 +2047,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """List AWS integrations
 
-        Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+        Retrieves all AWS inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2180,7 +2180,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AzureMonitoringIntegrations:
         """List Azure integrations
 
-        Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+        Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2253,7 +2253,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AzureMonitoringIntegrations]:
         """List Azure integrations
 
-        Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+        Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2326,7 +2326,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """List Azure integrations
 
-        Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.
+        Retrieves all Azure inventory and flow logs monitoring integrations configured for the authenticated account group in ThousandEyes.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2459,7 +2459,7 @@ class CloudInsightsIntegrationsApi:
     ) -> str:
         """Get AWS flow logs monitoring IAM policies
 
-        Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+        Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2531,7 +2531,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[str]:
         """Get AWS flow logs monitoring IAM policies
 
-        Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+        Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2603,7 +2603,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Get AWS flow logs monitoring IAM policies
 
-        Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.
+        Retrieves the AWS IAM policies required to configure an AWS flow logs monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2734,7 +2734,7 @@ class CloudInsightsIntegrationsApi:
     ) -> str:
         """Get AWS inventory monitoring IAM policies
 
-        Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
+        Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2806,7 +2806,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[str]:
         """Get AWS inventory monitoring IAM policies
 
-        Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
+        Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -2878,7 +2878,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Get AWS inventory monitoring IAM policies
 
-        Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.
+        Retrieves the AWS IAM policies required to configure an AWS inventory monitoring integration in JSON string format for the authenticated account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -3010,7 +3010,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AwsMonitoringIntegration:
         """Get AWS integration
 
-        Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+        Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3087,7 +3087,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AwsMonitoringIntegration]:
         """Get AWS integration
 
-        Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+        Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3164,7 +3164,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Get AWS integration
 
-        Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+        Retrieves details for a specific AWS inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3304,7 +3304,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AzureMonitoringIntegration:
         """Get Azure integration
 
-        Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+        Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3381,7 +3381,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AzureMonitoringIntegration]:
         """Get Azure integration
 
-        Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+        Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3458,7 +3458,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Get Azure integration
 
-        Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.
+        Retrieves details for a specific Azure inventory or flow logs monitoring integration associated with the authenticated account group using the unique integration ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3599,7 +3599,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AzureMonitoringIntegration:
         """Update Azure flow logs monitoring integration
 
-        Updates an existing Azure flow logs monitoring integration.
+        Updates an existing Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3681,7 +3681,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AzureMonitoringIntegration]:
         """Update Azure flow logs monitoring integration
 
-        Updates an existing Azure flow logs monitoring integration.
+        Updates an existing Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3763,7 +3763,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Update Azure flow logs monitoring integration
 
-        Updates an existing Azure flow logs monitoring integration.
+        Updates an existing Azure flow logs monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -3924,7 +3924,7 @@ class CloudInsightsIntegrationsApi:
     ) -> AzureMonitoringIntegration:
         """Update Azure inventory monitoring integration
 
-        Updates an existing Azure inventory monitoring integration.
+        Updates an existing Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -4006,7 +4006,7 @@ class CloudInsightsIntegrationsApi:
     ) -> ApiResponse[AzureMonitoringIntegration]:
         """Update Azure inventory monitoring integration
 
-        Updates an existing Azure inventory monitoring integration.
+        Updates an existing Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str
@@ -4088,7 +4088,7 @@ class CloudInsightsIntegrationsApi:
     ) -> RESTResponseType:
         """Update Azure inventory monitoring integration
 
-        Updates an existing Azure inventory monitoring integration.
+        Updates an existing Azure inventory monitoring integration.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation doesn't require any additional permissions. 
 
         :param integration_id: The unique ID of the AWS or Azure inventory or flow logs monitoring integration. (required)
         :type integration_id: str

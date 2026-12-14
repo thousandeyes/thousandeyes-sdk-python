@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.api_request_detail import ApiRequestDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiRequestDetail that includes all required properties
 json = "{}"
 # create an instance of ApiRequestDetail from a JSON string
 api_request_detail_instance = ApiRequestDetail.from_json(json)
 # print the JSON string representation of the object
-print(ApiRequestDetail.to_json())
+print(api_request_detail_instance.to_json())
 
 # convert the object into a dict
 api_request_detail_dict = api_request_detail_instance.to_dict()

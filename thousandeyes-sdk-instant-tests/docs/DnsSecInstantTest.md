@@ -28,12 +28,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.dns_sec_instant_test import DnsSecInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsSecInstantTest that includes all required properties
 json = "{}"
 # create an instance of DnsSecInstantTest from a JSON string
 dns_sec_instant_test_instance = DnsSecInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(DnsSecInstantTest.to_json())
+print(dns_sec_instant_test_instance.to_json())
 
 # convert the object into a dict
 dns_sec_instant_test_dict = dns_sec_instant_test_instance.to_dict()

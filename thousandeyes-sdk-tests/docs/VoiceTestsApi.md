@@ -23,11 +23,13 @@ Creates a new Voice test. This method requires Account Admin permissions.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
 from thousandeyes_sdk.tests.models.voice_test_request import VoiceTestRequest
 from thousandeyes_sdk.tests.models.voice_test_response import VoiceTestResponse
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,20 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.VoiceTestsApi(api_client)
-    voice_test_request = thousandeyes_sdk.tests.VoiceTestRequest() # VoiceTestRequest | 
+    # Example with only the required properties of VoiceTestRequest; replace the values, including any <placeholders>, with your own
+    voice_test_request = thousandeyes_sdk.tests.VoiceTestRequest.from_json(r'''{
+  "interval" : 60,
+  "targetAgentId" : "<targetAgentId>",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # VoiceTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -59,7 +66,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_voice_test(voice_test_request, aid=aid, expand=expand)
         print("The response of VoiceTestsApi->create_voice_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling VoiceTestsApi->create_voice_test: %s\n" % e)
 ```
 
@@ -115,8 +122,10 @@ Deletes the specified Voice test. This method requires Account Admin permissions
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -131,9 +140,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -145,7 +152,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete Voice test
         api_instance.delete_voice_test(test_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling VoiceTestsApi->delete_voice_test: %s\n" % e)
 ```
 
@@ -199,10 +206,12 @@ Returns details for a Voice test, including name, intervals, targets, alert rule
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
 from thousandeyes_sdk.tests.models.voice_test_response import VoiceTestResponse
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -217,9 +226,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -235,7 +242,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_voice_test(test_id, aid=aid, version_id=version_id, expand=expand)
         print("The response of VoiceTestsApi->get_voice_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling VoiceTestsApi->get_voice_test: %s\n" % e)
 ```
 
@@ -291,9 +298,11 @@ Returns a list of Voice tests and saved events.  **Note**: **Saved Events** are 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.voice_tests import VoiceTests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -308,9 +317,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -323,7 +330,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_voice_tests(aid=aid)
         print("The response of VoiceTestsApi->get_voice_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling VoiceTestsApi->get_voice_tests: %s\n" % e)
 ```
 
@@ -376,11 +383,13 @@ Updates a Voice test. Shared tests have limited updating capabilities. Only acco
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
 from thousandeyes_sdk.tests.models.voice_test_request import VoiceTestRequest
 from thousandeyes_sdk.tests.models.voice_test_response import VoiceTestResponse
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -395,16 +404,21 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.VoiceTestsApi(api_client)
     test_id = '202701' # str | Test ID
-    voice_test_request = thousandeyes_sdk.tests.VoiceTestRequest() # VoiceTestRequest | 
+    # Example with only the required properties of VoiceTestRequest; replace the values, including any <placeholders>, with your own
+    voice_test_request = thousandeyes_sdk.tests.VoiceTestRequest.from_json(r'''{
+  "interval" : 60,
+  "targetAgentId" : "<targetAgentId>",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # VoiceTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -413,7 +427,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_voice_test(test_id, voice_test_request, aid=aid, expand=expand)
         print("The response of VoiceTestsApi->update_voice_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling VoiceTestsApi->update_voice_test: %s\n" % e)
 ```
 

@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.dns_name_event_grouping import DnsNameEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsNameEventGrouping that includes all required properties
 json = "{}"
 # create an instance of DnsNameEventGrouping from a JSON string
 dns_name_event_grouping_instance = DnsNameEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(DnsNameEventGrouping.to_json())
+print(dns_name_event_grouping_instance.to_json())
 
 # convert the object into a dict
 dns_name_event_grouping_dict = dns_name_event_grouping_instance.to_dict()

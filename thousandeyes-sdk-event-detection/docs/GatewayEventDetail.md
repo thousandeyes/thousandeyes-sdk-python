@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.gateway_event_detail import GatewayEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for GatewayEventDetail that includes all required properties
 json = "{}"
 # create an instance of GatewayEventDetail from a JSON string
 gateway_event_detail_instance = GatewayEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(GatewayEventDetail.to_json())
+print(gateway_event_detail_instance.to_json())
 
 # convert the object into a dict
 gateway_event_detail_dict = gateway_event_detail_instance.to_dict()

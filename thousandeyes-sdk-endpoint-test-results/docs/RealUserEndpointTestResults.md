@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_results import RealUserEndpointTestResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for RealUserEndpointTestResults that includes all required properties
 json = "{}"
 # create an instance of RealUserEndpointTestResults from a JSON string
 real_user_endpoint_test_results_instance = RealUserEndpointTestResults.from_json(json)
 # print the JSON string representation of the object
-print(RealUserEndpointTestResults.to_json())
+print(real_user_endpoint_test_results_instance.to_json())
 
 # convert the object into a dict
 real_user_endpoint_test_results_dict = real_user_endpoint_test_results_instance.to_dict()

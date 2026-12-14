@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.agent_links import AgentLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentLinks that includes all required properties
 json = "{}"
 # create an instance of AgentLinks from a JSON string
 agent_links_instance = AgentLinks.from_json(json)
 # print the JSON string representation of the object
-print(AgentLinks.to_json())
+print(agent_links_instance.to_json())
 
 # convert the object into a dict
 agent_links_dict = agent_links_instance.to_dict()

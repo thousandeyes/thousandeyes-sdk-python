@@ -19,10 +19,12 @@ This operation creates a test snapshot based on the properties provided in the P
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.snapshots
 from thousandeyes_sdk.snapshots.models.snapshot_request import SnapshotRequest
 from thousandeyes_sdk.snapshots.models.snapshot_response import SnapshotResponse
-from thousandeyes_sdk.snapshots.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -37,16 +39,19 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.snapshots.TestSnapshotsApi(api_client)
     test_id = '202701' # str | Test ID
-    snapshot_request = thousandeyes_sdk.snapshots.SnapshotRequest() # SnapshotRequest | 
+    # Example with only the required properties of SnapshotRequest; replace the values, including any <placeholders>, with your own
+    snapshot_request = thousandeyes_sdk.snapshots.SnapshotRequest.from_json(r'''{
+  "displayName" : "Snapshot created through API",
+  "startDate" : "2024-01-01T00:00:00Z",
+  "endDate" : "2024-01-01T00:00:00Z"
+}''') # SnapshotRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -54,7 +59,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_test_snapshot(test_id, snapshot_request, aid=aid)
         print("The response of TestSnapshotsApi->create_test_snapshot:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TestSnapshotsApi->create_test_snapshot: %s\n" % e)
 ```
 

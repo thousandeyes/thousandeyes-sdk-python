@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_data_source_filters import ApiDataSourceFilters
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiDataSourceFilters that includes all required properties
 json = "{}"
 # create an instance of ApiDataSourceFilters from a JSON string
 api_data_source_filters_instance = ApiDataSourceFilters.from_json(json)
 # print the JSON string representation of the object
-print(ApiDataSourceFilters.to_json())
+print(api_data_source_filters_instance.to_json())
 
 # convert the object into a dict
 api_data_source_filters_dict = api_data_source_filters_instance.to_dict()

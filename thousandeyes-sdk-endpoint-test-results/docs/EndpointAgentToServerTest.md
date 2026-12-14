@@ -31,12 +31,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_agent_to_server_test import EndpointAgentToServerTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentToServerTest that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentToServerTest from a JSON string
 endpoint_agent_to_server_test_instance = EndpointAgentToServerTest.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentToServerTest.to_json())
+print(endpoint_agent_to_server_test_instance.to_json())
 
 # convert the object into a dict
 endpoint_agent_to_server_test_dict = endpoint_agent_to_server_test_instance.to_dict()

@@ -29,6 +29,249 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
         self.api = EndpointAgentsApi(self.api_client)
 
 
+    def test_bulk_restore_endpoint_agents_happy_path(self) -> None:
+        """Integration test for bulk_restore_endpoint_agents success path"""
+        request_body_json = """
+        
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+        
+                """
+        endpoint_agent_bulk_restore_request = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreRequest.from_json(request_body_json)
+        aid = '1234'
+        response_body_json = """
+                {
+                  "_links" : {
+                    "self" : {
+                      "hreflang" : "hreflang",
+                      "templated" : true,
+                      "profile" : "profile",
+                      "name" : "name",
+                      "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                      "type" : "type",
+                      "deprecation" : "deprecation",
+                      "title" : "title"
+                    }
+                  },
+                  "items" : [ {
+                    "agentId" : "unknown-agent",
+                    "code" : "agent-not-found",
+                    "_links" : {
+                      "agent" : {
+                        "href" : "https://api.thousandeyes.com/v7/endpoint/agents/861b7557-cd57-4bbb-b648-00bddf88ef49?includeDeleted=true&aid=1234"
+                      }
+                    },
+                    "detail" : "Recovery accepted",
+                    "status" : 202
+                  }, {
+                    "agentId" : "unknown-agent",
+                    "code" : "agent-not-found",
+                    "_links" : {
+                      "agent" : {
+                        "href" : "https://api.thousandeyes.com/v7/endpoint/agents/861b7557-cd57-4bbb-b648-00bddf88ef49?includeDeleted=true&aid=1234"
+                      }
+                    },
+                    "detail" : "Recovery accepted",
+                    "status" : 202
+                  } ]
+                }
+                """
+        expected_response = json.loads(response_body_json)
+        response = self.api.bulk_restore_endpoint_agents(
+
+            endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+
+            aid=aid,
+
+            _headers=self.te_headers("bulk_restore_endpoint_agents"),
+        )
+        assert_constructed_model_matches_example_json(response, expected_response)
+
+
+    def test_bulk_restore_endpoint_agents_error_400(self) -> None:
+        """Integration test for bulk_restore_endpoint_agents error path (HTTP 400)"""
+        request_body_json = """
+        
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+        
+                """
+        endpoint_agent_bulk_restore_request = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreRequest.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "errors" : [ {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  }, {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  } ],
+                  "status" : 0
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(400)
+        ) as context:
+            self.api.bulk_restore_endpoint_agents(
+
+                endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+
+                aid=aid,
+
+                _headers=self.te_headers("bulk_restore_endpoint_agents", error_status="400"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
+    def test_bulk_restore_endpoint_agents_error_401(self) -> None:
+        """Integration test for bulk_restore_endpoint_agents error path (HTTP 401)"""
+        request_body_json = """
+        
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+        
+                """
+        endpoint_agent_bulk_restore_request = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreRequest.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "error_description" : "Invalid access token",
+                  "error" : "invalid_token"
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(401)
+        ) as context:
+            self.api.bulk_restore_endpoint_agents(
+
+                endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+
+                aid=aid,
+
+                _headers=self.te_headers("bulk_restore_endpoint_agents", error_status="401"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
+    def test_bulk_restore_endpoint_agents_error_403(self) -> None:
+        """Integration test for bulk_restore_endpoint_agents error path (HTTP 403)"""
+        request_body_json = """
+        
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+        
+                """
+        endpoint_agent_bulk_restore_request = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreRequest.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(403)
+        ) as context:
+            self.api.bulk_restore_endpoint_agents(
+
+                endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+
+                aid=aid,
+
+                _headers=self.te_headers("bulk_restore_endpoint_agents", error_status="403"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
+    def test_bulk_restore_endpoint_agents_error_429(self) -> None:
+        """Integration test for bulk_restore_endpoint_agents error path (HTTP 429)"""
+        request_body_json = """
+        
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+        
+                """
+        endpoint_agent_bulk_restore_request = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreRequest.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(429)
+        ) as context:
+            self.api.bulk_restore_endpoint_agents(
+
+                endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+
+                aid=aid,
+
+                _headers=self.te_headers("bulk_restore_endpoint_agents", error_status="429"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
+    def test_bulk_restore_endpoint_agents_error_500(self) -> None:
+        """Integration test for bulk_restore_endpoint_agents error path (HTTP 500)"""
+        request_body_json = """
+        
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+        
+                """
+        endpoint_agent_bulk_restore_request = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreRequest.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(500)
+        ) as context:
+            self.api.bulk_restore_endpoint_agents(
+
+                endpoint_agent_bulk_restore_request=endpoint_agent_bulk_restore_request,
+
+                aid=aid,
+
+                _headers=self.te_headers("bulk_restore_endpoint_agents", error_status="500"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
+
+
     def test_delete_endpoint_agent_happy_path(self) -> None:
         """Integration test for delete_endpoint_agent success path"""
         agent_id = 'agent_id_example'
@@ -300,6 +543,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -627,6 +871,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -1016,6 +1261,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1213,6 +1459,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1786,6 +2033,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -2039,6 +2287,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     'clients'
                     ]
         include_deleted = False
+        deleted_only = False
         use_all_permitted_aids = False
         agent_name = 'agent_name_example'
         computer_name = 'computer_name_example'
@@ -2181,6 +2430,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -2378,6 +2628,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -2477,6 +2728,8 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
 
             include_deleted=include_deleted,
 
+            deleted_only=deleted_only,
+
             use_all_permitted_aids=use_all_permitted_aids,
 
             agent_name=agent_name,
@@ -2497,6 +2750,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     'clients'
                     ]
         include_deleted = False
+        deleted_only = False
         use_all_permitted_aids = False
         agent_name = 'agent_name_example'
         computer_name = 'computer_name_example'
@@ -2522,6 +2776,8 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
 
                 include_deleted=include_deleted,
 
+                deleted_only=deleted_only,
+
                 use_all_permitted_aids=use_all_permitted_aids,
 
                 agent_name=agent_name,
@@ -2542,6 +2798,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     'clients'
                     ]
         include_deleted = False
+        deleted_only = False
         use_all_permitted_aids = False
         agent_name = 'agent_name_example'
         computer_name = 'computer_name_example'
@@ -2570,6 +2827,8 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
 
                 include_deleted=include_deleted,
 
+                deleted_only=deleted_only,
+
                 use_all_permitted_aids=use_all_permitted_aids,
 
                 agent_name=agent_name,
@@ -2590,6 +2849,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     'clients'
                     ]
         include_deleted = False
+        deleted_only = False
         use_all_permitted_aids = False
         agent_name = 'agent_name_example'
         computer_name = 'computer_name_example'
@@ -2617,6 +2877,8 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                 expand=expand,
 
                 include_deleted=include_deleted,
+
+                deleted_only=deleted_only,
 
                 use_all_permitted_aids=use_all_permitted_aids,
 
@@ -2866,6 +3128,7 @@ class TestEndpointAgentsApiIntegration(IntegrationTestBase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {

@@ -21,10 +21,12 @@ Creates a new device for emulation.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.emulation
 from thousandeyes_sdk.emulation.models.emulated_device import EmulatedDevice
 from thousandeyes_sdk.emulation.models.emulated_device_response import EmulatedDeviceResponse
-from thousandeyes_sdk.emulation.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -39,15 +41,18 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.emulation.EmulationApi(api_client)
-    emulated_device = thousandeyes_sdk.emulation.EmulatedDevice() # EmulatedDevice | 
+    # Example with only the required properties of EmulatedDevice; replace the values, including any <placeholders>, with your own
+    emulated_device = thousandeyes_sdk.emulation.EmulatedDevice.from_json(r'''{
+  "category" : "desktop",
+  "width" : 1024,
+  "height" : 768
+}''') # EmulatedDevice | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -55,7 +60,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_emulated_device(emulated_device, aid=aid)
         print("The response of EmulationApi->create_emulated_device:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EmulationApi->create_emulated_device: %s\n" % e)
 ```
 
@@ -107,10 +112,12 @@ Retrieves a list of emulated devices available for browser tests.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.emulation
 from thousandeyes_sdk.emulation.models.emulated_device_responses import EmulatedDeviceResponses
 from thousandeyes_sdk.emulation.models.expand_emulated_device_options import ExpandEmulatedDeviceOptions
-from thousandeyes_sdk.emulation.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -125,9 +132,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -140,7 +145,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_emulated_devices(expand=expand)
         print("The response of EmulationApi->get_emulated_devices:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EmulationApi->get_emulated_devices: %s\n" % e)
 ```
 
@@ -191,9 +196,11 @@ Retrieves a list of user-agent strings.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.emulation
 from thousandeyes_sdk.emulation.models.user_agents import UserAgents
-from thousandeyes_sdk.emulation.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -208,9 +215,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -223,7 +228,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_user_agents(aid=aid)
         print("The response of EmulationApi->get_user_agents:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EmulationApi->get_user_agents: %s\n" % e)
 ```
 

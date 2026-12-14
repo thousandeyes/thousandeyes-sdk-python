@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_coordinates import RealUserEndpointTestCoordinates
 
-# TODO update the JSON string below
+# Replace with a JSON object for RealUserEndpointTestCoordinates that includes all required properties
 json = "{}"
 # create an instance of RealUserEndpointTestCoordinates from a JSON string
 real_user_endpoint_test_coordinates_instance = RealUserEndpointTestCoordinates.from_json(json)
 # print the JSON string representation of the object
-print(RealUserEndpointTestCoordinates.to_json())
+print(real_user_endpoint_test_coordinates_instance.to_json())
 
 # convert the object into a dict
 real_user_endpoint_test_coordinates_dict = real_user_endpoint_test_coordinates_instance.to_dict()

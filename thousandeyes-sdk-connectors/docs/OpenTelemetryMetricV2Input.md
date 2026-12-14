@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_metric_v2_input import OpenTelemetryMetricV2Input
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryMetricV2Input that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryMetricV2Input from a JSON string
 open_telemetry_metric_v2_input_instance = OpenTelemetryMetricV2Input.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryMetricV2Input.to_json())
+print(open_telemetry_metric_v2_input_instance.to_json())
 
 # convert the object into a dict
 open_telemetry_metric_v2_input_dict = open_telemetry_metric_v2_input_instance.to_dict()

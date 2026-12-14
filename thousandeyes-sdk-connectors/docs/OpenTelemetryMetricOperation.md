@@ -1,35 +1,30 @@
 # OpenTelemetryMetricOperation
 
 
-## Properties
+## Composed model
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
-**id** | **str** | The unique ID of the resource. | [optional] [readonly]
-**last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
-**name** | **str** | The operation name, up to 255 characters after trimming. |
-**enabled** | **bool** | Whether the operation is enabled. |
-**signal** | **str** | The OpenTelemetry signal. Cannot be changed after creation. |
-**data_model_version** | **str** | The data model version. Cannot be changed after creation. |
-**type** | [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional]
-**input** | [**OpenTelemetryMetricV2Input**](OpenTelemetryMetricV2Input.md) |  |
-**processors** | [**OpenTelemetryMetricV2Processors**](OpenTelemetryMetricV2Processors.md) |  | [optional]
-**status** | [**OperationStatus**](OperationStatus.md) | The delivery status, independent of whether the operation is enabled. | [optional] [readonly]
-**last_success** | **datetime** | The last successful export time, or null if unavailable. | [optional] [readonly]
-**last_failure** | **datetime** | The last failed export time, or null if unavailable. | [optional] [readonly]
+`OpenTelemetryMetricOperation` is one of the following types. The value is stored in its `actual_instance` attribute.
+
+- [OpenTelemetryMetricV1Operation](OpenTelemetryMetricV1Operation.md)
+- [OpenTelemetryMetricV2Operation](OpenTelemetryMetricV2Operation.md)
+
+The `dataModelVersion` property determines which type is used.
 
 ## Example
 
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_metric_operation import OpenTelemetryMetricOperation
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryMetricOperation that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryMetricOperation from a JSON string
 open_telemetry_metric_operation_instance = OpenTelemetryMetricOperation.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryMetricOperation.to_json())
+print(open_telemetry_metric_operation_instance.to_json())
+# the deserialized value is an instance of one of the types listed above
+print(type(open_telemetry_metric_operation_instance.actual_instance).__name__)
+# wrap an instance of one of the types listed above
+open_telemetry_metric_operation_wrapped = OpenTelemetryMetricOperation(actual_instance=open_telemetry_metric_operation_instance.actual_instance)
 
 # convert the object into a dict
 open_telemetry_metric_operation_dict = open_telemetry_metric_operation_instance.to_dict()

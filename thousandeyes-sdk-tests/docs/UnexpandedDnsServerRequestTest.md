@@ -42,12 +42,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.unexpanded_dns_server_request_test import UnexpandedDnsServerRequestTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedDnsServerRequestTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedDnsServerRequestTest from a JSON string
 unexpanded_dns_server_request_test_instance = UnexpandedDnsServerRequestTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedDnsServerRequestTest.to_json())
+print(unexpanded_dns_server_request_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_dns_server_request_test_dict = unexpanded_dns_server_request_test_instance.to_dict()

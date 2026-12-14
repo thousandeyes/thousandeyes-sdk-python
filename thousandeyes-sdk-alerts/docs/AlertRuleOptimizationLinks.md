@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.alert_rule_optimization_links import AlertRuleOptimizationLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for AlertRuleOptimizationLinks that includes all required properties
 json = "{}"
 # create an instance of AlertRuleOptimizationLinks from a JSON string
 alert_rule_optimization_links_instance = AlertRuleOptimizationLinks.from_json(json)
 # print the JSON string representation of the object
-print(AlertRuleOptimizationLinks.to_json())
+print(alert_rule_optimization_links_instance.to_json())
 
 # convert the object into a dict
 alert_rule_optimization_links_dict = alert_rule_optimization_links_instance.to_dict()

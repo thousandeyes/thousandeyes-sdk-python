@@ -25,9 +25,11 @@ Creates a OpenTelemetry connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.open_telemetry_connector import OpenTelemetryConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,22 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.OpenTelemetryConnectorsApi(api_client)
-    open_telemetry_connector = {"type":"opentelemetry","name":"OTLP export","transport":"http","target":"https://collector.example.com/v1/metrics","authentication":{"type":"bearer-token","token":"replace-with-token"}} # OpenTelemetryConnector |
+    open_telemetry_connector = thousandeyes_sdk.connectors.OpenTelemetryConnector.from_json(r'''{
+  "type" : "opentelemetry",
+  "name" : "OTLP export",
+  "transport" : "http",
+  "target" : "https://collector.example.com/v1/metrics",
+  "authentication" : {
+    "type" : "bearer-token",
+    "token" : "replace-with-token"
+  }
+}''') # OpenTelemetryConnector |
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -58,7 +67,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_open_telemetry_connector(open_telemetry_connector, aid=aid)
         print("The response of OpenTelemetryConnectorsApi->create_open_telemetry_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling OpenTelemetryConnectorsApi->create_open_telemetry_connector: %s\n" % e)
 ```
 
@@ -111,8 +120,10 @@ Deletes the OpenTelemetry connector specified by ID. The associated operation is
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -127,9 +138,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -141,7 +150,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete OpenTelemetry Connector
         api_instance.delete_open_telemetry_connector(id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling OpenTelemetryConnectorsApi->delete_open_telemetry_connector: %s\n" % e)
 ```
 
@@ -193,9 +202,11 @@ Returns the OpenTelemetry connector specified by ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.open_telemetry_connector import OpenTelemetryConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -210,9 +221,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +235,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_open_telemetry_connector(id, aid=aid)
         print("The response of OpenTelemetryConnectorsApi->get_open_telemetry_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling OpenTelemetryConnectorsApi->get_open_telemetry_connector: %s\n" % e)
 ```
 
@@ -278,9 +287,11 @@ Returns a list of OpenTelemetry connectors.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.open_telemetry_connectors import OpenTelemetryConnectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -295,9 +306,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -310,7 +319,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_open_telemetry_connectors(aid=aid)
         print("The response of OpenTelemetryConnectorsApi->get_open_telemetry_connectors:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling OpenTelemetryConnectorsApi->get_open_telemetry_connectors: %s\n" % e)
 ```
 
@@ -361,9 +370,11 @@ Returns the IDs of operations assigned to the connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -378,9 +389,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -394,7 +403,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.list_open_telemetry_connector_operations(id, aid=aid)
         print("The response of OpenTelemetryConnectorsApi->list_open_telemetry_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling OpenTelemetryConnectorsApi->list_open_telemetry_connector_operations: %s\n" % e)
 ```
 
@@ -446,9 +455,11 @@ Assigns an operation to the connector, replacing any existing assignment. An emp
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -463,9 +474,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -480,7 +489,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.set_open_telemetry_connector_operations(id, request_body, aid=aid)
         print("The response of OpenTelemetryConnectorsApi->set_open_telemetry_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling OpenTelemetryConnectorsApi->set_open_telemetry_connector_operations: %s\n" % e)
 ```
 
@@ -492,7 +501,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| The connector ID. |
- **request_body** | [**List[str]**](str.md)|  |
+ **request_body** | **List[str]**|  |
  **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional]
 
 ### Return type
@@ -533,9 +542,11 @@ Updates the OpenTelemetry connector specified by ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.open_telemetry_connector import OpenTelemetryConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -550,16 +561,23 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.OpenTelemetryConnectorsApi(api_client)
     id = 'cb1b8033-ea2d-4e9b-a920-fe87850693cf' # str | The connector ID.
-    open_telemetry_connector = {"type":"opentelemetry","name":"OTLP export","transport":"http","target":"https://collector.example.com/v1/metrics","authentication":{"type":"bearer-token","token":"replace-with-token"}} # OpenTelemetryConnector |
+    open_telemetry_connector = thousandeyes_sdk.connectors.OpenTelemetryConnector.from_json(r'''{
+  "type" : "opentelemetry",
+  "name" : "OTLP export",
+  "transport" : "http",
+  "target" : "https://collector.example.com/v1/metrics",
+  "authentication" : {
+    "type" : "bearer-token",
+    "token" : "replace-with-token"
+  }
+}''') # OpenTelemetryConnector |
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -567,7 +585,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_open_telemetry_connector(id, open_telemetry_connector, aid=aid)
         print("The response of OpenTelemetryConnectorsApi->update_open_telemetry_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling OpenTelemetryConnectorsApi->update_open_telemetry_connector: %s\n" % e)
 ```
 

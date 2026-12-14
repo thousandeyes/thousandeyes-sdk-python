@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.test_monitors_properties import TestMonitorsProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestMonitorsProperties that includes all required properties
 json = "{}"
 # create an instance of TestMonitorsProperties from a JSON string
 test_monitors_properties_instance = TestMonitorsProperties.from_json(json)
 # print the JSON string representation of the object
-print(TestMonitorsProperties.to_json())
+print(test_monitors_properties_instance.to_json())
 
 # convert the object into a dict
 test_monitors_properties_dict = test_monitors_properties_instance.to_dict()

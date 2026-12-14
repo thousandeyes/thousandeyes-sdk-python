@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_agent_status_ip_info import ApiAgentStatusIpInfo
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiAgentStatusIpInfo that includes all required properties
 json = "{}"
 # create an instance of ApiAgentStatusIpInfo from a JSON string
 api_agent_status_ip_info_instance = ApiAgentStatusIpInfo.from_json(json)
 # print the JSON string representation of the object
-print(ApiAgentStatusIpInfo.to_json())
+print(api_agent_status_ip_info_instance.to_json())
 
 # convert the object into a dict
 api_agent_status_ip_info_dict = api_agent_status_ip_info_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.list_endpoint_agents_response import ListEndpointAgentsResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for ListEndpointAgentsResponse that includes all required properties
 json = "{}"
 # create an instance of ListEndpointAgentsResponse from a JSON string
 list_endpoint_agents_response_instance = ListEndpointAgentsResponse.from_json(json)
 # print the JSON string representation of the object
-print(ListEndpointAgentsResponse.to_json())
+print(list_endpoint_agents_response_instance.to_json())
 
 # convert the object into a dict
 list_endpoint_agents_response_dict = list_endpoint_agents_response_instance.to_dict()

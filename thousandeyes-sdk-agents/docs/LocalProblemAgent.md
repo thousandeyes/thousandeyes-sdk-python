@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.local_problem_agent import LocalProblemAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for LocalProblemAgent that includes all required properties
 json = "{}"
 # create an instance of LocalProblemAgent from a JSON string
 local_problem_agent_instance = LocalProblemAgent.from_json(json)
 # print the JSON string representation of the object
-print(LocalProblemAgent.to_json())
+print(local_problem_agent_instance.to_json())
 
 # convert the object into a dict
 local_problem_agent_dict = local_problem_agent_instance.to_dict()

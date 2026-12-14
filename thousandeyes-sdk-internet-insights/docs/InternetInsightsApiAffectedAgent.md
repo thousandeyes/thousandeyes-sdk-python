@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.internet_insights_api_affected_agent import InternetInsightsApiAffectedAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for InternetInsightsApiAffectedAgent that includes all required properties
 json = "{}"
 # create an instance of InternetInsightsApiAffectedAgent from a JSON string
 internet_insights_api_affected_agent_instance = InternetInsightsApiAffectedAgent.from_json(json)
 # print the JSON string representation of the object
-print(InternetInsightsApiAffectedAgent.to_json())
+print(internet_insights_api_affected_agent_instance.to_json())
 
 # convert the object into a dict
 internet_insights_api_affected_agent_dict = internet_insights_api_affected_agent_instance.to_dict()

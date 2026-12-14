@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.update_snapshot_expiration_date_api_request import UpdateSnapshotExpirationDateApiRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UpdateSnapshotExpirationDateApiRequest that includes all required properties
 json = "{}"
 # create an instance of UpdateSnapshotExpirationDateApiRequest from a JSON string
 update_snapshot_expiration_date_api_request_instance = UpdateSnapshotExpirationDateApiRequest.from_json(json)
 # print the JSON string representation of the object
-print(UpdateSnapshotExpirationDateApiRequest.to_json())
+print(update_snapshot_expiration_date_api_request_instance.to_json())
 
 # convert the object into a dict
 update_snapshot_expiration_date_api_request_dict = update_snapshot_expiration_date_api_request_instance.to_dict()

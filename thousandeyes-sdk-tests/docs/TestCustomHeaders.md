@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.test_custom_headers import TestCustomHeaders
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestCustomHeaders that includes all required properties
 json = "{}"
 # create an instance of TestCustomHeaders from a JSON string
 test_custom_headers_instance = TestCustomHeaders.from_json(json)
 # print the JSON string representation of the object
-print(TestCustomHeaders.to_json())
+print(test_custom_headers_instance.to_json())
 
 # convert the object into a dict
 test_custom_headers_dict = test_custom_headers_instance.to_dict()

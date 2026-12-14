@@ -30,12 +30,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_test_table_widget import ApiTestTableWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiTestTableWidget that includes all required properties
 json = "{}"
 # create an instance of ApiTestTableWidget from a JSON string
 api_test_table_widget_instance = ApiTestTableWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiTestTableWidget.to_json())
+print(api_test_table_widget_instance.to_json())
 
 # convert the object into a dict
 api_test_table_widget_dict = api_test_table_widget_instance.to_dict()

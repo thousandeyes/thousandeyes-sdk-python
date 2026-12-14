@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.legacy_default_timespan import LegacyDefaultTimespan
 
-# TODO update the JSON string below
+# Replace with a JSON object for LegacyDefaultTimespan that includes all required properties
 json = "{}"
 # create an instance of LegacyDefaultTimespan from a JSON string
 legacy_default_timespan_instance = LegacyDefaultTimespan.from_json(json)
 # print the JSON string representation of the object
-print(LegacyDefaultTimespan.to_json())
+print(legacy_default_timespan_instance.to_json())
 
 # convert the object into a dict
 legacy_default_timespan_dict = legacy_default_timespan_instance.to_dict()

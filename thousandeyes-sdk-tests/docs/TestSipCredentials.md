@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.test_sip_credentials import TestSipCredentials
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestSipCredentials that includes all required properties
 json = "{}"
 # create an instance of TestSipCredentials from a JSON string
 test_sip_credentials_instance = TestSipCredentials.from_json(json)
 # print the JSON string representation of the object
-print(TestSipCredentials.to_json())
+print(test_sip_credentials_instance.to_json())
 
 # convert the object into a dict
 test_sip_credentials_dict = test_sip_credentials_instance.to_dict()

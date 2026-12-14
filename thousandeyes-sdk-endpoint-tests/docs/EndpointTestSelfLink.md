@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.endpoint_test_self_link import EndpointTestSelfLink
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointTestSelfLink that includes all required properties
 json = "{}"
 # create an instance of EndpointTestSelfLink from a JSON string
 endpoint_test_self_link_instance = EndpointTestSelfLink.from_json(json)
 # print the JSON string representation of the object
-print(EndpointTestSelfLink.to_json())
+print(endpoint_test_self_link_instance.to_json())
 
 # convert the object into a dict
 endpoint_test_self_link_dict = endpoint_test_self_link_instance.to_dict()

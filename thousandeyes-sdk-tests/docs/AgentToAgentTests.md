@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.agent_to_agent_tests import AgentToAgentTests
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentToAgentTests that includes all required properties
 json = "{}"
 # create an instance of AgentToAgentTests from a JSON string
 agent_to_agent_tests_instance = AgentToAgentTests.from_json(json)
 # print the JSON string representation of the object
-print(AgentToAgentTests.to_json())
+print(agent_to_agent_tests_instance.to_json())
 
 # convert the object into a dict
 agent_to_agent_tests_dict = agent_to_agent_tests_instance.to_dict()

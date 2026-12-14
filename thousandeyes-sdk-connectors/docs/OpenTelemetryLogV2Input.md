@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_log_v2_input import OpenTelemetryLogV2Input
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryLogV2Input that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryLogV2Input from a JSON string
 open_telemetry_log_v2_input_instance = OpenTelemetryLogV2Input.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryLogV2Input.to_json())
+print(open_telemetry_log_v2_input_instance.to_json())
 
 # convert the object into a dict
 open_telemetry_log_v2_input_dict = open_telemetry_log_v2_input_instance.to_dict()

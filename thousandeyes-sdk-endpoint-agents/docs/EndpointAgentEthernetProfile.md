@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_agent_ethernet_profile import EndpointAgentEthernetProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentEthernetProfile that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentEthernetProfile from a JSON string
 endpoint_agent_ethernet_profile_instance = EndpointAgentEthernetProfile.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentEthernetProfile.to_json())
+print(endpoint_agent_ethernet_profile_instance.to_json())
 
 # convert the object into a dict
 endpoint_agent_ethernet_profile_dict = endpoint_agent_ethernet_profile_instance.to_dict()

@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.api_affected_target import ApiAffectedTarget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiAffectedTarget that includes all required properties
 json = "{}"
 # create an instance of ApiAffectedTarget from a JSON string
 api_affected_target_instance = ApiAffectedTarget.from_json(json)
 # print the JSON string representation of the object
-print(ApiAffectedTarget.to_json())
+print(api_affected_target_instance.to_json())
 
 # convert the object into a dict
 api_affected_target_dict = api_affected_target_instance.to_dict()

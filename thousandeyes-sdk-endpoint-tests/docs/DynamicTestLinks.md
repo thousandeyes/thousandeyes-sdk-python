@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.dynamic_test_links import DynamicTestLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for DynamicTestLinks that includes all required properties
 json = "{}"
 # create an instance of DynamicTestLinks from a JSON string
 dynamic_test_links_instance = DynamicTestLinks.from_json(json)
 # print the JSON string representation of the object
-print(DynamicTestLinks.to_json())
+print(dynamic_test_links_instance.to_json())
 
 # convert the object into a dict
 dynamic_test_links_dict = dynamic_test_links_instance.to_dict()

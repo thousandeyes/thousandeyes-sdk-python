@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.agent_to_server_properties import AgentToServerProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentToServerProperties that includes all required properties
 json = "{}"
 # create an instance of AgentToServerProperties from a JSON string
 agent_to_server_properties_instance = AgentToServerProperties.from_json(json)
 # print the JSON string representation of the object
-print(AgentToServerProperties.to_json())
+print(agent_to_server_properties_instance.to_json())
 
 # convert the object into a dict
 agent_to_server_properties_dict = agent_to_server_properties_instance.to_dict()

@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.source_interface_test_request import SourceInterfaceTestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for SourceInterfaceTestRequest that includes all required properties
 json = "{}"
 # create an instance of SourceInterfaceTestRequest from a JSON string
 source_interface_test_request_instance = SourceInterfaceTestRequest.from_json(json)
 # print the JSON string representation of the object
-print(SourceInterfaceTestRequest.to_json())
+print(source_interface_test_request_instance.to_json())
 
 # convert the object into a dict
 source_interface_test_request_dict = source_interface_test_request_instance.to_dict()

@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.conjur_connector import ConjurConnector
 
-# TODO update the JSON string below
+# Replace with a JSON object for ConjurConnector that includes all required properties
 json = "{}"
 # create an instance of ConjurConnector from a JSON string
 conjur_connector_instance = ConjurConnector.from_json(json)
 # print the JSON string representation of the object
-print(ConjurConnector.to_json())
+print(conjur_connector_instance.to_json())
 
 # convert the object into a dict
 conjur_connector_dict = conjur_connector_instance.to_dict()

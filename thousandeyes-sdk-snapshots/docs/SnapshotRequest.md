@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.snapshots.models.snapshot_request import SnapshotRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for SnapshotRequest that includes all required properties
 json = "{}"
 # create an instance of SnapshotRequest from a JSON string
 snapshot_request_instance = SnapshotRequest.from_json(json)
 # print the JSON string representation of the object
-print(SnapshotRequest.to_json())
+print(snapshot_request_instance.to_json())
 
 # convert the object into a dict
 snapshot_request_dict = snapshot_request_instance.to_dict()

@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.dynamic_base_endpoint_test_result import DynamicBaseEndpointTestResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for DynamicBaseEndpointTestResult that includes all required properties
 json = "{}"
 # create an instance of DynamicBaseEndpointTestResult from a JSON string
 dynamic_base_endpoint_test_result_instance = DynamicBaseEndpointTestResult.from_json(json)
 # print the JSON string representation of the object
-print(DynamicBaseEndpointTestResult.to_json())
+print(dynamic_base_endpoint_test_result_instance.to_json())
 
 # convert the object into a dict
 dynamic_base_endpoint_test_result_dict = dynamic_base_endpoint_test_result_instance.to_dict()

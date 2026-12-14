@@ -57,6 +57,7 @@ class EndpointAgent(BaseModel):
     last_seen: Optional[datetime] = Field(default=None, description="The last time the agent checked-in.", alias="lastSeen")
     status: Optional[Status] = None
     deleted: Optional[StrictBool] = None
+    deleted_at: Optional[datetime] = Field(default=None, description="Date and time when the agent was deleted. Omitted for active agents or when the deletion timestamp is unavailable. ", alias="deletedAt")
     version: Optional[StrictStr] = Field(default=None, description="Version of the agent software running.")
     target_version: Optional[StrictStr] = Field(default=None, description="The latest available version of the agent. This field is populated only if expand includes `targetVersion`.", alias="targetVersion")
     created_at: Optional[datetime] = Field(default=None, alias="createdAt")
@@ -78,7 +79,7 @@ class EndpointAgent(BaseModel):
     battery_metrics: Optional[BatteryMetrics] = Field(default=None, alias="batteryMetrics")
     cellular_profile: Optional[CellularProfile] = Field(default=None, alias="cellularProfile")
     links: Optional[SelfLinks] = Field(default=None, alias="_links")
-    __properties: ClassVar[List[str]] = ["id", "aid", "name", "computerName", "freeDiskSpaceNormalized", "osVersion", "platform", "kernelVersion", "manufacturer", "model", "nicDriverVersion", "nicModel", "serialNumber", "lastSeen", "status", "deleted", "version", "targetVersion", "createdAt", "numberOfClients", "publicIP", "location", "clients", "totalMemory", "agentType", "vpnProfiles", "externalMetadata", "agentExplainabilityFailures", "deploymentInfo", "networkInterfaceProfiles", "asnDetails", "licenseType", "tcpDriverAvailable", "npcapVersion", "batteryMetrics", "cellularProfile", "_links"]
+    __properties: ClassVar[List[str]] = ["id", "aid", "name", "computerName", "freeDiskSpaceNormalized", "osVersion", "platform", "kernelVersion", "manufacturer", "model", "nicDriverVersion", "nicModel", "serialNumber", "lastSeen", "status", "deleted", "deletedAt", "version", "targetVersion", "createdAt", "numberOfClients", "publicIP", "location", "clients", "totalMemory", "agentType", "vpnProfiles", "externalMetadata", "agentExplainabilityFailures", "deploymentInfo", "networkInterfaceProfiles", "asnDetails", "licenseType", "tcpDriverAvailable", "npcapVersion", "batteryMetrics", "cellularProfile", "_links"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -137,6 +138,7 @@ class EndpointAgent(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
@@ -151,6 +153,7 @@ class EndpointAgent(BaseModel):
             "serial_number",
             "last_seen",
             "deleted",
+            "deleted_at",
             "version",
             "target_version",
             "created_at",
@@ -273,6 +276,7 @@ class EndpointAgent(BaseModel):
             "lastSeen": obj.get("lastSeen"),
             "status": obj.get("status"),
             "deleted": obj.get("deleted"),
+            "deletedAt": obj.get("deletedAt"),
             "version": obj.get("version"),
             "targetVersion": obj.get("targetVersion"),
             "createdAt": obj.get("createdAt"),

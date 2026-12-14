@@ -2,30 +2,31 @@
 
 The authentication settings. Custom Authorization headers take precedence. Masked values retain the corresponding secret when the authentication method is unchanged.
 
-## Properties
+## Composed model
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
-**username** | **str** |  |
-**password** | **str** |  |
-**type** | [**AuthenticationType**](AuthenticationType.md) |  |
-**token** | **str** |  |
-**oauth_client_id** | **str** |  |
-**oauth_token_url** | **str** |  |
-**oauth_client_secret** | **str** |  |
-**scope** | **str** |  | [optional]
+`OpenTelemetryConnectorAuthentication` is one of the following types. The value is stored in its `actual_instance` attribute.
+
+- [BasicAuthentication](BasicAuthentication.md)
+- [BearerTokenAuthentication](BearerTokenAuthentication.md)
+- [OauthClientCredentialsAuthentication](OauthClientCredentialsAuthentication.md)
+
+The `type` property determines which type is used.
 
 ## Example
 
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_connector_authentication import OpenTelemetryConnectorAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryConnectorAuthentication that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryConnectorAuthentication from a JSON string
 open_telemetry_connector_authentication_instance = OpenTelemetryConnectorAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryConnectorAuthentication.to_json())
+print(open_telemetry_connector_authentication_instance.to_json())
+# the deserialized value is an instance of one of the types listed above
+print(type(open_telemetry_connector_authentication_instance.actual_instance).__name__)
+# wrap an instance of one of the types listed above
+open_telemetry_connector_authentication_wrapped = OpenTelemetryConnectorAuthentication(actual_instance=open_telemetry_connector_authentication_instance.actual_instance)
 
 # convert the object into a dict
 open_telemetry_connector_authentication_dict = open_telemetry_connector_authentication_instance.to_dict()

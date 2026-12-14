@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_dashboard_filter_user_details import ApiDashboardFilterUserDetails
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiDashboardFilterUserDetails that includes all required properties
 json = "{}"
 # create an instance of ApiDashboardFilterUserDetails from a JSON string
 api_dashboard_filter_user_details_instance = ApiDashboardFilterUserDetails.from_json(json)
 # print the JSON string representation of the object
-print(ApiDashboardFilterUserDetails.to_json())
+print(api_dashboard_filter_user_details_instance.to_json())
 
 # convert the object into a dict
 api_dashboard_filter_user_details_dict = api_dashboard_filter_user_details_instance.to_dict()

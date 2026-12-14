@@ -36,12 +36,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.voice_instant_test_response import VoiceInstantTestResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for VoiceInstantTestResponse that includes all required properties
 json = "{}"
 # create an instance of VoiceInstantTestResponse from a JSON string
 voice_instant_test_response_instance = VoiceInstantTestResponse.from_json(json)
 # print the JSON string representation of the object
-print(VoiceInstantTestResponse.to_json())
+print(voice_instant_test_response_instance.to_json())
 
 # convert the object into a dict
 voice_instant_test_response_dict = voice_instant_test_response_instance.to_dict()

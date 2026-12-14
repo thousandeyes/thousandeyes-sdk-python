@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.interface_groups import InterfaceGroups
 
-# TODO update the JSON string below
+# Replace with a JSON object for InterfaceGroups that includes all required properties
 json = "{}"
 # create an instance of InterfaceGroups from a JSON string
 interface_groups_instance = InterfaceGroups.from_json(json)
 # print the JSON string representation of the object
-print(InterfaceGroups.to_json())
+print(interface_groups_instance.to_json())
 
 # convert the object into a dict
 interface_groups_dict = interface_groups_instance.to_dict()

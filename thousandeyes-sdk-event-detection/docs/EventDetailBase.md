@@ -25,12 +25,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.event_detail_base import EventDetailBase
 
-# TODO update the JSON string below
+# Replace with a JSON object for EventDetailBase that includes all required properties
 json = "{}"
 # create an instance of EventDetailBase from a JSON string
 event_detail_base_instance = EventDetailBase.from_json(json)
 # print the JSON string representation of the object
-print(EventDetailBase.to_json())
+print(event_detail_base_instance.to_json())
 
 # convert the object into a dict
 event_detail_base_dict = event_detail_base_instance.to_dict()

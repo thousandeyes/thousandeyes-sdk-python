@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.end_repeat import EndRepeat
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndRepeat that includes all required properties
 json = "{}"
 # create an instance of EndRepeat from a JSON string
 end_repeat_instance = EndRepeat.from_json(json)
 # print the JSON string representation of the object
-print(EndRepeat.to_json())
+print(end_repeat_instance.to_json())
 
 # convert the object into a dict
 end_repeat_dict = end_repeat_instance.to_dict()

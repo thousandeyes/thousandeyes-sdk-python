@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.pagination_next_link import PaginationNextLink
 
-# TODO update the JSON string below
+# Replace with a JSON object for PaginationNextLink that includes all required properties
 json = "{}"
 # create an instance of PaginationNextLink from a JSON string
 pagination_next_link_instance = PaginationNextLink.from_json(json)
 # print the JSON string representation of the object
-print(PaginationNextLink.to_json())
+print(pagination_next_link_instance.to_json())
 
 # convert the object into a dict
 pagination_next_link_dict = pagination_next_link_instance.to_dict()

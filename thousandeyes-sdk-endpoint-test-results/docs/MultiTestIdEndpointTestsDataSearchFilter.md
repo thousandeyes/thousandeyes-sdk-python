@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.multi_test_id_endpoint_tests_data_search_filter import MultiTestIdEndpointTestsDataSearchFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for MultiTestIdEndpointTestsDataSearchFilter that includes all required properties
 json = "{}"
 # create an instance of MultiTestIdEndpointTestsDataSearchFilter from a JSON string
 multi_test_id_endpoint_tests_data_search_filter_instance = MultiTestIdEndpointTestsDataSearchFilter.from_json(json)
 # print the JSON string representation of the object
-print(MultiTestIdEndpointTestsDataSearchFilter.to_json())
+print(multi_test_id_endpoint_tests_data_search_filter_instance.to_json())
 
 # convert the object into a dict
 multi_test_id_endpoint_tests_data_search_filter_dict = multi_test_id_endpoint_tests_data_search_filter_instance.to_dict()

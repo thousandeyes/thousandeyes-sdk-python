@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.alert_links import AlertLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for AlertLinks that includes all required properties
 json = "{}"
 # create an instance of AlertLinks from a JSON string
 alert_links_instance = AlertLinks.from_json(json)
 # print the JSON string representation of the object
-print(AlertLinks.to_json())
+print(alert_links_instance.to_json())
 
 # convert the object into a dict
 alert_links_dict = alert_links_instance.to_dict()

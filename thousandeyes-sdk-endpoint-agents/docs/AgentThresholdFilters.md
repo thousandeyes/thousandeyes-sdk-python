@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.agent_threshold_filters import AgentThresholdFilters
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentThresholdFilters that includes all required properties
 json = "{}"
 # create an instance of AgentThresholdFilters from a JSON string
 agent_threshold_filters_instance = AgentThresholdFilters.from_json(json)
 # print the JSON string representation of the object
-print(AgentThresholdFilters.to_json())
+print(agent_threshold_filters_instance.to_json())
 
 # convert the object into a dict
 agent_threshold_filters_dict = agent_threshold_filters_instance.to_dict()

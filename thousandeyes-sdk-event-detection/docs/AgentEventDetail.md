@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.agent_event_detail import AgentEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentEventDetail that includes all required properties
 json = "{}"
 # create an instance of AgentEventDetail from a JSON string
 agent_event_detail_instance = AgentEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(AgentEventDetail.to_json())
+print(agent_event_detail_instance.to_json())
 
 # convert the object into a dict
 agent_event_detail_dict = agent_event_detail_instance.to_dict()

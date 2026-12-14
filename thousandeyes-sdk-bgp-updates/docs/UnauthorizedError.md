@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.bgp_updates.models.unauthorized_error import UnauthorizedError
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnauthorizedError that includes all required properties
 json = "{}"
 # create an instance of UnauthorizedError from a JSON string
 unauthorized_error_instance = UnauthorizedError.from_json(json)
 # print the JSON string representation of the object
-print(UnauthorizedError.to_json())
+print(unauthorized_error_instance.to_json())
 
 # convert the object into a dict
 unauthorized_error_dict = unauthorized_error_instance.to_dict()

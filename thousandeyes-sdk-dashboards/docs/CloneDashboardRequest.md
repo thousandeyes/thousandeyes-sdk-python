@@ -25,12 +25,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.clone_dashboard_request import CloneDashboardRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for CloneDashboardRequest that includes all required properties
 json = "{}"
 # create an instance of CloneDashboardRequest from a JSON string
 clone_dashboard_request_instance = CloneDashboardRequest.from_json(json)
 # print the JSON string representation of the object
-print(CloneDashboardRequest.to_json())
+print(clone_dashboard_request_instance.to_json())
 
 # convert the object into a dict
 clone_dashboard_request_dict = clone_dashboard_request_instance.to_dict()

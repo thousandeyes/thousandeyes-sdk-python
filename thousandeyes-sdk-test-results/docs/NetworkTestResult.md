@@ -36,12 +36,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.network_test_result import NetworkTestResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkTestResult that includes all required properties
 json = "{}"
 # create an instance of NetworkTestResult from a JSON string
 network_test_result_instance = NetworkTestResult.from_json(json)
 # print the JSON string representation of the object
-print(NetworkTestResult.to_json())
+print(network_test_result_instance.to_json())
 
 # convert the object into a dict
 network_test_result_dict = network_test_result_instance.to_dict()

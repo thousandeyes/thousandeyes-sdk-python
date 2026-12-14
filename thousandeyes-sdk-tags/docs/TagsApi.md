@@ -24,10 +24,12 @@ Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.tag import Tag
 from thousandeyes_sdk.tags.models.tag_info import TagInfo
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,23 +44,38 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tags.TagsApi(api_client)
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
-    tag_info = {"key":"network-interface","value":"approved-nics","objectType":"endpoint-agent","type":"dynamic","matchType":"and","filters":[{"key":"nic-model","values":["Intel(R) Wi-Fi 6 AX200 160MHz"],"mode":"in","scope":"default"},{"key":"nic-driver-version","values":["22.250.0.9"],"mode":"in","scope":"default"}]} # TagInfo | Tag resource (optional)
+    tag_info = thousandeyes_sdk.tags.TagInfo.from_json(r'''{
+  "key" : "network-interface",
+  "value" : "approved-nics",
+  "objectType" : "endpoint-agent",
+  "type" : "dynamic",
+  "matchType" : "and",
+  "filters" : [ {
+    "key" : "nic-model",
+    "values" : [ "Intel(R) Wi-Fi 6 AX200 160MHz" ],
+    "mode" : "in",
+    "scope" : "default"
+  }, {
+    "key" : "nic-driver-version",
+    "values" : [ "22.250.0.9" ],
+    "mode" : "in",
+    "scope" : "default"
+  } ]
+}''') # TagInfo | Tag resource (optional)
 
     try:
         # Create tag
         api_response = api_instance.create_tag(aid=aid, tag_info=tag_info)
         print("The response of TagsApi->create_tag:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagsApi->create_tag: %s\n" % e)
 ```
 
@@ -110,9 +127,11 @@ Creates multiple tags. Note the response includes a `statuses` array. This array
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.bulk_tag_response import BulkTagResponse
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -127,23 +146,22 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tags.TagsApi(api_client)
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
-    bulk_tag_response = thousandeyes_sdk.tags.BulkTagResponse() # BulkTagResponse | Tag resource (optional)
+    # Example with only the required properties of BulkTagResponse; replace the values, including any <placeholders>, with your own
+    bulk_tag_response = thousandeyes_sdk.tags.BulkTagResponse.from_json(r'''{ }''') # BulkTagResponse | Tag resource (optional)
 
     try:
         # Create multiple tags
         api_response = api_instance.create_tags(aid=aid, bulk_tag_response=bulk_tag_response)
         print("The response of TagsApi->create_tags:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagsApi->create_tags: %s\n" % e)
 ```
 
@@ -194,8 +212,10 @@ Deletes a tag.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -210,9 +230,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -224,7 +242,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete tag
         api_instance.delete_tag(id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagsApi->delete_tag: %s\n" % e)
 ```
 
@@ -276,10 +294,12 @@ Retrieves a tag using its ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.expand_tags_options import ExpandTagsOptions
 from thousandeyes_sdk.tags.models.tag import Tag
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -294,9 +314,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -311,7 +329,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_tag(id, aid=aid, expand=expand)
         print("The response of TagsApi->get_tag:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagsApi->get_tag: %s\n" % e)
 ```
 
@@ -364,10 +382,12 @@ This operation returns a list of tags in the specified account group (`aid`).
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.expand_tags_options import ExpandTagsOptions
 from thousandeyes_sdk.tags.models.tags import Tags
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -382,9 +402,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -398,7 +416,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_tags(aid=aid, expand=expand)
         print("The response of TagsApi->get_tags:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagsApi->get_tags: %s\n" % e)
 ```
 
@@ -450,10 +468,12 @@ Updates a tag. Updating a dynamic endpoint-agent tag (`objectType: endpoint-agen
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tags
 from thousandeyes_sdk.tags.models.tag import Tag
 from thousandeyes_sdk.tags.models.tag_info import TagInfo
-from thousandeyes_sdk.tags.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -468,9 +488,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -478,14 +496,15 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     api_instance = thousandeyes_sdk.tags.TagsApi(api_client)
     id = 'c6b78e57-81a2-4c5f-a11a-d96c3c664d55' # str | ID of tag to update
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
-    tag_info = thousandeyes_sdk.tags.TagInfo() # TagInfo |  (optional)
+    # Example with only the required properties of TagInfo; replace the values, including any <placeholders>, with your own
+    tag_info = thousandeyes_sdk.tags.TagInfo.from_json(r'''{ }''') # TagInfo |  (optional)
 
     try:
         # Update tag
         api_response = api_instance.update_tag(id, aid=aid, tag_info=tag_info)
         print("The response of TagsApi->update_tag:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TagsApi->update_tag: %s\n" % e)
 ```
 

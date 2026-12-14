@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.api_catalog_provider_filter import ApiCatalogProviderFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiCatalogProviderFilter that includes all required properties
 json = "{}"
 # create an instance of ApiCatalogProviderFilter from a JSON string
 api_catalog_provider_filter_instance = ApiCatalogProviderFilter.from_json(json)
 # print the JSON string representation of the object
-print(ApiCatalogProviderFilter.to_json())
+print(api_catalog_provider_filter_instance.to_json())
 
 # convert the object into a dict
 api_catalog_provider_filter_dict = api_catalog_provider_filter_instance.to_dict()

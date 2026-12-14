@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.instant_test_request_properties import InstantTestRequestProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for InstantTestRequestProperties that includes all required properties
 json = "{}"
 # create an instance of InstantTestRequestProperties from a JSON string
 instant_test_request_properties_instance = InstantTestRequestProperties.from_json(json)
 # print the JSON string representation of the object
-print(InstantTestRequestProperties.to_json())
+print(instant_test_request_properties_instance.to_json())
 
 # convert the object into a dict
 instant_test_request_properties_dict = instant_test_request_properties_instance.to_dict()

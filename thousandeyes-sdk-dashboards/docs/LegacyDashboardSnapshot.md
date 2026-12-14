@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.legacy_dashboard_snapshot import LegacyDashboardSnapshot
 
-# TODO update the JSON string below
+# Replace with a JSON object for LegacyDashboardSnapshot that includes all required properties
 json = "{}"
 # create an instance of LegacyDashboardSnapshot from a JSON string
 legacy_dashboard_snapshot_instance = LegacyDashboardSnapshot.from_json(json)
 # print the JSON string representation of the object
-print(LegacyDashboardSnapshot.to_json())
+print(legacy_dashboard_snapshot_instance.to_json())
 
 # convert the object into a dict
 legacy_dashboard_snapshot_dict = legacy_dashboard_snapshot_instance.to_dict()

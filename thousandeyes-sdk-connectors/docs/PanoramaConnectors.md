@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.panorama_connectors import PanoramaConnectors
 
-# TODO update the JSON string below
+# Replace with a JSON object for PanoramaConnectors that includes all required properties
 json = "{}"
 # create an instance of PanoramaConnectors from a JSON string
 panorama_connectors_instance = PanoramaConnectors.from_json(json)
 # print the JSON string representation of the object
-print(PanoramaConnectors.to_json())
+print(panorama_connectors_instance.to_json())
 
 # convert the object into a dict
 panorama_connectors_dict = panorama_connectors_instance.to_dict()

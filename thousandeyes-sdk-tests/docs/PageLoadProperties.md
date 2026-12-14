@@ -61,12 +61,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.page_load_properties import PageLoadProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for PageLoadProperties that includes all required properties
 json = "{}"
 # create an instance of PageLoadProperties from a JSON string
 page_load_properties_instance = PageLoadProperties.from_json(json)
 # print the JSON string representation of the object
-print(PageLoadProperties.to_json())
+print(page_load_properties_instance.to_json())
 
 # convert the object into a dict
 page_load_properties_dict = page_load_properties_instance.to_dict()

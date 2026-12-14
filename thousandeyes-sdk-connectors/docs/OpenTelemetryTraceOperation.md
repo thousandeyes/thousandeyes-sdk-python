@@ -1,35 +1,29 @@
 # OpenTelemetryTraceOperation
 
 
-## Properties
+## Composed model
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
-**id** | **str** | The unique ID of the resource. | [optional] [readonly]
-**last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
-**links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
-**name** | **str** | The operation name, up to 255 characters after trimming. |
-**enabled** | **bool** | Whether the operation is enabled. |
-**signal** | **str** | The OpenTelemetry signal. Cannot be changed after creation. |
-**data_model_version** | **str** | The data model version. Cannot be changed after creation. |
-**type** | [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional]
-**input** | [**OpenTelemetryTraceV2Input**](OpenTelemetryTraceV2Input.md) |  |
-**processors** | [**OpenTelemetryTraceV2Processors**](OpenTelemetryTraceV2Processors.md) |  | [optional]
-**status** | [**OperationStatus**](OperationStatus.md) | The delivery status, independent of whether the operation is enabled. | [optional] [readonly]
-**last_success** | **datetime** | The last successful export time, or null if unavailable. | [optional] [readonly]
-**last_failure** | **datetime** | The last failed export time, or null if unavailable. | [optional] [readonly]
+`OpenTelemetryTraceOperation` is one of the following types. The value is stored in its `actual_instance` attribute.
+
+- [OpenTelemetryTraceV2Operation](OpenTelemetryTraceV2Operation.md)
+
+The `dataModelVersion` property determines which type is used.
 
 ## Example
 
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_trace_operation import OpenTelemetryTraceOperation
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryTraceOperation that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryTraceOperation from a JSON string
 open_telemetry_trace_operation_instance = OpenTelemetryTraceOperation.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryTraceOperation.to_json())
+print(open_telemetry_trace_operation_instance.to_json())
+# the deserialized value is an instance of one of the types listed above
+print(type(open_telemetry_trace_operation_instance.actual_instance).__name__)
+# wrap an instance of one of the types listed above
+open_telemetry_trace_operation_wrapped = OpenTelemetryTraceOperation(actual_instance=open_telemetry_trace_operation_instance.actual_instance)
 
 # convert the object into a dict
 open_telemetry_trace_operation_dict = open_telemetry_trace_operation_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_labels.models.pagination_next_and_self_link import PaginationNextAndSelfLink
 
-# TODO update the JSON string below
+# Replace with a JSON object for PaginationNextAndSelfLink that includes all required properties
 json = "{}"
 # create an instance of PaginationNextAndSelfLink from a JSON string
 pagination_next_and_self_link_instance = PaginationNextAndSelfLink.from_json(json)
 # print the JSON string representation of the object
-print(PaginationNextAndSelfLink.to_json())
+print(pagination_next_and_self_link_instance.to_json())
 
 # convert the object into a dict
 pagination_next_and_self_link_dict = pagination_next_and_self_link_instance.to_dict()

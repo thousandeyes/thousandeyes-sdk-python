@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.credential_vault_operations import CredentialVaultOperations
 
-# TODO update the JSON string below
+# Replace with a JSON object for CredentialVaultOperations that includes all required properties
 json = "{}"
 # create an instance of CredentialVaultOperations from a JSON string
 credential_vault_operations_instance = CredentialVaultOperations.from_json(json)
 # print the JSON string representation of the object
-print(CredentialVaultOperations.to_json())
+print(credential_vault_operations_instance.to_json())
 
 # convert the object into a dict
 credential_vault_operations_dict = credential_vault_operations_instance.to_dict()

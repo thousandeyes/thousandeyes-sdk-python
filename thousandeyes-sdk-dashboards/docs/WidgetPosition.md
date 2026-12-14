@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.widget_position import WidgetPosition
 
-# TODO update the JSON string below
+# Replace with a JSON object for WidgetPosition that includes all required properties
 json = "{}"
 # create an instance of WidgetPosition from a JSON string
 widget_position_instance = WidgetPosition.from_json(json)
 # print the JSON string representation of the object
-print(WidgetPosition.to_json())
+print(widget_position_instance.to_json())
 
 # convert the object into a dict
 widget_position_dict = widget_position_instance.to_dict()

@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.target_traceroute import TargetTraceroute
 
-# TODO update the JSON string below
+# Replace with a JSON object for TargetTraceroute that includes all required properties
 json = "{}"
 # create an instance of TargetTraceroute from a JSON string
 target_traceroute_instance = TargetTraceroute.from_json(json)
 # print the JSON string representation of the object
-print(TargetTraceroute.to_json())
+print(target_traceroute_instance.to_json())
 
 # convert the object into a dict
 target_traceroute_dict = target_traceroute_instance.to_dict()

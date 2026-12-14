@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.test_label import TestLabel
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestLabel that includes all required properties
 json = "{}"
 # create an instance of TestLabel from a JSON string
 test_label_instance = TestLabel.from_json(json)
 # print the JSON string representation of the object
-print(TestLabel.to_json())
+print(test_label_instance.to_json())
 
 # convert the object into a dict
 test_label_dict = test_label_instance.to_dict()

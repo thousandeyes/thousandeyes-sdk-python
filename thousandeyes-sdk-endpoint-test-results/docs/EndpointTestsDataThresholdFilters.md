@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_tests_data_threshold_filters import EndpointTestsDataThresholdFilters
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointTestsDataThresholdFilters that includes all required properties
 json = "{}"
 # create an instance of EndpointTestsDataThresholdFilters from a JSON string
 endpoint_tests_data_threshold_filters_instance = EndpointTestsDataThresholdFilters.from_json(json)
 # print the JSON string representation of the object
-print(EndpointTestsDataThresholdFilters.to_json())
+print(endpoint_tests_data_threshold_filters_instance.to_json())
 
 # convert the object into a dict
 endpoint_tests_data_threshold_filters_dict = endpoint_tests_data_threshold_filters_instance.to_dict()

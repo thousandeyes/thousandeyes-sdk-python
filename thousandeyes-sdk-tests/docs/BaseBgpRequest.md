@@ -26,12 +26,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.base_bgp_request import BaseBgpRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for BaseBgpRequest that includes all required properties
 json = "{}"
 # create an instance of BaseBgpRequest from a JSON string
 base_bgp_request_instance = BaseBgpRequest.from_json(json)
 # print the JSON string representation of the object
-print(BaseBgpRequest.to_json())
+print(base_bgp_request_instance.to_json())
 
 # convert the object into a dict
 base_bgp_request_dict = base_bgp_request_instance.to_dict()

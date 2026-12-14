@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.endpoint_agents_essentials import EndpointAgentsEssentials
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentsEssentials that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentsEssentials from a JSON string
 endpoint_agents_essentials_instance = EndpointAgentsEssentials.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentsEssentials.to_json())
+print(endpoint_agents_essentials_instance.to_json())
 
 # convert the object into a dict
 endpoint_agents_essentials_dict = endpoint_agents_essentials_instance.to_dict()

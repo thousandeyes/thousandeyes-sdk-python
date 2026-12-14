@@ -23,12 +23,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_result_request_filter import EndpointResultRequestFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointResultRequestFilter that includes all required properties
 json = "{}"
 # create an instance of EndpointResultRequestFilter from a JSON string
 endpoint_result_request_filter_instance = EndpointResultRequestFilter.from_json(json)
 # print the JSON string representation of the object
-print(EndpointResultRequestFilter.to_json())
+print(endpoint_result_request_filter_instance.to_json())
 
 # convert the object into a dict
 endpoint_result_request_filter_dict = endpoint_result_request_filter_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_wireless_connection_failure import EndpointWirelessConnectionFailure
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointWirelessConnectionFailure that includes all required properties
 json = "{}"
 # create an instance of EndpointWirelessConnectionFailure from a JSON string
 endpoint_wireless_connection_failure_instance = EndpointWirelessConnectionFailure.from_json(json)
 # print the JSON string representation of the object
-print(EndpointWirelessConnectionFailure.to_json())
+print(endpoint_wireless_connection_failure_instance.to_json())
 
 # convert the object into a dict
 endpoint_wireless_connection_failure_dict = endpoint_wireless_connection_failure_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.local_network_topology_dns_server_test import LocalNetworkTopologyDnsServerTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for LocalNetworkTopologyDnsServerTest that includes all required properties
 json = "{}"
 # create an instance of LocalNetworkTopologyDnsServerTest from a JSON string
 local_network_topology_dns_server_test_instance = LocalNetworkTopologyDnsServerTest.from_json(json)
 # print the JSON string representation of the object
-print(LocalNetworkTopologyDnsServerTest.to_json())
+print(local_network_topology_dns_server_test_instance.to_json())
 
 # convert the object into a dict
 local_network_topology_dns_server_test_dict = local_network_topology_dns_server_test_instance.to_dict()

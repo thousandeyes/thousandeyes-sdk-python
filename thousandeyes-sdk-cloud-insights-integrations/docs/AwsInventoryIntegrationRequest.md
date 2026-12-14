@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.cloud_insights_integrations.models.aws_inventory_integration_request import AwsInventoryIntegrationRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for AwsInventoryIntegrationRequest that includes all required properties
 json = "{}"
 # create an instance of AwsInventoryIntegrationRequest from a JSON string
 aws_inventory_integration_request_instance = AwsInventoryIntegrationRequest.from_json(json)
 # print the JSON string representation of the object
-print(AwsInventoryIntegrationRequest.to_json())
+print(aws_inventory_integration_request_instance.to_json())
 
 # convert the object into a dict
 aws_inventory_integration_request_dict = aws_inventory_integration_request_instance.to_dict()

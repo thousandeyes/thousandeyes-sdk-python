@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.coordinates import Coordinates
 
-# TODO update the JSON string below
+# Replace with a JSON object for Coordinates that includes all required properties
 json = "{}"
 # create an instance of Coordinates from a JSON string
 coordinates_instance = Coordinates.from_json(json)
 # print the JSON string representation of the object
-print(Coordinates.to_json())
+print(coordinates_instance.to_json())
 
 # convert the object into a dict
 coordinates_dict = coordinates_instance.to_dict()

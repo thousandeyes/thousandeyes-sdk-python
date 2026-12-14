@@ -23,10 +23,12 @@ Creates a new dashboard filter in your account group. To create a filter,  you m
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_context_filter_request import ApiContextFilterRequest
 from thousandeyes_sdk.dashboards.models.api_context_filter_response import ApiContextFilterResponse
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -41,15 +43,24 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.dashboards.DashboardsFiltersApi(api_client)
-    api_context_filter_request = thousandeyes_sdk.dashboards.ApiContextFilterRequest() # ApiContextFilterRequest | Dashboard filter object to be created and saved
+    # Example with only the required properties of ApiContextFilterRequest; replace the values, including any <placeholders>, with your own
+    api_context_filter_request = thousandeyes_sdk.dashboards.ApiContextFilterRequest.from_json(r'''{
+  "context" : [ {
+    "dataSourceId" : "VIRTUAL_AGENT",
+    "filters" : [ {
+      "filterId" : "TEST_LABEL",
+      "values" : [ "<value>" ],
+      "metricIds" : [ "WEB_PAGE_LOAD_COMPLETION_RATE" ]
+    } ]
+  } ],
+  "name" : "cea-filter"
+}''') # ApiContextFilterRequest | Dashboard filter object to be created and saved
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -57,7 +68,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_dashboard_filter(api_context_filter_request, aid=aid)
         print("The response of DashboardsFiltersApi->create_dashboard_filter:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsFiltersApi->create_dashboard_filter: %s\n" % e)
 ```
 
@@ -110,8 +121,10 @@ Deletes a dashboard filter using the `filterId` provided in the request.    **No
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -126,9 +139,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -140,7 +151,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete dashboard filter
         api_instance.delete_dashboard_filter(id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsFiltersApi->delete_dashboard_filter: %s\n" % e)
 ```
 
@@ -193,9 +204,11 @@ Returns a list of data source filters and their metadata within the dashboard fi
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_context_filter_response import ApiContextFilterResponse
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -210,9 +223,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +237,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_dashboard_filter(id, aid=aid)
         print("The response of DashboardsFiltersApi->get_dashboard_filter:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsFiltersApi->get_dashboard_filter: %s\n" % e)
 ```
 
@@ -279,9 +290,11 @@ Returns a list of dashboard filters and its context within your account group.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_context_filters_response import ApiContextFiltersResponse
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -296,9 +309,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -312,7 +323,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_dashboards_filters(search_pattern=search_pattern, aid=aid)
         print("The response of DashboardsFiltersApi->get_dashboards_filters:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsFiltersApi->get_dashboards_filters: %s\n" % e)
 ```
 
@@ -365,10 +376,12 @@ Updates an existing dashboard filter in your account group.                     
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_context_filter_request import ApiContextFilterRequest
 from thousandeyes_sdk.dashboards.models.api_context_filter_response import ApiContextFilterResponse
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -383,16 +396,25 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.dashboards.DashboardsFiltersApi(api_client)
     id = '65bc18e8f2073a4a469cd958' # str | Unique dashboard filter ID.
-    api_context_filter_request = thousandeyes_sdk.dashboards.ApiContextFilterRequest() # ApiContextFilterRequest | Updated dashboard filter context object
+    # Example with only the required properties of ApiContextFilterRequest; replace the values, including any <placeholders>, with your own
+    api_context_filter_request = thousandeyes_sdk.dashboards.ApiContextFilterRequest.from_json(r'''{
+  "context" : [ {
+    "dataSourceId" : "VIRTUAL_AGENT",
+    "filters" : [ {
+      "filterId" : "TEST_LABEL",
+      "values" : [ "<value>" ],
+      "metricIds" : [ "WEB_PAGE_LOAD_COMPLETION_RATE" ]
+    } ]
+  } ],
+  "name" : "cea-filter"
+}''') # ApiContextFilterRequest | Updated dashboard filter context object
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -400,7 +422,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_dashboard_filter(id, api_context_filter_request, aid=aid)
         print("The response of DashboardsFiltersApi->update_dashboard_filter:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsFiltersApi->update_dashboard_filter: %s\n" % e)
 ```
 

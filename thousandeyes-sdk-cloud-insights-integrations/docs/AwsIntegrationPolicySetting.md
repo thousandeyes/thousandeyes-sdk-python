@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.cloud_insights_integrations.models.aws_integration_policy_setting import AwsIntegrationPolicySetting
 
-# TODO update the JSON string below
+# Replace with a JSON object for AwsIntegrationPolicySetting that includes all required properties
 json = "{}"
 # create an instance of AwsIntegrationPolicySetting from a JSON string
 aws_integration_policy_setting_instance = AwsIntegrationPolicySetting.from_json(json)
 # print the JSON string representation of the object
-print(AwsIntegrationPolicySetting.to_json())
+print(aws_integration_policy_setting_instance.to_json())
 
 # convert the object into a dict
 aws_integration_policy_setting_dict = aws_integration_policy_setting_instance.to_dict()

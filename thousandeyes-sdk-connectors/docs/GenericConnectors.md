@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.generic_connectors import GenericConnectors
 
-# TODO update the JSON string below
+# Replace with a JSON object for GenericConnectors that includes all required properties
 json = "{}"
 # create an instance of GenericConnectors from a JSON string
 generic_connectors_instance = GenericConnectors.from_json(json)
 # print the JSON string representation of the object
-print(GenericConnectors.to_json())
+print(generic_connectors_instance.to_json())
 
 # convert the object into a dict
 generic_connectors_dict = generic_connectors_instance.to_dict()

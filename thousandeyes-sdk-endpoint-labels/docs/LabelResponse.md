@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_labels.models.label_response import LabelResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for LabelResponse that includes all required properties
 json = "{}"
 # create an instance of LabelResponse from a JSON string
 label_response_instance = LabelResponse.from_json(json)
 # print the JSON string representation of the object
-print(LabelResponse.to_json())
+print(label_response_instance.to_json())
 
 # convert the object into a dict
 label_response_dict = label_response_instance.to_dict()

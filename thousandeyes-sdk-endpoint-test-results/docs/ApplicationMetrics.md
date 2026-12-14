@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.application_metrics import ApplicationMetrics
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApplicationMetrics that includes all required properties
 json = "{}"
 # create an instance of ApplicationMetrics from a JSON string
 application_metrics_instance = ApplicationMetrics.from_json(json)
 # print the JSON string representation of the object
-print(ApplicationMetrics.to_json())
+print(application_metrics_instance.to_json())
 
 # convert the object into a dict
 application_metrics_dict = application_metrics_instance.to_dict()

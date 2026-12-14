@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.endpoint_specific_agents_selector_config import EndpointSpecificAgentsSelectorConfig
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointSpecificAgentsSelectorConfig that includes all required properties
 json = "{}"
 # create an instance of EndpointSpecificAgentsSelectorConfig from a JSON string
 endpoint_specific_agents_selector_config_instance = EndpointSpecificAgentsSelectorConfig.from_json(json)
 # print the JSON string representation of the object
-print(EndpointSpecificAgentsSelectorConfig.to_json())
+print(endpoint_specific_agents_selector_config_instance.to_json())
 
 # convert the object into a dict
 endpoint_specific_agents_selector_config_dict = endpoint_specific_agents_selector_config_instance.to_dict()

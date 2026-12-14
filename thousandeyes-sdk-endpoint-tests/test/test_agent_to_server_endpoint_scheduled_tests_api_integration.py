@@ -1418,10 +1418,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1501,10 +1505,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1554,10 +1562,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1595,10 +1607,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1639,10 +1655,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1683,10 +1703,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1736,10 +1760,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1780,10 +1808,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """
@@ -1824,10 +1856,14 @@ class TestAgentToServerEndpointScheduledTestsApiIntegration(IntegrationTestBase)
                   "server" : "www.example.com",
                   "protocol" : "icmp",
                   "port" : 49153,
+                  "agentSelectorType" : "agent-tags",
                   "isEnabled" : true,
+                  "tagIds" : [ "tag-uuid-a" ],
+                  "maxMachines" : 25,
                   "interval" : 60,
                   "tcpProbeMode" : "auto",
-                  "testName" : "Test name"
+                  "testName" : "Test name",
+                  "agents" : [ "0a3b9998-dc3a-4ff2-b50d-ac4a7cd986e1" ]
                 }
         
                 """

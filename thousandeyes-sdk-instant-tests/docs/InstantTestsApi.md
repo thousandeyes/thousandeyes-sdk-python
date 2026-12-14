@@ -19,8 +19,10 @@ Run an existing instant test.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.instant_tests
-from thousandeyes_sdk.instant_tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -35,9 +37,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -49,7 +49,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Run instant test
         api_instance.run_instant_test(test_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling InstantTestsApi->run_instant_test: %s\n" % e)
 ```
 

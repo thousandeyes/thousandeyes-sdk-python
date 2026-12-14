@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.ssl_cert import SslCert
 
-# TODO update the JSON string below
+# Replace with a JSON object for SslCert that includes all required properties
 json = "{}"
 # create an instance of SslCert from a JSON string
 ssl_cert_instance = SslCert.from_json(json)
 # print the JSON string representation of the object
-print(SslCert.to_json())
+print(ssl_cert_instance.to_json())
 
 # convert the object into a dict
 ssl_cert_dict = ssl_cert_instance.to_dict()

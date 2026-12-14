@@ -2,10 +2,15 @@
 
 Will override the Authorization request header.
 
-## Properties
+## Enum
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
+* `NONE` (value: `'none'`)
+* `BASIC` (value: `'basic'`)
+* `BEARER_MINUS_TOKEN` (value: `'bearer-token'`)
+* `OAUTH2` (value: `'oauth2'`)
+* `UNKNOWN` (value: `'unknown'`)
+
+`UNKNOWN` is returned when the API sends a value that this SDK version does not recognize.
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

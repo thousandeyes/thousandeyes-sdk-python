@@ -20,9 +20,11 @@ Returns a list of BGP monitors actively monitoring the destination's target pref
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.test_results
 from thousandeyes_sdk.test_results.models.bgp_test_results import BgpTestResults
-from thousandeyes_sdk.test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -37,9 +39,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -57,11 +57,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_test_bgp_results(test_id, aid=aid, window=window, start_date=start_date, end_date=end_date, cursor=cursor)
         print("The response of NetworkBGPTestResultsApi->get_test_bgp_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling NetworkBGPTestResultsApi->get_test_bgp_results: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_test_bgp_results` returns a single page. To iterate over the items on every page, call
+`get_test_bgp_results_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_test_bgp_results_paginated(test_id=test_id, aid=aid, window=window, start_date=start_date, end_date=end_date):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -116,9 +127,11 @@ Returns an ordered list of networks crossed by a particular network prefix, incl
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.test_results
 from thousandeyes_sdk.test_results.models.bgp_test_route_information_results import BgpTestRouteInformationResults
-from thousandeyes_sdk.test_results.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -133,9 +146,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -151,7 +162,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_test_bgp_routes_prefix_round_results(test_id, prefix_id, round_id, aid=aid)
         print("The response of NetworkBGPTestResultsApi->get_test_bgp_routes_prefix_round_results:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling NetworkBGPTestResultsApi->get_test_bgp_routes_prefix_round_results: %s\n" % e)
 ```
 

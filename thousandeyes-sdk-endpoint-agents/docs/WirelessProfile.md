@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.wireless_profile import WirelessProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for WirelessProfile that includes all required properties
 json = "{}"
 # create an instance of WirelessProfile from a JSON string
 wireless_profile_instance = WirelessProfile.from_json(json)
 # print the JSON string representation of the object
-print(WirelessProfile.to_json())
+print(wireless_profile_instance.to_json())
 
 # convert the object into a dict
 wireless_profile_dict = wireless_profile_instance.to_dict()

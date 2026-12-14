@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.api_request_variable import ApiRequestVariable
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiRequestVariable that includes all required properties
 json = "{}"
 # create an instance of ApiRequestVariable from a JSON string
 api_request_variable_instance = ApiRequestVariable.from_json(json)
 # print the JSON string representation of the object
-print(ApiRequestVariable.to_json())
+print(api_request_variable_instance.to_json())
 
 # convert the object into a dict
 api_request_variable_dict = api_request_variable_instance.to_dict()

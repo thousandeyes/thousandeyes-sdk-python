@@ -25,9 +25,11 @@ Creates a Splunk HEC connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.splunk_hec_connector import SplunkHecConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,21 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.SplunkHECConnectorsApi(api_client)
-    splunk_hec_connector = {"type":"splunk-hec","name":"Splunk HEC export","target":"https://splunk.example.com:8088/services/collector","authentication":{"type":"splunk-hec-token","token":"replace-with-hec-token"}} # SplunkHecConnector |
+    splunk_hec_connector = thousandeyes_sdk.connectors.SplunkHecConnector.from_json(r'''{
+  "type" : "splunk-hec",
+  "name" : "Splunk HEC export",
+  "target" : "https://splunk.example.com:8088/services/collector",
+  "authentication" : {
+    "type" : "splunk-hec-token",
+    "token" : "replace-with-hec-token"
+  }
+}''') # SplunkHecConnector |
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -58,7 +66,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_splunk_hec_connector(splunk_hec_connector, aid=aid)
         print("The response of SplunkHECConnectorsApi->create_splunk_hec_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling SplunkHECConnectorsApi->create_splunk_hec_connector: %s\n" % e)
 ```
 
@@ -111,8 +119,10 @@ Deletes the Splunk HEC connector specified by ID. The associated operation is re
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -127,9 +137,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -141,7 +149,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete Splunk HEC Connector
         api_instance.delete_splunk_hec_connector(id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling SplunkHECConnectorsApi->delete_splunk_hec_connector: %s\n" % e)
 ```
 
@@ -193,9 +201,11 @@ Returns the Splunk HEC connector specified by ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.splunk_hec_connector import SplunkHecConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -210,9 +220,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +234,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_splunk_hec_connector(id, aid=aid)
         print("The response of SplunkHECConnectorsApi->get_splunk_hec_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling SplunkHECConnectorsApi->get_splunk_hec_connector: %s\n" % e)
 ```
 
@@ -278,9 +286,11 @@ Returns a list of Splunk HEC connectors.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.splunk_hec_connectors import SplunkHecConnectors
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -295,9 +305,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -310,7 +318,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_splunk_hec_connectors(aid=aid)
         print("The response of SplunkHECConnectorsApi->get_splunk_hec_connectors:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling SplunkHECConnectorsApi->get_splunk_hec_connectors: %s\n" % e)
 ```
 
@@ -361,9 +369,11 @@ Returns the IDs of operations assigned to the connector.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -378,9 +388,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -394,7 +402,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.list_splunk_hec_connector_operations(id, aid=aid)
         print("The response of SplunkHECConnectorsApi->list_splunk_hec_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling SplunkHECConnectorsApi->list_splunk_hec_connector_operations: %s\n" % e)
 ```
 
@@ -446,9 +454,11 @@ Assigns an operation to the connector, replacing any existing assignment. An emp
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -463,9 +473,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -480,7 +488,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.set_splunk_hec_connector_operations(id, request_body, aid=aid)
         print("The response of SplunkHECConnectorsApi->set_splunk_hec_connector_operations:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling SplunkHECConnectorsApi->set_splunk_hec_connector_operations: %s\n" % e)
 ```
 
@@ -492,7 +500,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| The connector ID. |
- **request_body** | [**List[str]**](str.md)|  |
+ **request_body** | **List[str]**|  |
  **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional]
 
 ### Return type
@@ -533,9 +541,11 @@ Updates the Splunk HEC connector specified by ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
 from thousandeyes_sdk.connectors.models.splunk_hec_connector import SplunkHecConnector
-from thousandeyes_sdk.connectors.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -550,16 +560,22 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.connectors.SplunkHECConnectorsApi(api_client)
     id = 'cb1b8033-ea2d-4e9b-a920-fe87850693cf' # str | The connector ID.
-    splunk_hec_connector = {"type":"splunk-hec","name":"Splunk HEC export","target":"https://splunk.example.com:8088/services/collector","authentication":{"type":"splunk-hec-token","token":"replace-with-hec-token"}} # SplunkHecConnector |
+    splunk_hec_connector = thousandeyes_sdk.connectors.SplunkHecConnector.from_json(r'''{
+  "type" : "splunk-hec",
+  "name" : "Splunk HEC export",
+  "target" : "https://splunk.example.com:8088/services/collector",
+  "authentication" : {
+    "type" : "splunk-hec-token",
+    "token" : "replace-with-hec-token"
+  }
+}''') # SplunkHecConnector |
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -567,7 +583,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_splunk_hec_connector(id, splunk_hec_connector, aid=aid)
         print("The response of SplunkHECConnectorsApi->update_splunk_hec_connector:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling SplunkHECConnectorsApi->update_splunk_hec_connector: %s\n" % e)
 ```
 

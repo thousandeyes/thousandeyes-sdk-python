@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.dnssec_test_results import DnssecTestResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnssecTestResults that includes all required properties
 json = "{}"
 # create an instance of DnssecTestResults from a JSON string
 dnssec_test_results_instance = DnssecTestResults.from_json(json)
 # print the JSON string representation of the object
-print(DnssecTestResults.to_json())
+print(dnssec_test_results_instance.to_json())
 
 # convert the object into a dict
 dnssec_test_results_dict = dnssec_test_results_instance.to_dict()

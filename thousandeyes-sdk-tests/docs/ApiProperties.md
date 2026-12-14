@@ -32,12 +32,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.api_properties import ApiProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiProperties that includes all required properties
 json = "{}"
 # create an instance of ApiProperties from a JSON string
 api_properties_instance = ApiProperties.from_json(json)
 # print the JSON string representation of the object
-print(ApiProperties.to_json())
+print(api_properties_instance.to_json())
 
 # convert the object into a dict
 api_properties_dict = api_properties_instance.to_dict()

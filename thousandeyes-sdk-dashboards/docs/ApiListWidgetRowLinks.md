@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_list_widget_row_links import ApiListWidgetRowLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiListWidgetRowLinks that includes all required properties
 json = "{}"
 # create an instance of ApiListWidgetRowLinks from a JSON string
 api_list_widget_row_links_instance = ApiListWidgetRowLinks.from_json(json)
 # print the JSON string representation of the object
-print(ApiListWidgetRowLinks.to_json())
+print(api_list_widget_row_links_instance.to_json())
 
 # convert the object into a dict
 api_list_widget_row_links_dict = api_list_widget_row_links_instance.to_dict()

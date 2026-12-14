@@ -22,12 +22,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.cluster_member import ClusterMember
 
-# TODO update the JSON string below
+# Replace with a JSON object for ClusterMember that includes all required properties
 json = "{}"
 # create an instance of ClusterMember from a JSON string
 cluster_member_instance = ClusterMember.from_json(json)
 # print the JSON string representation of the object
-print(ClusterMember.to_json())
+print(cluster_member_instance.to_json())
 
 # convert the object into a dict
 cluster_member_dict = cluster_member_instance.to_dict()

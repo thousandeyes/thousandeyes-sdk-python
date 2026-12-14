@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.agent_explainability_failure import AgentExplainabilityFailure
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentExplainabilityFailure that includes all required properties
 json = "{}"
 # create an instance of AgentExplainabilityFailure from a JSON string
 agent_explainability_failure_instance = AgentExplainabilityFailure.from_json(json)
 # print the JSON string representation of the object
-print(AgentExplainabilityFailure.to_json())
+print(agent_explainability_failure_instance.to_json())
 
 # convert the object into a dict
 agent_explainability_failure_dict = agent_explainability_failure_instance.to_dict()

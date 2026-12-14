@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_test_types_filter import OpenTelemetryTestTypesFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryTestTypesFilter that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryTestTypesFilter from a JSON string
 open_telemetry_test_types_filter_instance = OpenTelemetryTestTypesFilter.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryTestTypesFilter.to_json())
+print(open_telemetry_test_types_filter_instance.to_json())
 
 # convert the object into a dict
 open_telemetry_test_types_filter_dict = open_telemetry_test_types_filter_instance.to_dict()

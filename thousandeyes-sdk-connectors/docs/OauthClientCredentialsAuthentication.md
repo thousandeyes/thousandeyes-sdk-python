@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.oauth_client_credentials_authentication import OauthClientCredentialsAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for OauthClientCredentialsAuthentication that includes all required properties
 json = "{}"
 # create an instance of OauthClientCredentialsAuthentication from a JSON string
 oauth_client_credentials_authentication_instance = OauthClientCredentialsAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(OauthClientCredentialsAuthentication.to_json())
+print(oauth_client_credentials_authentication_instance.to_json())
 
 # convert the object into a dict
 oauth_client_credentials_authentication_dict = oauth_client_credentials_authentication_instance.to_dict()

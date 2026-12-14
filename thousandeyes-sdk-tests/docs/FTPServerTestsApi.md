@@ -23,11 +23,13 @@ Creates a new FTP Server test. This method requires Account Admin permissions.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
 from thousandeyes_sdk.tests.models.ftp_server_test_request import FtpServerTestRequest
 from thousandeyes_sdk.tests.models.ftp_server_test_response import FtpServerTestResponse
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,23 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.FTPServerTestsApi(api_client)
-    ftp_server_test_request = thousandeyes_sdk.tests.FtpServerTestRequest() # FtpServerTestRequest | 
+    # Example with only the required properties of FtpServerTestRequest; replace the values, including any <placeholders>, with your own
+    ftp_server_test_request = thousandeyes_sdk.tests.FtpServerTestRequest.from_json(r'''{
+  "interval" : 60,
+  "password" : "password",
+  "requestType" : "download",
+  "url" : "www.thousandeyes.com",
+  "username" : "username",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # FtpServerTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -59,7 +69,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_ftp_server_test(ftp_server_test_request, aid=aid, expand=expand)
         print("The response of FTPServerTestsApi->create_ftp_server_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling FTPServerTestsApi->create_ftp_server_test: %s\n" % e)
 ```
 
@@ -115,8 +125,10 @@ Deletes the specified FTP Server test. This method requires Account Admin permis
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -131,9 +143,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -145,7 +155,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete FTP Server test
         api_instance.delete_ftp_server_test(test_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling FTPServerTestsApi->delete_ftp_server_test: %s\n" % e)
 ```
 
@@ -197,10 +207,12 @@ Returns details for a FTP Server test, including name, intervals, targets, alert
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
 from thousandeyes_sdk.tests.models.ftp_server_test_response import FtpServerTestResponse
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -215,9 +227,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -233,7 +243,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_ftp_server_test(test_id, aid=aid, version_id=version_id, expand=expand)
         print("The response of FTPServerTestsApi->get_ftp_server_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling FTPServerTestsApi->get_ftp_server_test: %s\n" % e)
 ```
 
@@ -289,9 +299,11 @@ Returns a list of FTP Server tests and saved events.  **Note**: **Saved Events**
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.ftp_server_tests import FtpServerTests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -306,9 +318,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -321,7 +331,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_ftp_server_tests(aid=aid)
         print("The response of FTPServerTestsApi->get_ftp_server_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling FTPServerTestsApi->get_ftp_server_tests: %s\n" % e)
 ```
 
@@ -374,11 +384,13 @@ Updates a FTP Server test. Shared tests have limited updating capabilities. Only
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
 from thousandeyes_sdk.tests.models.ftp_server_test_request import FtpServerTestRequest
 from thousandeyes_sdk.tests.models.ftp_server_test_response import FtpServerTestResponse
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -393,16 +405,24 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.FTPServerTestsApi(api_client)
     test_id = '202701' # str | Test ID
-    ftp_server_test_request = thousandeyes_sdk.tests.FtpServerTestRequest() # FtpServerTestRequest | 
+    # Example with only the required properties of FtpServerTestRequest; replace the values, including any <placeholders>, with your own
+    ftp_server_test_request = thousandeyes_sdk.tests.FtpServerTestRequest.from_json(r'''{
+  "interval" : 60,
+  "password" : "password",
+  "requestType" : "download",
+  "url" : "www.thousandeyes.com",
+  "username" : "username",
+  "agents" : [ {
+    "agentId" : "<agentId>"
+  } ]
+}''') # FtpServerTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
@@ -411,7 +431,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_ftp_server_test(test_id, ftp_server_test_request, aid=aid, expand=expand)
         print("The response of FTPServerTestsApi->update_ftp_server_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling FTPServerTestsApi->update_ftp_server_test: %s\n" % e)
 ```
 

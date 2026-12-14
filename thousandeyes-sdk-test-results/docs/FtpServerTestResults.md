@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.ftp_server_test_results import FtpServerTestResults
 
-# TODO update the JSON string below
+# Replace with a JSON object for FtpServerTestResults that includes all required properties
 json = "{}"
 # create an instance of FtpServerTestResults from a JSON string
 ftp_server_test_results_instance = FtpServerTestResults.from_json(json)
 # print the JSON string representation of the object
-print(FtpServerTestResults.to_json())
+print(ftp_server_test_results_instance.to_json())
 
 # convert the object into a dict
 ftp_server_test_results_dict = ftp_server_test_results_instance.to_dict()

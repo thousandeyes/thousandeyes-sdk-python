@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.bgp_updates.models.bgp_updates import BgpUpdates
 
-# TODO update the JSON string below
+# Replace with a JSON object for BgpUpdates that includes all required properties
 json = "{}"
 # create an instance of BgpUpdates from a JSON string
 bgp_updates_instance = BgpUpdates.from_json(json)
 # print the JSON string representation of the object
-print(BgpUpdates.to_json())
+print(bgp_updates_instance.to_json())
 
 # convert the object into a dict
 bgp_updates_dict = bgp_updates_instance.to_dict()

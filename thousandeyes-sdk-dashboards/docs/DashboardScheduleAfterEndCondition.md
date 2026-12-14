@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_after_end_condition import DashboardScheduleAfterEndCondition
 
-# TODO update the JSON string below
+# Replace with a JSON object for DashboardScheduleAfterEndCondition that includes all required properties
 json = "{}"
 # create an instance of DashboardScheduleAfterEndCondition from a JSON string
 dashboard_schedule_after_end_condition_instance = DashboardScheduleAfterEndCondition.from_json(json)
 # print the JSON string representation of the object
-print(DashboardScheduleAfterEndCondition.to_json())
+print(dashboard_schedule_after_end_condition_instance.to_json())
 
 # convert the object into a dict
 dashboard_schedule_after_end_condition_dict = dashboard_schedule_after_end_condition_instance.to_dict()

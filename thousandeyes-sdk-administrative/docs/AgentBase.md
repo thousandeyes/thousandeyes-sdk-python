@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.agent_base import AgentBase
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentBase that includes all required properties
 json = "{}"
 # create an instance of AgentBase from a JSON string
 agent_base_instance = AgentBase.from_json(json)
 # print the JSON string representation of the object
-print(AgentBase.to_json())
+print(agent_base_instance.to_json())
 
 # convert the object into a dict
 agent_base_dict = agent_base_instance.to_dict()

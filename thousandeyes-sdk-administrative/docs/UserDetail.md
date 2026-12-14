@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.user_detail import UserDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for UserDetail that includes all required properties
 json = "{}"
 # create an instance of UserDetail from a JSON string
 user_detail_instance = UserDetail.from_json(json)
 # print the JSON string representation of the object
-print(UserDetail.to_json())
+print(user_detail_instance.to_json())
 
 # convert the object into a dict
 user_detail_dict = user_detail_instance.to_dict()

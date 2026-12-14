@@ -40,12 +40,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.update_agent_to_server_test_request import UpdateAgentToServerTestRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UpdateAgentToServerTestRequest that includes all required properties
 json = "{}"
 # create an instance of UpdateAgentToServerTestRequest from a JSON string
 update_agent_to_server_test_request_instance = UpdateAgentToServerTestRequest.from_json(json)
 # print the JSON string representation of the object
-print(UpdateAgentToServerTestRequest.to_json())
+print(update_agent_to_server_test_request_instance.to_json())
 
 # convert the object into a dict
 update_agent_to_server_test_request_dict = update_agent_to_server_test_request_instance.to_dict()

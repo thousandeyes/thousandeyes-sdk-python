@@ -2,27 +2,30 @@
 
 Authentication configuration for the Panorama connector.
 
-## Properties
+## Composed model
 
-Name | Type | Description | Notes
------------- | ------------- | ------------- | -------------
-**token** | **str** | Panorama API key used for authentication. | 
-**type** | **str** | Authentication type. | 
-**username** | **str** | Username used to generate the Panorama API key. | 
-**password** | **str** | Password used to generate the Panorama API key. | 
-**key_ttl** | **int** | Time to live for the generated Panorama API key, in minutes. | 
+`PanoramaConnectorAuth` is one of the following types. The value is stored in its `actual_instance` attribute.
+
+- [PanoramaTokenAuthentication](PanoramaTokenAuthentication.md)
+- [PanoramaKeyGenAuthentication](PanoramaKeyGenAuthentication.md)
+
+The `type` property determines which type is used.
 
 ## Example
 
 ```python
 from thousandeyes_sdk.connectors.models.panorama_connector_auth import PanoramaConnectorAuth
 
-# TODO update the JSON string below
+# Replace with a JSON object for PanoramaConnectorAuth that includes all required properties
 json = "{}"
 # create an instance of PanoramaConnectorAuth from a JSON string
 panorama_connector_auth_instance = PanoramaConnectorAuth.from_json(json)
 # print the JSON string representation of the object
-print(PanoramaConnectorAuth.to_json())
+print(panorama_connector_auth_instance.to_json())
+# the deserialized value is an instance of one of the types listed above
+print(type(panorama_connector_auth_instance.actual_instance).__name__)
+# wrap an instance of one of the types listed above
+panorama_connector_auth_wrapped = PanoramaConnectorAuth(actual_instance=panorama_connector_auth_instance.actual_instance)
 
 # convert the object into a dict
 panorama_connector_auth_dict = panorama_connector_auth_instance.to_dict()

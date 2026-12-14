@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.shared_with_account import SharedWithAccount
 
-# TODO update the JSON string below
+# Replace with a JSON object for SharedWithAccount that includes all required properties
 json = "{}"
 # create an instance of SharedWithAccount from a JSON string
 shared_with_account_instance = SharedWithAccount.from_json(json)
 # print the JSON string representation of the object
-print(SharedWithAccount.to_json())
+print(shared_with_account_instance.to_json())
 
 # convert the object into a dict
 shared_with_account_dict = shared_with_account_instance.to_dict()

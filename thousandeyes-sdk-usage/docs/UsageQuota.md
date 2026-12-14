@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.usage_quota import UsageQuota
 
-# TODO update the JSON string below
+# Replace with a JSON object for UsageQuota that includes all required properties
 json = "{}"
 # create an instance of UsageQuota from a JSON string
 usage_quota_instance = UsageQuota.from_json(json)
 # print the JSON string representation of the object
-print(UsageQuota.to_json())
+print(usage_quota_instance.to_json())
 
 # convert the object into a dict
 usage_quota_dict = usage_quota_instance.to_dict()

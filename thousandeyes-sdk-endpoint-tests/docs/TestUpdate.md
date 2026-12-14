@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.test_update import TestUpdate
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestUpdate that includes all required properties
 json = "{}"
 # create an instance of TestUpdate from a JSON string
 test_update_instance = TestUpdate.from_json(json)
 # print the JSON string representation of the object
-print(TestUpdate.to_json())
+print(test_update_instance.to_json())
 
 # convert the object into a dict
 test_update_dict = test_update_instance.to_dict()

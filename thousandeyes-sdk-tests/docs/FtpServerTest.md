@@ -51,12 +51,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.ftp_server_test import FtpServerTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for FtpServerTest that includes all required properties
 json = "{}"
 # create an instance of FtpServerTest from a JSON string
 ftp_server_test_instance = FtpServerTest.from_json(json)
 # print the JSON string representation of the object
-print(FtpServerTest.to_json())
+print(ftp_server_test_instance.to_json())
 
 # convert the object into a dict
 ftp_server_test_dict = ftp_server_test_instance.to_dict()

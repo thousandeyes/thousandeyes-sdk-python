@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.connector_assignments import ConnectorAssignments
 
-# TODO update the JSON string below
+# Replace with a JSON object for ConnectorAssignments that includes all required properties
 json = "{}"
 # create an instance of ConnectorAssignments from a JSON string
 connector_assignments_instance = ConnectorAssignments.from_json(json)
 # print the JSON string representation of the object
-print(ConnectorAssignments.to_json())
+print(connector_assignments_instance.to_json())
 
 # convert the object into a dict
 connector_assignments_dict = connector_assignments_instance.to_dict()

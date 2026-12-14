@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.wireless_event_detail import WirelessEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for WirelessEventDetail that includes all required properties
 json = "{}"
 # create an instance of WirelessEventDetail from a JSON string
 wireless_event_detail_instance = WirelessEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(WirelessEventDetail.to_json())
+print(wireless_event_detail_instance.to_json())
 
 # convert the object into a dict
 wireless_event_detail_dict = wireless_event_detail_instance.to_dict()

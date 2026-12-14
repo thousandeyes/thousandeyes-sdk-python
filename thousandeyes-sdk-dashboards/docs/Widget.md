@@ -25,12 +25,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.widget import Widget
 
-# TODO update the JSON string below
+# Replace with a JSON object for Widget that includes all required properties
 json = "{}"
 # create an instance of Widget from a JSON string
 widget_instance = Widget.from_json(json)
 # print the JSON string representation of the object
-print(Widget.to_json())
+print(widget_instance.to_json())
 
 # convert the object into a dict
 widget_dict = widget_instance.to_dict()

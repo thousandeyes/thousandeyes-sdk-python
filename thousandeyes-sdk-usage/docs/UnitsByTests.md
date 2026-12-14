@@ -21,12 +21,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.units_by_tests import UnitsByTests
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnitsByTests that includes all required properties
 json = "{}"
 # create an instance of UnitsByTests from a JSON string
 units_by_tests_instance = UnitsByTests.from_json(json)
 # print the JSON string representation of the object
-print(UnitsByTests.to_json())
+print(units_by_tests_instance.to_json())
 
 # convert the object into a dict
 units_by_tests_dict = units_by_tests_instance.to_dict()

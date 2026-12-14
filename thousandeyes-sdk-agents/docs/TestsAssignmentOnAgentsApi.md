@@ -21,10 +21,12 @@ Assign tests to a specific Agent. Existing assigned tests are not removed.  **Im
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_details import AgentDetails
 from thousandeyes_sdk.agents.models.agent_tests_assign_request import AgentTestsAssignRequest
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -39,16 +41,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.agents.TestsAssignmentOnAgentsApi(api_client)
     agent_id = '281474976710706' # str | Unique ID for the Enterprise Agent cluster to add new agents to.
-    agent_tests_assign_request = thousandeyes_sdk.agents.AgentTestsAssignRequest() # AgentTestsAssignRequest | 
+    # Example with only the required properties of AgentTestsAssignRequest; replace the values, including any <placeholders>, with your own
+    agent_tests_assign_request = thousandeyes_sdk.agents.AgentTestsAssignRequest.from_json(r'''{ }''') # AgentTestsAssignRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -56,7 +57,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.assign_tests(agent_id, agent_tests_assign_request, aid=aid)
         print("The response of TestsAssignmentOnAgentsApi->assign_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TestsAssignmentOnAgentsApi->assign_tests: %s\n" % e)
 ```
 
@@ -112,10 +113,12 @@ Replaces all tests assigned to a specific agent with the new set of test IDs pro
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_details import AgentDetails
 from thousandeyes_sdk.agents.models.agent_tests_assign_request import AgentTestsAssignRequest
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -130,16 +133,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.agents.TestsAssignmentOnAgentsApi(api_client)
     agent_id = '281474976710706' # str | Unique ID for the Enterprise Agent cluster to add new agents to.
-    agent_tests_assign_request = thousandeyes_sdk.agents.AgentTestsAssignRequest() # AgentTestsAssignRequest | 
+    # Example with only the required properties of AgentTestsAssignRequest; replace the values, including any <placeholders>, with your own
+    agent_tests_assign_request = thousandeyes_sdk.agents.AgentTestsAssignRequest.from_json(r'''{ }''') # AgentTestsAssignRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -147,7 +149,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.overwrite_tests(agent_id, agent_tests_assign_request, aid=aid)
         print("The response of TestsAssignmentOnAgentsApi->overwrite_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TestsAssignmentOnAgentsApi->overwrite_tests: %s\n" % e)
 ```
 
@@ -203,10 +205,12 @@ Unassigns the specified tests from a specific agent.  **Important notes:**    * 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.agents
 from thousandeyes_sdk.agents.models.agent_details import AgentDetails
 from thousandeyes_sdk.agents.models.agent_tests_assign_request import AgentTestsAssignRequest
-from thousandeyes_sdk.agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -221,16 +225,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.agents.TestsAssignmentOnAgentsApi(api_client)
     agent_id = '281474976710706' # str | Unique ID for the Enterprise Agent cluster to add new agents to.
-    agent_tests_assign_request = thousandeyes_sdk.agents.AgentTestsAssignRequest() # AgentTestsAssignRequest | 
+    # Example with only the required properties of AgentTestsAssignRequest; replace the values, including any <placeholders>, with your own
+    agent_tests_assign_request = thousandeyes_sdk.agents.AgentTestsAssignRequest.from_json(r'''{ }''') # AgentTestsAssignRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -238,7 +241,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.unassign_tests(agent_id, agent_tests_assign_request, aid=aid)
         print("The response of TestsAssignmentOnAgentsApi->unassign_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling TestsAssignmentOnAgentsApi->unassign_tests: %s\n" % e)
 ```
 

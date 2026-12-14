@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tags.models.tag_filter import TagFilter
 
-# TODO update the JSON string below
+# Replace with a JSON object for TagFilter that includes all required properties
 json = "{}"
 # create an instance of TagFilter from a JSON string
 tag_filter_instance = TagFilter.from_json(json)
 # print the JSON string representation of the object
-print(TagFilter.to_json())
+print(tag_filter_instance.to_json())
 
 # convert the object into a dict
 tag_filter_dict = tag_filter_instance.to_dict()

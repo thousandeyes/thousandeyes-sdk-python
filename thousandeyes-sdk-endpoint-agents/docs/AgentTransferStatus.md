@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.agent_transfer_status import AgentTransferStatus
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentTransferStatus that includes all required properties
 json = "{}"
 # create an instance of AgentTransferStatus from a JSON string
 agent_transfer_status_instance = AgentTransferStatus.from_json(json)
 # print the JSON string representation of the object
-print(AgentTransferStatus.to_json())
+print(agent_transfer_status_instance.to_json())
 
 # convert the object into a dict
 agent_transfer_status_dict = agent_transfer_status_instance.to_dict()

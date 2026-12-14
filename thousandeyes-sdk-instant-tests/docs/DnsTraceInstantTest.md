@@ -29,12 +29,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.dns_trace_instant_test import DnsTraceInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsTraceInstantTest that includes all required properties
 json = "{}"
 # create an instance of DnsTraceInstantTest from a JSON string
 dns_trace_instant_test_instance = DnsTraceInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(DnsTraceInstantTest.to_json())
+print(dns_trace_instant_test_instance.to_json())
 
 # convert the object into a dict
 dns_trace_instant_test_dict = dns_trace_instant_test_instance.to_dict()

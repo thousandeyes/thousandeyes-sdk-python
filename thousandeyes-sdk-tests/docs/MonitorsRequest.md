@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.monitors_request import MonitorsRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for MonitorsRequest that includes all required properties
 json = "{}"
 # create an instance of MonitorsRequest from a JSON string
 monitors_request_instance = MonitorsRequest.from_json(json)
 # print the JSON string representation of the object
-print(MonitorsRequest.to_json())
+print(monitors_request_instance.to_json())
 
 # convert the object into a dict
 monitors_request_dict = monitors_request_instance.to_dict()

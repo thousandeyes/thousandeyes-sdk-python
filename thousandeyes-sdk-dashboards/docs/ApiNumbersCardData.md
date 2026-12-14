@@ -24,12 +24,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_numbers_card_data import ApiNumbersCardData
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiNumbersCardData that includes all required properties
 json = "{}"
 # create an instance of ApiNumbersCardData from a JSON string
 api_numbers_card_data_instance = ApiNumbersCardData.from_json(json)
 # print the JSON string representation of the object
-print(ApiNumbersCardData.to_json())
+print(api_numbers_card_data_instance.to_json())
 
 # convert the object into a dict
 api_numbers_card_data_dict = api_numbers_card_data_instance.to_dict()

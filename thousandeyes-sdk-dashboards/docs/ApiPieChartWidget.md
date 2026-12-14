@@ -30,12 +30,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_pie_chart_widget import ApiPieChartWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiPieChartWidget that includes all required properties
 json = "{}"
 # create an instance of ApiPieChartWidget from a JSON string
 api_pie_chart_widget_instance = ApiPieChartWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiPieChartWidget.to_json())
+print(api_pie_chart_widget_instance.to_json())
 
 # convert the object into a dict
 api_pie_chart_widget_dict = api_pie_chart_widget_instance.to_dict()

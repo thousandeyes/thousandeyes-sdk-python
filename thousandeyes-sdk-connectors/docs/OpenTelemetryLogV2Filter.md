@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_log_v2_filter import OpenTelemetryLogV2Filter
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryLogV2Filter that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryLogV2Filter from a JSON string
 open_telemetry_log_v2_filter_instance = OpenTelemetryLogV2Filter.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryLogV2Filter.to_json())
+print(open_telemetry_log_v2_filter_instance.to_json())
 
 # convert the object into a dict
 open_telemetry_log_v2_filter_dict = open_telemetry_log_v2_filter_instance.to_dict()

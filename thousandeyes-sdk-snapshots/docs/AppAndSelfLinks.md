@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.snapshots.models.app_and_self_links import AppAndSelfLinks
 
-# TODO update the JSON string below
+# Replace with a JSON object for AppAndSelfLinks that includes all required properties
 json = "{}"
 # create an instance of AppAndSelfLinks from a JSON string
 app_and_self_links_instance = AppAndSelfLinks.from_json(json)
 # print the JSON string representation of the object
-print(AppAndSelfLinks.to_json())
+print(app_and_self_links_instance.to_json())
 
 # convert the object into a dict
 app_and_self_links_dict = app_and_self_links_instance.to_dict()

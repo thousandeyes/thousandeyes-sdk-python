@@ -40,12 +40,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.enterprise_agent import EnterpriseAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for EnterpriseAgent that includes all required properties
 json = "{}"
 # create an instance of EnterpriseAgent from a JSON string
 enterprise_agent_instance = EnterpriseAgent.from_json(json)
 # print the JSON string representation of the object
-print(EnterpriseAgent.to_json())
+print(enterprise_agent_instance.to_json())
 
 # convert the object into a dict
 enterprise_agent_dict = enterprise_agent_instance.to_dict()

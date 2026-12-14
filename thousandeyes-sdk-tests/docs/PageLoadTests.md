@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.page_load_tests import PageLoadTests
 
-# TODO update the JSON string below
+# Replace with a JSON object for PageLoadTests that includes all required properties
 json = "{}"
 # create an instance of PageLoadTests from a JSON string
 page_load_tests_instance = PageLoadTests.from_json(json)
 # print the JSON string representation of the object
-print(PageLoadTests.to_json())
+print(page_load_tests_instance.to_json())
 
 # convert the object into a dict
 page_load_tests_dict = page_load_tests_instance.to_dict()

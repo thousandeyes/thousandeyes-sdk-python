@@ -26,12 +26,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.agent_to_server_writable_property_fields import AgentToServerWritablePropertyFields
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentToServerWritablePropertyFields that includes all required properties
 json = "{}"
 # create an instance of AgentToServerWritablePropertyFields from a JSON string
 agent_to_server_writable_property_fields_instance = AgentToServerWritablePropertyFields.from_json(json)
 # print the JSON string representation of the object
-print(AgentToServerWritablePropertyFields.to_json())
+print(agent_to_server_writable_property_fields_instance.to_json())
 
 # convert the object into a dict
 agent_to_server_writable_property_fields_dict = agent_to_server_writable_property_fields_instance.to_dict()

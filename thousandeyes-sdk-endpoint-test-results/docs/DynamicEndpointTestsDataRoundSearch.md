@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.dynamic_endpoint_tests_data_round_search import DynamicEndpointTestsDataRoundSearch
 
-# TODO update the JSON string below
+# Replace with a JSON object for DynamicEndpointTestsDataRoundSearch that includes all required properties
 json = "{}"
 # create an instance of DynamicEndpointTestsDataRoundSearch from a JSON string
 dynamic_endpoint_tests_data_round_search_instance = DynamicEndpointTestsDataRoundSearch.from_json(json)
 # print the JSON string representation of the object
-print(DynamicEndpointTestsDataRoundSearch.to_json())
+print(dynamic_endpoint_tests_data_round_search_instance.to_json())
 
 # convert the object into a dict
 dynamic_endpoint_tests_data_round_search_dict = dynamic_endpoint_tests_data_round_search_instance.to_dict()

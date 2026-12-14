@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.vpn_network_ping import VpnNetworkPing
 
-# TODO update the JSON string below
+# Replace with a JSON object for VpnNetworkPing that includes all required properties
 json = "{}"
 # create an instance of VpnNetworkPing from a JSON string
 vpn_network_ping_instance = VpnNetworkPing.from_json(json)
 # print the JSON string representation of the object
-print(VpnNetworkPing.to_json())
+print(vpn_network_ping_instance.to_json())
 
 # convert the object into a dict
 vpn_network_ping_dict = vpn_network_ping_instance.to_dict()

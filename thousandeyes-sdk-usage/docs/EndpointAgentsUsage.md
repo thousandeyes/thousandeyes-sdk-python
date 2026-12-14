@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.endpoint_agents_usage import EndpointAgentsUsage
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentsUsage that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentsUsage from a JSON string
 endpoint_agents_usage_instance = EndpointAgentsUsage.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentsUsage.to_json())
+print(endpoint_agents_usage_instance.to_json())
 
 # convert the object into a dict
 endpoint_agents_usage_dict = endpoint_agents_usage_instance.to_dict()

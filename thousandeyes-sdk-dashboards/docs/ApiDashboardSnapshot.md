@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_dashboard_snapshot import ApiDashboardSnapshot
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiDashboardSnapshot that includes all required properties
 json = "{}"
 # create an instance of ApiDashboardSnapshot from a JSON string
 api_dashboard_snapshot_instance = ApiDashboardSnapshot.from_json(json)
 # print the JSON string representation of the object
-print(ApiDashboardSnapshot.to_json())
+print(api_dashboard_snapshot_instance.to_json())
 
 # convert the object into a dict
 api_dashboard_snapshot_dict = api_dashboard_snapshot_instance.to_dict()

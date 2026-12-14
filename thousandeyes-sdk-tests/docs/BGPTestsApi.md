@@ -23,11 +23,13 @@ Creates a new BGP test. This method requires Account Admin permissions.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.bgp_test_request import BgpTestRequest
 from thousandeyes_sdk.tests.models.bgp_test_response import BgpTestResponse
 from thousandeyes_sdk.tests.models.expand_bgp_test_options import ExpandBgpTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -42,15 +44,16 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.BGPTestsApi(api_client)
-    bgp_test_request = thousandeyes_sdk.tests.BgpTestRequest() # BgpTestRequest | 
+    # Example with only the required properties of BgpTestRequest; replace the values, including any <placeholders>, with your own
+    bgp_test_request = thousandeyes_sdk.tests.BgpTestRequest.from_json(r'''{
+  "prefix" : "<prefix>"
+}''') # BgpTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["alert-rule","monitor"] # List[ExpandBgpTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion takes place if the query parameter is not present. To expand the `monitors` sub-resource, pass the `?expand=monitor` query. (optional)
 
@@ -59,7 +62,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_bgp_test(bgp_test_request, aid=aid, expand=expand)
         print("The response of BGPTestsApi->create_bgp_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling BGPTestsApi->create_bgp_test: %s\n" % e)
 ```
 
@@ -115,8 +118,10 @@ Deletes a BGP test. This method requires Account Admin permissions.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -131,9 +136,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -145,7 +148,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete BGP test
         api_instance.delete_bgp_test(test_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling BGPTestsApi->delete_bgp_test: %s\n" % e)
 ```
 
@@ -199,10 +202,12 @@ Returns details for a BGP test, including name, intervals, targets, alert rules 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.bgp_test_response import BgpTestResponse
 from thousandeyes_sdk.tests.models.expand_bgp_test_options import ExpandBgpTestOptions
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -217,9 +222,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -234,7 +237,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_bgp_test(test_id, aid=aid, expand=expand)
         print("The response of BGPTestsApi->get_bgp_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling BGPTestsApi->get_bgp_test: %s\n" % e)
 ```
 
@@ -289,9 +292,11 @@ Returns a list of BGP tests and saved events.  **Note**: **Saved Events** are no
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.bgp_tests import BgpTests
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -306,9 +311,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -321,7 +324,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_bgp_tests(aid=aid)
         print("The response of BGPTestsApi->get_bgp_tests:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling BGPTestsApi->get_bgp_tests: %s\n" % e)
 ```
 
@@ -374,11 +377,13 @@ Updates a BGP test. Shared tests have limited updating capabilities. Only accoun
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.bgp_test_response import BgpTestResponse
 from thousandeyes_sdk.tests.models.expand_bgp_test_options import ExpandBgpTestOptions
 from thousandeyes_sdk.tests.models.update_bgp_test_request import UpdateBgpTestRequest
-from thousandeyes_sdk.tests.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -393,16 +398,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.BGPTestsApi(api_client)
     test_id = '202701' # str | Test ID
-    update_bgp_test_request = thousandeyes_sdk.tests.UpdateBgpTestRequest() # UpdateBgpTestRequest | 
+    # Example with only the required properties of UpdateBgpTestRequest; replace the values, including any <placeholders>, with your own
+    update_bgp_test_request = thousandeyes_sdk.tests.UpdateBgpTestRequest.from_json(r'''{ }''') # UpdateBgpTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["alert-rule","monitor"] # List[ExpandBgpTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion takes place if the query parameter is not present. To expand the `monitors` sub-resource, pass the `?expand=monitor` query. (optional)
 
@@ -411,7 +415,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_bgp_test(test_id, update_bgp_test_request, aid=aid, expand=expand)
         print("The response of BGPTestsApi->update_bgp_test:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling BGPTestsApi->update_bgp_test: %s\n" % e)
 ```
 

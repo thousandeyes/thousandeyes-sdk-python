@@ -23,10 +23,12 @@ Creates a new label.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_labels
 from thousandeyes_sdk.endpoint_labels.models.label_request import LabelRequest
 from thousandeyes_sdk.endpoint_labels.models.label_response import LabelResponse
-from thousandeyes_sdk.endpoint_labels.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -41,23 +43,26 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.endpoint_labels.EndpointAgentLabelsApi(api_client)
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
-    label_request = thousandeyes_sdk.endpoint_labels.LabelRequest() # LabelRequest | Label settings (optional)
+    # Example with only the required properties of LabelRequest; replace the values, including any <placeholders>, with your own
+    label_request = thousandeyes_sdk.endpoint_labels.LabelRequest.from_json(r'''{
+  "name" : "Head office meeting rooms",
+  "matchType" : "and",
+  "filters" : [ { } ]
+}''') # LabelRequest | Label settings (optional)
 
     try:
         # Create label
         api_response = api_instance.create_endpoint_label(aid=aid, label_request=label_request)
         print("The response of EndpointAgentLabelsApi->create_endpoint_label:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentLabelsApi->create_endpoint_label: %s\n" % e)
 ```
 
@@ -108,8 +113,10 @@ Deletes the label from your account.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_labels
-from thousandeyes_sdk.endpoint_labels.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -124,9 +131,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -138,7 +143,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete label
         api_instance.delete_endpoint_label(id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentLabelsApi->delete_endpoint_label: %s\n" % e)
 ```
 
@@ -189,10 +194,12 @@ Returns a single label using its ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_labels
 from thousandeyes_sdk.endpoint_labels.models.expand_label_options import ExpandLabelOptions
 from thousandeyes_sdk.endpoint_labels.models.label_response import LabelResponse
-from thousandeyes_sdk.endpoint_labels.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -207,9 +214,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -226,7 +231,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_endpoint_label(id, expand=expand, aid=aid)
         print("The response of EndpointAgentLabelsApi->get_endpoint_label:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentLabelsApi->get_endpoint_label: %s\n" % e)
 ```
 
@@ -278,10 +283,12 @@ Returns a list of labels.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_labels
 from thousandeyes_sdk.endpoint_labels.models.expand_label_options import ExpandLabelOptions
 from thousandeyes_sdk.endpoint_labels.models.labels import Labels
-from thousandeyes_sdk.endpoint_labels.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -296,9 +303,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -316,11 +321,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_endpoint_labels(max=max, cursor=cursor, expand=expand, aid=aid)
         print("The response of EndpointAgentLabelsApi->get_endpoint_labels:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentLabelsApi->get_endpoint_labels: %s\n" % e)
 ```
 
 
+
+### Pagination
+
+`get_endpoint_labels` returns a single page. To iterate over the items on every page, call
+`get_endpoint_labels_paginated` with the same arguments, without `cursor`. Inside the `with` block of
+the example above:
+
+```python
+    for item in api_instance.get_endpoint_labels_paginated(max=max, expand=expand, aid=aid):
+        pprint(item)
+```
 
 ### Parameters
 
@@ -368,10 +384,12 @@ Updates a label using its ID.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_labels
 from thousandeyes_sdk.endpoint_labels.models.label import Label
 from thousandeyes_sdk.endpoint_labels.models.label_response import LabelResponse
-from thousandeyes_sdk.endpoint_labels.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -386,9 +404,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -396,14 +412,15 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     api_instance = thousandeyes_sdk.endpoint_labels.EndpointAgentLabelsApi(api_client)
     id = 'id_example' # str | The unique identifier of the label to operate on.
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
-    label = thousandeyes_sdk.endpoint_labels.Label() # Label | Fields to change on the agent (optional)
+    # Example with only the required properties of Label; replace the values, including any <placeholders>, with your own
+    label = thousandeyes_sdk.endpoint_labels.Label.from_json(r'''{ }''') # Label | Fields to change on the agent (optional)
 
     try:
         # Update label
         api_response = api_instance.update_endpoint_label(id, aid=aid, label=label)
         print("The response of EndpointAgentLabelsApi->update_endpoint_label:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentLabelsApi->update_endpoint_label: %s\n" % e)
 ```
 

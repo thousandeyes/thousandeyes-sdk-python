@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.network_metrics import NetworkMetrics
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkMetrics that includes all required properties
 json = "{}"
 # create an instance of NetworkMetrics from a JSON string
 network_metrics_instance = NetworkMetrics.from_json(json)
 # print the JSON string representation of the object
-print(NetworkMetrics.to_json())
+print(network_metrics_instance.to_json())
 
 # convert the object into a dict
 network_metrics_dict = network_metrics_instance.to_dict()

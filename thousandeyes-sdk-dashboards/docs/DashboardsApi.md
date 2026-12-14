@@ -29,10 +29,12 @@ Creates a dashboard by cloning an existing dashboard. By default, the clone inhe
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.clone_dashboard_request import CloneDashboardRequest
 from thousandeyes_sdk.dashboards.models.dashboard import Dashboard
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -47,9 +49,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -57,14 +57,15 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     api_instance = thousandeyes_sdk.dashboards.DashboardsApi(api_client)
     dashboard_id = '646f4d2ce3c99b0536c3821e' # str | A Identifier for a dashboard which can be obtained from the `/dashboards` endpoint.
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
-    clone_dashboard_request = thousandeyes_sdk.dashboards.CloneDashboardRequest() # CloneDashboardRequest | Optional overrides for the cloned dashboard. (optional)
+    # Example with only the required properties of CloneDashboardRequest; replace the values, including any <placeholders>, with your own
+    clone_dashboard_request = thousandeyes_sdk.dashboards.CloneDashboardRequest.from_json(r'''{ }''') # CloneDashboardRequest | Optional overrides for the cloned dashboard. (optional)
 
     try:
         # Clone dashboard
         api_response = api_instance.clone_dashboard(dashboard_id, aid=aid, clone_dashboard_request=clone_dashboard_request)
         print("The response of DashboardsApi->clone_dashboard:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->clone_dashboard: %s\n" % e)
 ```
 
@@ -118,9 +119,11 @@ Creates a new dashboard in your account group. To create a dashboard,  you must 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.dashboard import Dashboard
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -135,15 +138,14 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.dashboards.DashboardsApi(api_client)
-    dashboard = thousandeyes_sdk.dashboards.Dashboard() # Dashboard | Request body schema to create a dashboard.
+    # Example with only the required properties of Dashboard; replace the values, including any <placeholders>, with your own
+    dashboard = thousandeyes_sdk.dashboards.Dashboard.from_json(r'''{ }''') # Dashboard | Request body schema to create a dashboard.
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -151,7 +153,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.create_dashboard(dashboard, aid=aid)
         print("The response of DashboardsApi->create_dashboard:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->create_dashboard: %s\n" % e)
 ```
 
@@ -204,8 +206,10 @@ Deletes a dashboard using the `dashboardId` provided in the request.  **Note**: 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -220,9 +224,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -234,7 +236,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete dashboard
         api_instance.delete_dashboard(dashboard_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->delete_dashboard: %s\n" % e)
 ```
 
@@ -287,8 +289,10 @@ Removes the snapshot schedule from a dashboard. Existing snapshots are not delet
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -303,9 +307,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -317,7 +319,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     try:
         # Delete dashboard snapshot schedule
         api_instance.delete_dashboard_schedule(dashboard_id, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->delete_dashboard_schedule: %s\n" % e)
 ```
 
@@ -371,9 +373,11 @@ Returns a list of widgets within a dashboard, along with the dashboard's metadat
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_dashboard import ApiDashboard
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -388,9 +392,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -404,7 +406,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_dashboard(dashboard_id, aid=aid)
         print("The response of DashboardsApi->get_dashboard:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->get_dashboard: %s\n" % e)
 ```
 
@@ -457,10 +459,12 @@ Returns the raw data displayed within a widget in the dashboard.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_widget_data_response import ApiWidgetDataResponse
 from thousandeyes_sdk.dashboards.models.dashboard_order import DashboardOrder
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -475,9 +479,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -499,7 +501,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_dashboard_widget_data(dashboard_id, widget_id, aid=aid, window=window, start_date=start_date, end_date=end_date, max=max, cursor=cursor, sort=sort, order=order)
         print("The response of DashboardsApi->get_dashboard_widget_data:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->get_dashboard_widget_data: %s\n" % e)
 ```
 
@@ -560,9 +562,11 @@ Returns a list of dashboards and their settings within your account group.
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_dashboard import ApiDashboard
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -577,9 +581,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -592,7 +594,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_dashboards(aid=aid)
         print("The response of DashboardsApi->get_dashboards:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->get_dashboards: %s\n" % e)
 ```
 
@@ -644,9 +646,11 @@ Returns the raw data for an individual card within a numbers widget in the dashb
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_numbers_card_data import ApiNumbersCardData
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -661,9 +665,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -682,7 +684,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_individual_card_data(dashboard_id, widget_id, card_id, aid=aid, window=window, start_date=start_date, end_date=end_date)
         print("The response of DashboardsApi->get_individual_card_data:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->get_individual_card_data: %s\n" % e)
 ```
 
@@ -740,9 +742,11 @@ Returns the raw data for an individual column within a multi-metric table widget
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_multi_metric_column_data import ApiMultiMetricColumnData
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -757,9 +761,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -778,7 +780,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_individual_column_data(dashboard_id, widget_id, column_id, aid=aid, window=window, start_date=start_date, end_date=end_date)
         print("The response of DashboardsApi->get_individual_column_data:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->get_individual_column_data: %s\n" % e)
 ```
 
@@ -836,9 +838,11 @@ Updates an existing dashboard in your account group.   **Note**:  * Users with t
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.dashboard import Dashboard
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -853,16 +857,15 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.dashboards.DashboardsApi(api_client)
     dashboard_id = '646f4d2ce3c99b0536c3821e' # str | A Identifier for a dashboard which can be obtained from the `/dashboards` endpoint.
-    dashboard = thousandeyes_sdk.dashboards.Dashboard() # Dashboard | Request body schema to update a dashboard.
+    # Example with only the required properties of Dashboard; replace the values, including any <placeholders>, with your own
+    dashboard = thousandeyes_sdk.dashboards.Dashboard.from_json(r'''{ }''') # Dashboard | Request body schema to update a dashboard.
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -870,7 +873,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_dashboard(dashboard_id, dashboard, aid=aid)
         print("The response of DashboardsApi->update_dashboard:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->update_dashboard: %s\n" % e)
 ```
 
@@ -924,10 +927,12 @@ Creates or replaces the snapshot schedule for a dashboard. Set `repeat` to `NONE
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.dashboards
 from thousandeyes_sdk.dashboards.models.api_dashboard import ApiDashboard
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_request import DashboardScheduleRequest
-from thousandeyes_sdk.dashboards.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -942,16 +947,29 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.dashboards.DashboardsApi(api_client)
     dashboard_id = '646f4d2ce3c99b0536c3821e' # str | A Identifier for a dashboard which can be obtained from the `/dashboards` endpoint.
-    dashboard_schedule_request = thousandeyes_sdk.dashboards.DashboardScheduleRequest() # DashboardScheduleRequest | Snapshot schedule configuration.
+    # Example with only the required properties of DashboardScheduleRequest; replace the values, including any <placeholders>, with your own
+    dashboard_schedule_request = thousandeyes_sdk.dashboards.DashboardScheduleRequest.from_json(r'''{
+  "cronSpec" : {
+    "repeat" : "ALT_EVERY_DAY",
+    "startTime" : 1753200000,
+    "zoneCode" : "America/Los_Angeles"
+  },
+  "dataSource" : {
+    "name" : "Weekly network report"
+  },
+  "dataTimespan" : {
+    "n" : 1,
+    "period" : "WEEK"
+  },
+  "flagEnabled" : true
+}''') # DashboardScheduleRequest | Snapshot schedule configuration.
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
@@ -959,7 +977,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.update_dashboard_schedule(dashboard_id, dashboard_schedule_request, aid=aid)
         print("The response of DashboardsApi->update_dashboard_schedule:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling DashboardsApi->update_dashboard_schedule: %s\n" % e)
 ```
 

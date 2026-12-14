@@ -33,12 +33,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_heatmap_widget import ApiHeatmapWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiHeatmapWidget that includes all required properties
 json = "{}"
 # create an instance of ApiHeatmapWidget from a JSON string
 api_heatmap_widget_instance = ApiHeatmapWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiHeatmapWidget.to_json())
+print(api_heatmap_widget_instance.to_json())
 
 # convert the object into a dict
 api_heatmap_widget_dict = api_heatmap_widget_instance.to_dict()

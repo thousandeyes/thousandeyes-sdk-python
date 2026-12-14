@@ -33,12 +33,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.rule_detail_update import RuleDetailUpdate
 
-# TODO update the JSON string below
+# Replace with a JSON object for RuleDetailUpdate that includes all required properties
 json = "{}"
 # create an instance of RuleDetailUpdate from a JSON string
 rule_detail_update_instance = RuleDetailUpdate.from_json(json)
 # print the JSON string representation of the object
-print(RuleDetailUpdate.to_json())
+print(rule_detail_update_instance.to_json())
 
 # convert the object into a dict
 rule_detail_update_dict = rule_detail_update_instance.to_dict()

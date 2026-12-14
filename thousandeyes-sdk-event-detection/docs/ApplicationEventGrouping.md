@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.application_event_grouping import ApplicationEventGrouping
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApplicationEventGrouping that includes all required properties
 json = "{}"
 # create an instance of ApplicationEventGrouping from a JSON string
 application_event_grouping_instance = ApplicationEventGrouping.from_json(json)
 # print the JSON string representation of the object
-print(ApplicationEventGrouping.to_json())
+print(application_event_grouping_instance.to_json())
 
 # convert the object into a dict
 application_event_grouping_dict = application_event_grouping_instance.to_dict()

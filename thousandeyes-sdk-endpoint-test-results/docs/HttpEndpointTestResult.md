@@ -40,12 +40,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.http_endpoint_test_result import HttpEndpointTestResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for HttpEndpointTestResult that includes all required properties
 json = "{}"
 # create an instance of HttpEndpointTestResult from a JSON string
 http_endpoint_test_result_instance = HttpEndpointTestResult.from_json(json)
 # print the JSON string representation of the object
-print(HttpEndpointTestResult.to_json())
+print(http_endpoint_test_result_instance.to_json())
 
 # convert the object into a dict
 http_endpoint_test_result_dict = http_endpoint_test_result_instance.to_dict()

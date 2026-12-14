@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.alert_email import AlertEmail
 
-# TODO update the JSON string below
+# Replace with a JSON object for AlertEmail that includes all required properties
 json = "{}"
 # create an instance of AlertEmail from a JSON string
 alert_email_instance = AlertEmail.from_json(json)
 # print the JSON string representation of the object
-print(AlertEmail.to_json())
+print(alert_email_instance.to_json())
 
 # convert the object into a dict
 alert_email_dict = alert_email_instance.to_dict()

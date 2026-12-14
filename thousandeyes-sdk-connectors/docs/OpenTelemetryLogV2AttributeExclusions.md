@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_log_v2_attribute_exclusions import OpenTelemetryLogV2AttributeExclusions
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryLogV2AttributeExclusions that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryLogV2AttributeExclusions from a JSON string
 open_telemetry_log_v2_attribute_exclusions_instance = OpenTelemetryLogV2AttributeExclusions.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryLogV2AttributeExclusions.to_json())
+print(open_telemetry_log_v2_attribute_exclusions_instance.to_json())
 
 # convert the object into a dict
 open_telemetry_log_v2_attribute_exclusions_dict = open_telemetry_log_v2_attribute_exclusions_instance.to_dict()

@@ -34,12 +34,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_multi_metric_table_widget import ApiMultiMetricTableWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiMultiMetricTableWidget that includes all required properties
 json = "{}"
 # create an instance of ApiMultiMetricTableWidget from a JSON string
 api_multi_metric_table_widget_instance = ApiMultiMetricTableWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiMultiMetricTableWidget.to_json())
+print(api_multi_metric_table_widget_instance.to_json())
 
 # convert the object into a dict
 api_multi_metric_table_widget_dict = api_multi_metric_table_widget_instance.to_dict()

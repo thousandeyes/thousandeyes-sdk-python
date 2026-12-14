@@ -20,12 +20,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.alert_suppression_window_request import AlertSuppressionWindowRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for AlertSuppressionWindowRequest that includes all required properties
 json = "{}"
 # create an instance of AlertSuppressionWindowRequest from a JSON string
 alert_suppression_window_request_instance = AlertSuppressionWindowRequest.from_json(json)
 # print the JSON string representation of the object
-print(AlertSuppressionWindowRequest.to_json())
+print(alert_suppression_window_request_instance.to_json())
 
 # convert the object into a dict
 alert_suppression_window_request_dict = alert_suppression_window_request_instance.to_dict()

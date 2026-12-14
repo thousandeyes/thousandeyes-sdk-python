@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_network_topology_result_request import EndpointNetworkTopologyResultRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointNetworkTopologyResultRequest that includes all required properties
 json = "{}"
 # create an instance of EndpointNetworkTopologyResultRequest from a JSON string
 endpoint_network_topology_result_request_instance = EndpointNetworkTopologyResultRequest.from_json(json)
 # print the JSON string representation of the object
-print(EndpointNetworkTopologyResultRequest.to_json())
+print(endpoint_network_topology_result_request_instance.to_json())
 
 # convert the object into a dict
 endpoint_network_topology_result_request_dict = endpoint_network_topology_result_request_instance.to_dict()

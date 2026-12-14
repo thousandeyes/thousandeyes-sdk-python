@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.usage import Usage
 
-# TODO update the JSON string below
+# Replace with a JSON object for Usage that includes all required properties
 json = "{}"
 # create an instance of Usage from a JSON string
 usage_instance = Usage.from_json(json)
 # print the JSON string representation of the object
-print(Usage.to_json())
+print(usage_instance.to_json())
 
 # convert the object into a dict
 usage_dict = usage_instance.to_dict()

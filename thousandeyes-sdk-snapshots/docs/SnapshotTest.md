@@ -25,12 +25,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.snapshots.models.snapshot_test import SnapshotTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for SnapshotTest that includes all required properties
 json = "{}"
 # create an instance of SnapshotTest from a JSON string
 snapshot_test_instance = SnapshotTest.from_json(json)
 # print the JSON string representation of the object
-print(SnapshotTest.to_json())
+print(snapshot_test_instance.to_json())
 
 # convert the object into a dict
 snapshot_test_dict = snapshot_test_instance.to_dict()

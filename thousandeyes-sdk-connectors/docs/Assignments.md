@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.assignments import Assignments
 
-# TODO update the JSON string below
+# Replace with a JSON object for Assignments that includes all required properties
 json = "{}"
 # create an instance of Assignments from a JSON string
 assignments_instance = Assignments.from_json(json)
 # print the JSON string representation of the object
-print(Assignments.to_json())
+print(assignments_instance.to_json())
 
 # convert the object into a dict
 assignments_dict = assignments_instance.to_dict()

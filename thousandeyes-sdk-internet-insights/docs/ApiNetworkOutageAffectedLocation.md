@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.internet_insights.models.api_network_outage_affected_location import ApiNetworkOutageAffectedLocation
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiNetworkOutageAffectedLocation that includes all required properties
 json = "{}"
 # create an instance of ApiNetworkOutageAffectedLocation from a JSON string
 api_network_outage_affected_location_instance = ApiNetworkOutageAffectedLocation.from_json(json)
 # print the JSON string representation of the object
-print(ApiNetworkOutageAffectedLocation.to_json())
+print(api_network_outage_affected_location_instance.to_json())
 
 # convert the object into a dict
 api_network_outage_affected_location_dict = api_network_outage_affected_location_instance.to_dict()

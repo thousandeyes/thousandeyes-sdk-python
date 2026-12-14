@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.usage.models.organizations_quotas_assign import OrganizationsQuotasAssign
 
-# TODO update the JSON string below
+# Replace with a JSON object for OrganizationsQuotasAssign that includes all required properties
 json = "{}"
 # create an instance of OrganizationsQuotasAssign from a JSON string
 organizations_quotas_assign_instance = OrganizationsQuotasAssign.from_json(json)
 # print the JSON string representation of the object
-print(OrganizationsQuotasAssign.to_json())
+print(organizations_quotas_assign_instance.to_json())
 
 # convert the object into a dict
 organizations_quotas_assign_dict = organizations_quotas_assign_instance.to_dict()

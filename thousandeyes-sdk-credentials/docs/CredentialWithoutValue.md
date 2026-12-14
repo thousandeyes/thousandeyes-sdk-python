@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.credentials.models.credential_without_value import CredentialWithoutValue
 
-# TODO update the JSON string below
+# Replace with a JSON object for CredentialWithoutValue that includes all required properties
 json = "{}"
 # create an instance of CredentialWithoutValue from a JSON string
 credential_without_value_instance = CredentialWithoutValue.from_json(json)
 # print the JSON string representation of the object
-print(CredentialWithoutValue.to_json())
+print(credential_without_value_instance.to_json())
 
 # convert the object into a dict
 credential_without_value_dict = credential_without_value_instance.to_dict()

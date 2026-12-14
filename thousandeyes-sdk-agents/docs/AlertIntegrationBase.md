@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.alert_integration_base import AlertIntegrationBase
 
-# TODO update the JSON string below
+# Replace with a JSON object for AlertIntegrationBase that includes all required properties
 json = "{}"
 # create an instance of AlertIntegrationBase from a JSON string
 alert_integration_base_instance = AlertIntegrationBase.from_json(json)
 # print the JSON string representation of the object
-print(AlertIntegrationBase.to_json())
+print(alert_integration_base_instance.to_json())
 
 # convert the object into a dict
 alert_integration_base_dict = alert_integration_base_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.validation_error_item import ValidationErrorItem
 
-# TODO update the JSON string below
+# Replace with a JSON object for ValidationErrorItem that includes all required properties
 json = "{}"
 # create an instance of ValidationErrorItem from a JSON string
 validation_error_item_instance = ValidationErrorItem.from_json(json)
 # print the JSON string representation of the object
-print(ValidationErrorItem.to_json())
+print(validation_error_item_instance.to_json())
 
 # convert the object into a dict
 validation_error_item_dict = validation_error_item_instance.to_dict()

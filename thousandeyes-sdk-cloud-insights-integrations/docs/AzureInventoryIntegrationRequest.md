@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.cloud_insights_integrations.models.azure_inventory_integration_request import AzureInventoryIntegrationRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for AzureInventoryIntegrationRequest that includes all required properties
 json = "{}"
 # create an instance of AzureInventoryIntegrationRequest from a JSON string
 azure_inventory_integration_request_instance = AzureInventoryIntegrationRequest.from_json(json)
 # print the JSON string representation of the object
-print(AzureInventoryIntegrationRequest.to_json())
+print(azure_inventory_integration_request_instance.to_json())
 
 # convert the object into a dict
 azure_inventory_integration_request_dict = azure_inventory_integration_request_instance.to_dict()

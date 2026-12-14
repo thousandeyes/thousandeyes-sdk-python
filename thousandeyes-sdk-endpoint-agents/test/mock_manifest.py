@@ -209,6 +209,138 @@ OPERATION_MANIFEST = {
         },
     ),
 
+    "bulk_restore_endpoint_agents": OperationExpectation(
+        operation_id="bulk_restore_endpoint_agents",
+        method="POST",
+        path="/endpoint/agents/restore/bulk",
+        path_param_examples={
+        },
+        success_status=207,
+        success_body=json.loads("""
+
+                {
+                  "_links" : {
+                    "self" : {
+                      "hreflang" : "hreflang",
+                      "templated" : true,
+                      "profile" : "profile",
+                      "name" : "name",
+                      "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                      "type" : "type",
+                      "deprecation" : "deprecation",
+                      "title" : "title"
+                    }
+                  },
+                  "items" : [ {
+                    "agentId" : "unknown-agent",
+                    "code" : "agent-not-found",
+                    "_links" : {
+                      "agent" : {
+                        "href" : "https://api.thousandeyes.com/v7/endpoint/agents/861b7557-cd57-4bbb-b648-00bddf88ef49?includeDeleted=true&aid=1234"
+                      }
+                    },
+                    "detail" : "Recovery accepted",
+                    "status" : 202
+                  }, {
+                    "agentId" : "unknown-agent",
+                    "code" : "agent-not-found",
+                    "_links" : {
+                      "agent" : {
+                        "href" : "https://api.thousandeyes.com/v7/endpoint/agents/861b7557-cd57-4bbb-b648-00bddf88ef49?includeDeleted=true&aid=1234"
+                      }
+                    },
+                    "detail" : "Recovery accepted",
+                    "status" : 202
+                  } ]
+                }
+
+                """),
+
+        success_content_type="application/json",
+
+        request_body_example=json.loads("""
+
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+
+                """),
+        error_responses={
+
+            "400": ErrorResponseExpectation(
+                status=400,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "errors" : [ {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  }, {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  } ],
+                  "status" : 0
+                }"""),
+                content_type="application/json",
+            ),
+
+            "401": ErrorResponseExpectation(
+                status=401,
+                body=json.loads("""
+                {
+                  "error_description" : "Invalid access token",
+                  "error" : "invalid_token"
+                }"""),
+                content_type="application/json",
+            ),
+
+            "403": ErrorResponseExpectation(
+                status=403,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
+            "429": ErrorResponseExpectation(
+                status=429,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
+            "500": ErrorResponseExpectation(
+                status=500,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
+        },
+    ),
+
     "delete_endpoint_agent": OperationExpectation(
         operation_id="delete_endpoint_agent",
         method="DELETE",
@@ -398,6 +530,7 @@ OPERATION_MANIFEST = {
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -666,6 +799,7 @@ OPERATION_MANIFEST = {
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -947,6 +1081,7 @@ OPERATION_MANIFEST = {
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1144,6 +1279,7 @@ OPERATION_MANIFEST = {
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1463,6 +1599,7 @@ OPERATION_MANIFEST = {
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -1754,6 +1891,7 @@ OPERATION_MANIFEST = {
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1951,6 +2089,7 @@ OPERATION_MANIFEST = {
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -2278,6 +2417,7 @@ OPERATION_MANIFEST = {
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {

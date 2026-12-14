@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.interface_ip_mapping import InterfaceIpMapping
 
-# TODO update the JSON string below
+# Replace with a JSON object for InterfaceIpMapping that includes all required properties
 json = "{}"
 # create an instance of InterfaceIpMapping from a JSON string
 interface_ip_mapping_instance = InterfaceIpMapping.from_json(json)
 # print the JSON string representation of the object
-print(InterfaceIpMapping.to_json())
+print(interface_ip_mapping_instance.to_json())
 
 # convert the object into a dict
 interface_ip_mapping_dict = interface_ip_mapping_instance.to_dict()

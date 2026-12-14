@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_path_vis_route import EndpointPathVisRoute
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointPathVisRoute that includes all required properties
 json = "{}"
 # create an instance of EndpointPathVisRoute from a JSON string
 endpoint_path_vis_route_instance = EndpointPathVisRoute.from_json(json)
 # print the JSON string representation of the object
-print(EndpointPathVisRoute.to_json())
+print(endpoint_path_vis_route_instance.to_json())
 
 # convert the object into a dict
 endpoint_path_vis_route_dict = endpoint_path_vis_route_instance.to_dict()

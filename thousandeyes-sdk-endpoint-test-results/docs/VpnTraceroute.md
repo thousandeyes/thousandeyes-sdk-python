@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.vpn_traceroute import VpnTraceroute
 
-# TODO update the JSON string below
+# Replace with a JSON object for VpnTraceroute that includes all required properties
 json = "{}"
 # create an instance of VpnTraceroute from a JSON string
 vpn_traceroute_instance = VpnTraceroute.from_json(json)
 # print the JSON string representation of the object
-print(VpnTraceroute.to_json())
+print(vpn_traceroute_instance.to_json())
 
 # convert the object into a dict
 vpn_traceroute_dict = vpn_traceroute_instance.to_dict()

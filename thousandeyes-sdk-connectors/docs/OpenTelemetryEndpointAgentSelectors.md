@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_endpoint_agent_selectors import OpenTelemetryEndpointAgentSelectors
 
-# TODO update the JSON string below
+# Replace with a JSON object for OpenTelemetryEndpointAgentSelectors that includes all required properties
 json = "{}"
 # create an instance of OpenTelemetryEndpointAgentSelectors from a JSON string
 open_telemetry_endpoint_agent_selectors_instance = OpenTelemetryEndpointAgentSelectors.from_json(json)
 # print the JSON string representation of the object
-print(OpenTelemetryEndpointAgentSelectors.to_json())
+print(open_telemetry_endpoint_agent_selectors_instance.to_json())
 
 # convert the object into a dict
 open_telemetry_endpoint_agent_selectors_dict = open_telemetry_endpoint_agent_selectors_instance.to_dict()

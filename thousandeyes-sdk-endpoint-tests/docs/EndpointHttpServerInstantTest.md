@@ -32,12 +32,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.endpoint_http_server_instant_test import EndpointHttpServerInstantTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointHttpServerInstantTest that includes all required properties
 json = "{}"
 # create an instance of EndpointHttpServerInstantTest from a JSON string
 endpoint_http_server_instant_test_instance = EndpointHttpServerInstantTest.from_json(json)
 # print the JSON string representation of the object
-print(EndpointHttpServerInstantTest.to_json())
+print(endpoint_http_server_instant_test_instance.to_json())
 
 # convert the object into a dict
 endpoint_http_server_instant_test_dict = endpoint_http_server_instant_test_instance.to_dict()

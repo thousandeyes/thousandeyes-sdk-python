@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.connector_reference import ConnectorReference
 
-# TODO update the JSON string below
+# Replace with a JSON object for ConnectorReference that includes all required properties
 json = "{}"
 # create an instance of ConnectorReference from a JSON string
 connector_reference_instance = ConnectorReference.from_json(json)
 # print the JSON string representation of the object
-print(ConnectorReference.to_json())
+print(connector_reference_instance.to_json())
 
 # convert the object into a dict
 connector_reference_dict = connector_reference_instance.to_dict()

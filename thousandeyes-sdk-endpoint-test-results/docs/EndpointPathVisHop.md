@@ -18,12 +18,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_path_vis_hop import EndpointPathVisHop
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointPathVisHop that includes all required properties
 json = "{}"
 # create an instance of EndpointPathVisHop from a JSON string
 endpoint_path_vis_hop_instance = EndpointPathVisHop.from_json(json)
 # print the JSON string representation of the object
-print(EndpointPathVisHop.to_json())
+print(endpoint_path_vis_hop_instance.to_json())
 
 # convert the object into a dict
 endpoint_path_vis_hop_dict = endpoint_path_vis_hop_instance.to_dict()

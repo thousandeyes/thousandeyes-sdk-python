@@ -29,12 +29,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tags.models.tag import Tag
 
-# TODO update the JSON string below
+# Replace with a JSON object for Tag that includes all required properties
 json = "{}"
 # create an instance of Tag from a JSON string
 tag_instance = Tag.from_json(json)
 # print the JSON string representation of the object
-print(Tag.to_json())
+print(tag_instance.to_json())
 
 # convert the object into a dict
 tag_dict = tag_instance.to_dict()

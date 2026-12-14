@@ -20,9 +20,11 @@ Initiates the transfer of an agent from its current account, which must correspo
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_agents
 from thousandeyes_sdk.endpoint_agents.models.agent_transfer_request import AgentTransferRequest
-from thousandeyes_sdk.endpoint_agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -37,22 +39,21 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.endpoint_agents.EndpointAgentsTransferApi(api_client)
     agent_id = 'agent_id_example' # str | The identifier of the agent to operate on.
-    agent_transfer_request = thousandeyes_sdk.endpoint_agents.AgentTransferRequest() # AgentTransferRequest | The request to move an agent between accounts.
+    # Example with only the required properties of AgentTransferRequest; replace the values, including any <placeholders>, with your own
+    agent_transfer_request = thousandeyes_sdk.endpoint_agents.AgentTransferRequest.from_json(r'''{ }''') # AgentTransferRequest | The request to move an agent between accounts.
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
         # Transfer endpoint agent
         api_instance.transfer_endpoint_agent(agent_id, agent_transfer_request, aid=aid)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentsTransferApi->transfer_endpoint_agent: %s\n" % e)
 ```
 
@@ -104,10 +105,12 @@ Initiates the transfer of multiple agents between accounts. The following condit
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.endpoint_agents
 from thousandeyes_sdk.endpoint_agents.models.bulk_agent_transfer_request import BulkAgentTransferRequest
 from thousandeyes_sdk.endpoint_agents.models.bulk_agent_transfer_response import BulkAgentTransferResponse
-from thousandeyes_sdk.endpoint_agents.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -122,23 +125,22 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.endpoint_agents.EndpointAgentsTransferApi(api_client)
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
-    bulk_agent_transfer_request = thousandeyes_sdk.endpoint_agents.BulkAgentTransferRequest() # BulkAgentTransferRequest | A collection of `AgentTransfers`. (optional)
+    # Example with only the required properties of BulkAgentTransferRequest; replace the values, including any <placeholders>, with your own
+    bulk_agent_transfer_request = thousandeyes_sdk.endpoint_agents.BulkAgentTransferRequest.from_json(r'''{ }''') # BulkAgentTransferRequest | A collection of `AgentTransfers`. (optional)
 
     try:
         # Bulk transfer agents
         api_response = api_instance.transfer_endpoint_agents(aid=aid, bulk_agent_transfer_request=bulk_agent_transfer_request)
         print("The response of EndpointAgentsTransferApi->transfer_endpoint_agents:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling EndpointAgentsTransferApi->transfer_endpoint_agents: %s\n" % e)
 ```
 

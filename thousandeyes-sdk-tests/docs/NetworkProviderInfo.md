@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tests.models.network_provider_info import NetworkProviderInfo
 
-# TODO update the JSON string below
+# Replace with a JSON object for NetworkProviderInfo that includes all required properties
 json = "{}"
 # create an instance of NetworkProviderInfo from a JSON string
 network_provider_info_instance = NetworkProviderInfo.from_json(json)
 # print the JSON string representation of the object
-print(NetworkProviderInfo.to_json())
+print(network_provider_info_instance.to_json())
 
 # convert the object into a dict
 network_provider_info_dict = network_provider_info_instance.to_dict()

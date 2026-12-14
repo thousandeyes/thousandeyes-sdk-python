@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.validation_error import ValidationError
 
-# TODO update the JSON string below
+# Replace with a JSON object for ValidationError that includes all required properties
 json = "{}"
 # create an instance of ValidationError from a JSON string
 validation_error_instance = ValidationError.from_json(json)
 # print the JSON string representation of the object
-print(ValidationError.to_json())
+print(validation_error_instance.to_json())
 
 # convert the object into a dict
 validation_error_dict = validation_error_instance.to_dict()

@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_stacked_area_chart_widget_properties import ApiStackedAreaChartWidgetProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiStackedAreaChartWidgetProperties that includes all required properties
 json = "{}"
 # create an instance of ApiStackedAreaChartWidgetProperties from a JSON string
 api_stacked_area_chart_widget_properties_instance = ApiStackedAreaChartWidgetProperties.from_json(json)
 # print the JSON string representation of the object
-print(ApiStackedAreaChartWidgetProperties.to_json())
+print(api_stacked_area_chart_widget_properties_instance.to_json())
 
 # convert the object into a dict
 api_stacked_area_chart_widget_properties_dict = api_stacked_area_chart_widget_properties_instance.to_dict()

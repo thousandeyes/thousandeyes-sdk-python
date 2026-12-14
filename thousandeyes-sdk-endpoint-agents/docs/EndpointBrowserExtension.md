@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_browser_extension import EndpointBrowserExtension
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointBrowserExtension that includes all required properties
 json = "{}"
 # create an instance of EndpointBrowserExtension from a JSON string
 endpoint_browser_extension_instance = EndpointBrowserExtension.from_json(json)
 # print the JSON string representation of the object
-print(EndpointBrowserExtension.to_json())
+print(endpoint_browser_extension_instance.to_json())
 
 # convert the object into a dict
 endpoint_browser_extension_dict = endpoint_browser_extension_instance.to_dict()

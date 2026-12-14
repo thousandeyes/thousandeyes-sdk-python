@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.alerts.models.start_alert_metrics import StartAlertMetrics
 
-# TODO update the JSON string below
+# Replace with a JSON object for StartAlertMetrics that includes all required properties
 json = "{}"
 # create an instance of StartAlertMetrics from a JSON string
 start_alert_metrics_instance = StartAlertMetrics.from_json(json)
 # print the JSON string representation of the object
-print(StartAlertMetrics.to_json())
+print(start_alert_metrics_instance.to_json())
 
 # convert the object into a dict
 start_alert_metrics_dict = start_alert_metrics_instance.to_dict()

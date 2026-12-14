@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.agent_proxies import AgentProxies
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentProxies that includes all required properties
 json = "{}"
 # create an instance of AgentProxies from a JSON string
 agent_proxies_instance = AgentProxies.from_json(json)
 # print the JSON string representation of the object
-print(AgentProxies.to_json())
+print(agent_proxies_instance.to_json())
 
 # convert the object into a dict
 agent_proxies_dict = agent_proxies_instance.to_dict()

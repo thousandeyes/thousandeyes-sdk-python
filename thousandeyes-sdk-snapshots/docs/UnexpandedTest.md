@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.snapshots.models.unexpanded_test import UnexpandedTest
 
-# TODO update the JSON string below
+# Replace with a JSON object for UnexpandedTest that includes all required properties
 json = "{}"
 # create an instance of UnexpandedTest from a JSON string
 unexpanded_test_instance = UnexpandedTest.from_json(json)
 # print the JSON string representation of the object
-print(UnexpandedTest.to_json())
+print(unexpanded_test_instance.to_json())
 
 # convert the object into a dict
 unexpanded_test_dict = unexpanded_test_instance.to_dict()

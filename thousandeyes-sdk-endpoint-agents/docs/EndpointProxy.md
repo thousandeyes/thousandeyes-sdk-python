@@ -22,12 +22,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.endpoint_proxy import EndpointProxy
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointProxy that includes all required properties
 json = "{}"
 # create an instance of EndpointProxy from a JSON string
 endpoint_proxy_instance = EndpointProxy.from_json(json)
 # print the JSON string representation of the object
-print(EndpointProxy.to_json())
+print(endpoint_proxy_instance.to_json())
 
 # convert the object into a dict
 endpoint_proxy_dict = endpoint_proxy_instance.to_dict()

@@ -12,12 +12,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_tests.models.endpoint_test_bulk_delete_result import EndpointTestBulkDeleteResult
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointTestBulkDeleteResult that includes all required properties
 json = "{}"
 # create an instance of EndpointTestBulkDeleteResult from a JSON string
 endpoint_test_bulk_delete_result_instance = EndpointTestBulkDeleteResult.from_json(json)
 # print the JSON string representation of the object
-print(EndpointTestBulkDeleteResult.to_json())
+print(endpoint_test_bulk_delete_result_instance.to_json())
 
 # convert the object into a dict
 endpoint_test_bulk_delete_result_dict = endpoint_test_bulk_delete_result_instance.to_dict()

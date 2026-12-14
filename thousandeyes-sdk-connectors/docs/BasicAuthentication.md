@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.basic_authentication import BasicAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for BasicAuthentication that includes all required properties
 json = "{}"
 # create an instance of BasicAuthentication from a JSON string
 basic_authentication_instance = BasicAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(BasicAuthentication.to_json())
+print(basic_authentication_instance.to_json())
 
 # convert the object into a dict
 basic_authentication_dict = basic_authentication_instance.to_dict()

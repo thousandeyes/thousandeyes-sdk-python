@@ -29,12 +29,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_agent_status_widget import ApiAgentStatusWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiAgentStatusWidget that includes all required properties
 json = "{}"
 # create an instance of ApiAgentStatusWidget from a JSON string
 api_agent_status_widget_instance = ApiAgentStatusWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiAgentStatusWidget.to_json())
+print(api_agent_status_widget_instance.to_json())
 
 # convert the object into a dict
 api_agent_status_widget_dict = api_agent_status_widget_instance.to_dict()

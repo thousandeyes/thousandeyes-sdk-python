@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.cpu_utilization import CpuUtilization
 
-# TODO update the JSON string below
+# Replace with a JSON object for CpuUtilization that includes all required properties
 json = "{}"
 # create an instance of CpuUtilization from a JSON string
 cpu_utilization_instance = CpuUtilization.from_json(json)
 # print the JSON string representation of the object
-print(CpuUtilization.to_json())
+print(cpu_utilization_instance.to_json())
 
 # convert the object into a dict
 cpu_utilization_dict = cpu_utilization_instance.to_dict()

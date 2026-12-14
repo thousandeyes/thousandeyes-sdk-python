@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.agents.models.agent_tag import AgentTag
 
-# TODO update the JSON string below
+# Replace with a JSON object for AgentTag that includes all required properties
 json = "{}"
 # create an instance of AgentTag from a JSON string
 agent_tag_instance = AgentTag.from_json(json)
 # print the JSON string representation of the object
-print(AgentTag.to_json())
+print(agent_tag_instance.to_json())
 
 # convert the object into a dict
 agent_tag_dict = agent_tag_instance.to_dict()

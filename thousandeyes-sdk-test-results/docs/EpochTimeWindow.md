@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.test_results.models.epoch_time_window import EpochTimeWindow
 
-# TODO update the JSON string below
+# Replace with a JSON object for EpochTimeWindow that includes all required properties
 json = "{}"
 # create an instance of EpochTimeWindow from a JSON string
 epoch_time_window_instance = EpochTimeWindow.from_json(json)
 # print the JSON string representation of the object
-print(EpochTimeWindow.to_json())
+print(epoch_time_window_instance.to_json())
 
 # convert the object into a dict
 epoch_time_window_dict = epoch_time_window_instance.to_dict()

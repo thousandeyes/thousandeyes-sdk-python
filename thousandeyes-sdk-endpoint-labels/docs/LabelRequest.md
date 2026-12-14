@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_labels.models.label_request import LabelRequest
 
-# TODO update the JSON string below
+# Replace with a JSON object for LabelRequest that includes all required properties
 json = "{}"
 # create an instance of LabelRequest from a JSON string
 label_request_instance = LabelRequest.from_json(json)
 # print the JSON string representation of the object
-print(LabelRequest.to_json())
+print(label_request_instance.to_json())
 
 # convert the object into a dict
 label_request_dict = label_request_instance.to_dict()

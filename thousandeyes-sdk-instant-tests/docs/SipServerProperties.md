@@ -24,12 +24,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.sip_server_properties import SipServerProperties
 
-# TODO update the JSON string below
+# Replace with a JSON object for SipServerProperties that includes all required properties
 json = "{}"
 # create an instance of SipServerProperties from a JSON string
 sip_server_properties_instance = SipServerProperties.from_json(json)
 # print the JSON string representation of the object
-print(SipServerProperties.to_json())
+print(sip_server_properties_instance.to_json())
 
 # convert the object into a dict
 sip_server_properties_dict = sip_server_properties_instance.to_dict()

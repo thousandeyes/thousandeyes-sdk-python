@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_agents.models.address_profile import AddressProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for AddressProfile that includes all required properties
 json = "{}"
 # create an instance of AddressProfile from a JSON string
 address_profile_instance = AddressProfile.from_json(json)
 # print the JSON string representation of the object
-print(AddressProfile.to_json())
+print(address_profile_instance.to_json())
 
 # convert the object into a dict
 address_profile_dict = address_profile_instance.to_dict()

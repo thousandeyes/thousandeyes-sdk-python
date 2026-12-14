@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.splunk_hec_connectors import SplunkHecConnectors
 
-# TODO update the JSON string below
+# Replace with a JSON object for SplunkHecConnectors that includes all required properties
 json = "{}"
 # create an instance of SplunkHecConnectors from a JSON string
 splunk_hec_connectors_instance = SplunkHecConnectors.from_json(json)
 # print the JSON string representation of the object
-print(SplunkHecConnectors.to_json())
+print(splunk_hec_connectors_instance.to_json())
 
 # convert the object into a dict
 splunk_hec_connectors_dict = splunk_hec_connectors_instance.to_dict()

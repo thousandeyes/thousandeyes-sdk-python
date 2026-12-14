@@ -22,12 +22,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.webhook_operation import WebhookOperation
 
-# TODO update the JSON string below
+# Replace with a JSON object for WebhookOperation that includes all required properties
 json = "{}"
 # create an instance of WebhookOperation from a JSON string
 webhook_operation_instance = WebhookOperation.from_json(json)
 # print the JSON string representation of the object
-print(WebhookOperation.to_json())
+print(webhook_operation_instance.to_json())
 
 # convert the object into a dict
 webhook_operation_dict = webhook_operation_instance.to_dict()

@@ -23,12 +23,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.simple_agent import SimpleAgent
 
-# TODO update the JSON string below
+# Replace with a JSON object for SimpleAgent that includes all required properties
 json = "{}"
 # create an instance of SimpleAgent from a JSON string
 simple_agent_instance = SimpleAgent.from_json(json)
 # print the JSON string representation of the object
-print(SimpleAgent.to_json())
+print(simple_agent_instance.to_json())
 
 # convert the object into a dict
 simple_agent_dict = simple_agent_instance.to_dict()

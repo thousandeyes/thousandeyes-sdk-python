@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.administrative.models.role import Role
 
-# TODO update the JSON string below
+# Replace with a JSON object for Role that includes all required properties
 json = "{}"
 # create an instance of Role from a JSON string
 role_instance = Role.from_json(json)
 # print the JSON string representation of the object
-print(Role.to_json())
+print(role_instance.to_json())
 
 # convert the object into a dict
 role_dict = role_instance.to_dict()

@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.test_vault_credential import TestVaultCredential
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestVaultCredential that includes all required properties
 json = "{}"
 # create an instance of TestVaultCredential from a JSON string
 test_vault_credential_instance = TestVaultCredential.from_json(json)
 # print the JSON string representation of the object
-print(TestVaultCredential.to_json())
+print(test_vault_credential_instance.to_json())
 
 # convert the object into a dict
 test_vault_credential_dict = test_vault_credential_instance.to_dict()

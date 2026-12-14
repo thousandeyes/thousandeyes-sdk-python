@@ -32,12 +32,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_box_and_whiskers_widget import ApiBoxAndWhiskersWidget
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiBoxAndWhiskersWidget that includes all required properties
 json = "{}"
 # create an instance of ApiBoxAndWhiskersWidget from a JSON string
 api_box_and_whiskers_widget_instance = ApiBoxAndWhiskersWidget.from_json(json)
 # print the JSON string representation of the object
-print(ApiBoxAndWhiskersWidget.to_json())
+print(api_box_and_whiskers_widget_instance.to_json())
 
 # convert the object into a dict
 api_box_and_whiskers_widget_dict = api_box_and_whiskers_widget_instance.to_dict()

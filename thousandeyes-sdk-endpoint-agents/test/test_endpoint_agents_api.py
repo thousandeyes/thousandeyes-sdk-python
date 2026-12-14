@@ -28,6 +28,61 @@ class TestEndpointAgentsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_bulk_restore_endpoint_agents_models_validation(self) -> None:
+        """Test case for bulk_restore_endpoint_agents request and response models"""
+        request_body_json = """
+                {
+                  "agentIds" : [ "861b7557-cd57-4bbb-b648-00bddf88ef49" ]
+                }
+                """
+
+        request_loaded_json = json.loads(request_body_json)
+        request_from_json = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreRequest.from_json(request_body_json)
+        assert_constructed_model_matches_example_json(request_from_json, request_loaded_json)
+
+        
+        response_body_json = """
+                {
+                  "_links" : {
+                    "self" : {
+                      "hreflang" : "hreflang",
+                      "templated" : true,
+                      "profile" : "profile",
+                      "name" : "name",
+                      "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                      "type" : "type",
+                      "deprecation" : "deprecation",
+                      "title" : "title"
+                    }
+                  },
+                  "items" : [ {
+                    "agentId" : "unknown-agent",
+                    "code" : "agent-not-found",
+                    "_links" : {
+                      "agent" : {
+                        "href" : "https://api.thousandeyes.com/v7/endpoint/agents/861b7557-cd57-4bbb-b648-00bddf88ef49?includeDeleted=true&aid=1234"
+                      }
+                    },
+                    "detail" : "Recovery accepted",
+                    "status" : 202
+                  }, {
+                    "agentId" : "unknown-agent",
+                    "code" : "agent-not-found",
+                    "_links" : {
+                      "agent" : {
+                        "href" : "https://api.thousandeyes.com/v7/endpoint/agents/861b7557-cd57-4bbb-b648-00bddf88ef49?includeDeleted=true&aid=1234"
+                      }
+                    },
+                    "detail" : "Recovery accepted",
+                    "status" : 202
+                  } ]
+                }"""
+
+        response_loaded_json = json.loads(response_body_json)
+        response_from_json = thousandeyes_sdk.endpoint_agents.models.EndpointAgentBulkRestoreResponse.from_json(response_body_json)
+        assert_constructed_model_matches_example_json(response_from_json, response_loaded_json)
+        
+
     def test_delete_endpoint_agent_models_validation(self) -> None:
         """Test case for delete_endpoint_agent request and response models"""
 
@@ -152,6 +207,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -361,6 +417,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -628,6 +685,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -825,6 +883,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1035,6 +1094,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {
@@ -1268,6 +1328,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1465,6 +1526,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                       "interfaceName" : "interfaceName",
                       "vpnClientAddresses" : [ "10.100.0.10" ]
                     } ],
+                    "deletedAt" : "2026-10-01T12:30:00Z",
                     "agentExplainabilityFailures" : [ {
                       "reasonCode" : "dns_failure"
                     }, {
@@ -1711,6 +1773,7 @@ class TestEndpointAgentsApi(unittest.TestCase):
                     "interfaceName" : "interfaceName",
                     "vpnClientAddresses" : [ "10.100.0.10" ]
                   } ],
+                  "deletedAt" : "2026-10-01T12:30:00Z",
                   "agentExplainabilityFailures" : [ {
                     "reasonCode" : "dns_failure"
                   }, {

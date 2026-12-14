@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_agent_labels_selector_config import EndpointAgentLabelsSelectorConfig
 
-# TODO update the JSON string below
+# Replace with a JSON object for EndpointAgentLabelsSelectorConfig that includes all required properties
 json = "{}"
 # create an instance of EndpointAgentLabelsSelectorConfig from a JSON string
 endpoint_agent_labels_selector_config_instance = EndpointAgentLabelsSelectorConfig.from_json(json)
 # print the JSON string representation of the object
-print(EndpointAgentLabelsSelectorConfig.to_json())
+print(endpoint_agent_labels_selector_config_instance.to_json())
 
 # convert the object into a dict
 endpoint_agent_labels_selector_config_dict = endpoint_agent_labels_selector_config_instance.to_dict()

@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.instant_tests.models.test_self_link import TestSelfLink
 
-# TODO update the JSON string below
+# Replace with a JSON object for TestSelfLink that includes all required properties
 json = "{}"
 # create an instance of TestSelfLink from a JSON string
 test_self_link_instance = TestSelfLink.from_json(json)
 # print the JSON string representation of the object
-print(TestSelfLink.to_json())
+print(test_self_link_instance.to_json())
 
 # convert the object into a dict
 test_self_link_dict = test_self_link_instance.to_dict()

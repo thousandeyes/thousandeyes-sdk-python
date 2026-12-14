@@ -16,12 +16,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.wireless_onboarding import WirelessOnboarding
 
-# TODO update the JSON string below
+# Replace with a JSON object for WirelessOnboarding that includes all required properties
 json = "{}"
 # create an instance of WirelessOnboarding from a JSON string
 wireless_onboarding_instance = WirelessOnboarding.from_json(json)
 # print the JSON string representation of the object
-print(WirelessOnboarding.to_json())
+print(wireless_onboarding_instance.to_json())
 
 # convert the object into a dict
 wireless_onboarding_dict = wireless_onboarding_instance.to_dict()

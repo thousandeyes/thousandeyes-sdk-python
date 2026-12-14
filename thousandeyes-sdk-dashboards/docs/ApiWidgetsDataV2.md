@@ -26,12 +26,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_widgets_data_v2 import ApiWidgetsDataV2
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiWidgetsDataV2 that includes all required properties
 json = "{}"
 # create an instance of ApiWidgetsDataV2 from a JSON string
 api_widgets_data_v2_instance = ApiWidgetsDataV2.from_json(json)
 # print the JSON string representation of the object
-print(ApiWidgetsDataV2.to_json())
+print(api_widgets_data_v2_instance.to_json())
 
 # convert the object into a dict
 api_widgets_data_v2_dict = api_widgets_data_v2_instance.to_dict()

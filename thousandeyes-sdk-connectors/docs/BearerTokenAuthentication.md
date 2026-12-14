@@ -13,12 +13,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.connectors.models.bearer_token_authentication import BearerTokenAuthentication
 
-# TODO update the JSON string below
+# Replace with a JSON object for BearerTokenAuthentication that includes all required properties
 json = "{}"
 # create an instance of BearerTokenAuthentication from a JSON string
 bearer_token_authentication_instance = BearerTokenAuthentication.from_json(json)
 # print the JSON string representation of the object
-print(BearerTokenAuthentication.to_json())
+print(bearer_token_authentication_instance.to_json())
 
 # convert the object into a dict
 bearer_token_authentication_dict = bearer_token_authentication_instance.to_dict()

@@ -27,12 +27,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.event_detection.models.dns_server_event_detail import DnsServerEventDetail
 
-# TODO update the JSON string below
+# Replace with a JSON object for DnsServerEventDetail that includes all required properties
 json = "{}"
 # create an instance of DnsServerEventDetail from a JSON string
 dns_server_event_detail_instance = DnsServerEventDetail.from_json(json)
 # print the JSON string representation of the object
-print(DnsServerEventDetail.to_json())
+print(dns_server_event_detail_instance.to_json())
 
 # convert the object into a dict
 dns_server_event_detail_dict = dns_server_event_detail_instance.to_dict()

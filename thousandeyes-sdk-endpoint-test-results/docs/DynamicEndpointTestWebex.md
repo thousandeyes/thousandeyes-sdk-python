@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.dynamic_endpoint_test_webex import DynamicEndpointTestWebex
 
-# TODO update the JSON string below
+# Replace with a JSON object for DynamicEndpointTestWebex that includes all required properties
 json = "{}"
 # create an instance of DynamicEndpointTestWebex from a JSON string
 dynamic_endpoint_test_webex_instance = DynamicEndpointTestWebex.from_json(json)
 # print the JSON string representation of the object
-print(DynamicEndpointTestWebex.to_json())
+print(dynamic_endpoint_test_webex_instance.to_json())
 
 # convert the object into a dict
 dynamic_endpoint_test_webex_dict = dynamic_endpoint_test_webex_instance.to_dict()

@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.dashboards.models.api_widget_data_snapshot_response import ApiWidgetDataSnapshotResponse
 
-# TODO update the JSON string below
+# Replace with a JSON object for ApiWidgetDataSnapshotResponse that includes all required properties
 json = "{}"
 # create an instance of ApiWidgetDataSnapshotResponse from a JSON string
 api_widget_data_snapshot_response_instance = ApiWidgetDataSnapshotResponse.from_json(json)
 # print the JSON string representation of the object
-print(ApiWidgetDataSnapshotResponse.to_json())
+print(api_widget_data_snapshot_response_instance.to_json())
 
 # convert the object into a dict
 api_widget_data_snapshot_response_dict = api_widget_data_snapshot_response_instance.to_dict()

@@ -14,12 +14,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.tags.models.tag_bulk_create_error import TagBulkCreateError
 
-# TODO update the JSON string below
+# Replace with a JSON object for TagBulkCreateError that includes all required properties
 json = "{}"
 # create an instance of TagBulkCreateError from a JSON string
 tag_bulk_create_error_instance = TagBulkCreateError.from_json(json)
 # print the JSON string representation of the object
-print(TagBulkCreateError.to_json())
+print(tag_bulk_create_error_instance.to_json())
 
 # convert the object into a dict
 tag_bulk_create_error_dict = tag_bulk_create_error_instance.to_dict()

@@ -15,12 +15,12 @@ Name | Type | Description | Notes
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.vpn_profile import VpnProfile
 
-# TODO update the JSON string below
+# Replace with a JSON object for VpnProfile that includes all required properties
 json = "{}"
 # create an instance of VpnProfile from a JSON string
 vpn_profile_instance = VpnProfile.from_json(json)
 # print the JSON string representation of the object
-print(VpnProfile.to_json())
+print(vpn_profile_instance.to_json())
 
 # convert the object into a dict
 vpn_profile_dict = vpn_profile_instance.to_dict()

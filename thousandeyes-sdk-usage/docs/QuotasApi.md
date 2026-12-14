@@ -23,9 +23,11 @@ This operation assigns quota values to multiple account groups across multiple o
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.organizations_quotas_assign import OrganizationsQuotasAssign
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -40,22 +42,21 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.usage.QuotasApi(api_client)
-    organizations_quotas_assign = thousandeyes_sdk.usage.OrganizationsQuotasAssign() # OrganizationsQuotasAssign |  (optional)
+    # Example with only the required properties of OrganizationsQuotasAssign; replace the values, including any <placeholders>, with your own
+    organizations_quotas_assign = thousandeyes_sdk.usage.OrganizationsQuotasAssign.from_json(r'''{ }''') # OrganizationsQuotasAssign |  (optional)
 
     try:
         # Create or update accout group quotas
         api_response = api_instance.assign_organizations_account_groups_quotas(organizations_quotas_assign=organizations_quotas_assign)
         print("The response of QuotasApi->assign_organizations_account_groups_quotas:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling QuotasApi->assign_organizations_account_groups_quotas: %s\n" % e)
 ```
 
@@ -107,10 +108,12 @@ This operation recieves a list of organization quotas to create or update. If th
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.quotas_assign_request import QuotasAssignRequest
 from thousandeyes_sdk.usage.models.quotas_assign_response import QuotasAssignResponse
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -125,22 +128,21 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.usage.QuotasApi(api_client)
-    quotas_assign_request = thousandeyes_sdk.usage.QuotasAssignRequest() # QuotasAssignRequest |  (optional)
+    # Example with only the required properties of QuotasAssignRequest; replace the values, including any <placeholders>, with your own
+    quotas_assign_request = thousandeyes_sdk.usage.QuotasAssignRequest.from_json(r'''{ }''') # QuotasAssignRequest |  (optional)
 
     try:
         # Create or update organizations quotas
         api_response = api_instance.assign_organizations_quotas(quotas_assign_request=quotas_assign_request)
         print("The response of QuotasApi->assign_organizations_quotas:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling QuotasApi->assign_organizations_quotas: %s\n" % e)
 ```
 
@@ -192,9 +194,11 @@ This operation retrieves usage quotas for both organization and account groups. 
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.quotas import Quotas
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -209,9 +213,7 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
@@ -223,7 +225,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
         api_response = api_instance.get_quotas()
         print("The response of QuotasApi->get_quotas:\n")
         pprint(api_response)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling QuotasApi->get_quotas: %s\n" % e)
 ```
 
@@ -272,9 +274,11 @@ This operation removes quotas from multiple account groups across multiple organ
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.organizations_quotas_unassign import OrganizationsQuotasUnassign
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -289,20 +293,19 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.usage.QuotasApi(api_client)
-    organizations_quotas_unassign = thousandeyes_sdk.usage.OrganizationsQuotasUnassign() # OrganizationsQuotasUnassign |  (optional)
+    # Example with only the required properties of OrganizationsQuotasUnassign; replace the values, including any <placeholders>, with your own
+    organizations_quotas_unassign = thousandeyes_sdk.usage.OrganizationsQuotasUnassign.from_json(r'''{ }''') # OrganizationsQuotasUnassign |  (optional)
 
     try:
         # Remove account group quotas from organizations
         api_instance.unassign_organizations_account_groups_quotas(organizations_quotas_unassign=organizations_quotas_unassign)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling QuotasApi->unassign_organizations_account_groups_quotas: %s\n" % e)
 ```
 
@@ -354,9 +357,11 @@ This operation recieves a list of organization IDs to remove their current quota
 * Bearer Authentication (BearerAuth):
 
 ```python
+import os
+import thousandeyes_sdk.core
 import thousandeyes_sdk.usage
 from thousandeyes_sdk.usage.models.quotas_unassign import QuotasUnassign
-from thousandeyes_sdk.usage.rest import ApiException
+from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
 # Defining the host is optional and defaults to https://api.thousandeyes.com/v7
@@ -371,20 +376,19 @@ configuration = thousandeyes_sdk.core.Configuration(
 # satisfies your auth use case.
 
 # Configure Bearer authorization: BearerAuth
-configuration = thousandeyes_sdk.core.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
+configuration.access_token = os.environ["BEARER_TOKEN"]
 
 # Enter a context with an instance of the API client
 with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.usage.QuotasApi(api_client)
-    quotas_unassign = thousandeyes_sdk.usage.QuotasUnassign() # QuotasUnassign |  (optional)
+    # Example with only the required properties of QuotasUnassign; replace the values, including any <placeholders>, with your own
+    quotas_unassign = thousandeyes_sdk.usage.QuotasUnassign.from_json(r'''{ }''') # QuotasUnassign |  (optional)
 
     try:
         # Remove organization quotas
         api_instance.unassign_organizations_quotas(quotas_unassign=quotas_unassign)
-    except Exception as e:
+    except ApiException as e:
         print("Exception when calling QuotasApi->unassign_organizations_quotas: %s\n" % e)
 ```
 
