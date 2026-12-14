@@ -100,7 +100,7 @@ Name | Type | Description  | Notes
 
 Assign connectors to an operation
 
-Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For OpenTelemetry operations, assignments leave enabled unchanged. Unassigned OpenTelemetry operations do not export data.
 
 ### Example
 

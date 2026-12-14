@@ -17,10 +17,9 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from thousandeyes_sdk.connectors.models.open_telemetry_log_v2_source import OpenTelemetryLogV2Source
-from thousandeyes_sdk.connectors.models.open_telemetry_selectors import OpenTelemetrySelectors
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,9 +27,8 @@ class OpenTelemetryLogV2Input(BaseModel):
     """
     The sources and selectors for the operation.
     """ # noqa: E501
-    sources: Annotated[List[OpenTelemetryLogV2Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required.")
-    selectors: Optional[OpenTelemetrySelectors] = None
-    __properties: ClassVar[List[str]] = ["sources", "selectors"]
+    sources: Annotated[List[OpenTelemetryLogV2Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required. activity-log uses account-group scope and does not use selectors. Exporting `activity-log` requires the *View activity log for all users in account group* permission (`AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT`).")
+    __properties: ClassVar[List[str]] = ["sources"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -72,14 +70,6 @@ class OpenTelemetryLogV2Input(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of selectors
-        if self.selectors:
-            _dict['selectors'] = self.selectors.to_dict()
-        # set to None if selectors (nullable) is None
-        # and model_fields_set contains the field
-        if self.selectors is None and "selectors" in self.model_fields_set:
-            _dict['selectors'] = None
-
         return _dict
 
     @classmethod
@@ -93,7 +83,6 @@ class OpenTelemetryLogV2Input(BaseModel):
 
         _obj = cls.model_validate({
             **obj,
-            "sources": obj.get("sources"),
-            "selectors": OpenTelemetrySelectors.from_dict(obj["selectors"]) if obj.get("selectors") is not None else None
+            "sources": obj.get("sources")
         })
         return _obj

@@ -6,8 +6,8 @@ The sources and selectors for the operation.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources** | [**List[OpenTelemetryMetricV1Source]**](OpenTelemetryMetricV1Source.md) | The sources to export. At least one source is required. |
-**selectors** | [**OpenTelemetrySelectors**](OpenTelemetrySelectors.md) |  | [optional]
+**sources** | [**List[OpenTelemetryMetricV1Source]**](OpenTelemetryMetricV1Source.md) | The sources to export. At least one source is required. test-result uses either test selector group. |
+**selectors** | [**OpenTelemetryMetricV1Selectors**](OpenTelemetryMetricV1Selectors.md) |  | [optional]
 
 ## Example
 

@@ -94,6 +94,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |
 **404** | Not found |  -  |
+**409** | A connector with the same name and type already exists in the account group. |  -  |
 **500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -438,7 +439,7 @@ Name | Type | Description  | Notes
 
 Replace assigned Operation
 
-Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 ### Example
 
@@ -603,6 +604,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |
 **404** | Not found |  -  |
+**409** | A connector with the same name and type already exists in the account group. |  -  |
 **500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -1,0 +1,29 @@
+# OpenTelemetryMetricV1Selectors
+
+Selectors for the selected sources. Omitted, null or empty groups and ID lists select no resources. Nonempty selectors must apply to a selected source.
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**network_app_synthetics_tests** | [**OpenTelemetryTestSelectors**](OpenTelemetryTestSelectors.md) |  | [optional]
+**endpoint_experience_tests** | [**OpenTelemetryTestSelectors**](OpenTelemetryTestSelectors.md) |  | [optional]
+
+## Example
+
+```python
+from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_selectors import OpenTelemetryMetricV1Selectors
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of OpenTelemetryMetricV1Selectors from a JSON string
+open_telemetry_metric_v1_selectors_instance = OpenTelemetryMetricV1Selectors.from_json(json)
+# print the JSON string representation of the object
+print(OpenTelemetryMetricV1Selectors.to_json())
+
+# convert the object into a dict
+open_telemetry_metric_v1_selectors_dict = open_telemetry_metric_v1_selectors_instance.to_dict()
+# create an instance of OpenTelemetryMetricV1Selectors from a dict
+open_telemetry_metric_v1_selectors_from_dict = OpenTelemetryMetricV1Selectors.from_dict(open_telemetry_metric_v1_selectors_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

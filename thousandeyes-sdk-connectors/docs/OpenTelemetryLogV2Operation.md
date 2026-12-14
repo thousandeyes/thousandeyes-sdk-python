@@ -10,13 +10,15 @@ Name | Type | Description | Notes
 **last_modified_date** | **int** | The date when the resource was last modified (Unix timestamp in milliseconds). | [optional] [readonly]
 **links** | [**SelfLinks**](SelfLinks.md) |  | [optional]
 **name** | **str** | The operation name, up to 255 characters after trimming. |
-**enabled** | **bool** | Whether the operation is enabled. Unassigned operations do not export data. |
+**enabled** | **bool** | Whether the operation is enabled. |
 **signal** | **str** | The OpenTelemetry signal. Cannot be changed after creation. |
 **data_model_version** | **str** | The data model version. Cannot be changed after creation. |
 **type** | [**OpenTelemetryOperationType**](OpenTelemetryOperationType.md) |  | [optional]
 **input** | [**OpenTelemetryLogV2Input**](OpenTelemetryLogV2Input.md) |  |
 **processors** | [**OpenTelemetryLogV2Processors**](OpenTelemetryLogV2Processors.md) |  | [optional]
 **status** | [**OperationStatus**](OperationStatus.md) | The delivery status, independent of whether the operation is enabled. | [optional] [readonly]
+**last_success** | **datetime** | The last successful export time, or null if unavailable. | [optional] [readonly]
+**last_failure** | **datetime** | The last failed export time, or null if unavailable. | [optional] [readonly]
 
 ## Example
 

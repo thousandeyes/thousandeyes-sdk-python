@@ -108,6 +108,7 @@ class OpenTelemetryConnectorsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '500': "Error",
         }
         response_data = self.api_client.call_api(
@@ -185,6 +186,7 @@ class OpenTelemetryConnectorsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '500': "Error",
         }
         response_data = self.api_client.call_api(
@@ -262,6 +264,7 @@ class OpenTelemetryConnectorsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '500': "Error",
         }
         response_data = self.api_client.call_api(
@@ -1533,7 +1536,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OperationAssignments:
         """Replace assigned Operation
 
-        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1614,7 +1617,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OperationAssignments]:
         """Replace assigned Operation
 
-        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1695,7 +1698,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Replace assigned Operation
 
-        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment.
+        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1902,6 +1905,7 @@ class OpenTelemetryConnectorsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '500': "Error",
         }
         response_data = self.api_client.call_api(
@@ -1983,6 +1987,7 @@ class OpenTelemetryConnectorsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '500': "Error",
         }
         response_data = self.api_client.call_api(
@@ -2064,6 +2069,7 @@ class OpenTelemetryConnectorsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '500': "Error",
         }
         response_data = self.api_client.call_api(

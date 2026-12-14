@@ -6,8 +6,8 @@ The sources and selectors for the operation.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | The sources to export. At least one source is required. |
-**selectors** | [**OpenTelemetrySelectors**](OpenTelemetrySelectors.md) |  | [optional]
+**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | The sources to export. At least one source is required. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result uses either test selector group; local-network uses endpointAgents. Selecting both with only test IDs exports no local-network data. |
+**selectors** | [**OpenTelemetryMetricV2Selectors**](OpenTelemetryMetricV2Selectors.md) |  | [optional]
 
 ## Example
 

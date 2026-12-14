@@ -19,7 +19,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from thousandeyes_sdk.connectors.models.open_telemetry_selectors import OpenTelemetrySelectors
+from thousandeyes_sdk.connectors.models.open_telemetry_trace_v2_selectors import OpenTelemetryTraceV2Selectors
 from thousandeyes_sdk.connectors.models.open_telemetry_trace_v2_source import OpenTelemetryTraceV2Source
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,8 @@ class OpenTelemetryTraceV2Input(BaseModel):
     """
     The sources and selectors for the operation.
     """ # noqa: E501
-    sources: Annotated[List[OpenTelemetryTraceV2Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required.")
-    selectors: Optional[OpenTelemetrySelectors] = None
+    sources: Annotated[List[OpenTelemetryTraceV2Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests.")
+    selectors: Optional[OpenTelemetryTraceV2Selectors] = None
     __properties: ClassVar[List[str]] = ["sources", "selectors"]
 
     model_config = ConfigDict(
@@ -94,6 +94,6 @@ class OpenTelemetryTraceV2Input(BaseModel):
         _obj = cls.model_validate({
             **obj,
             "sources": obj.get("sources"),
-            "selectors": OpenTelemetrySelectors.from_dict(obj["selectors"]) if obj.get("selectors") is not None else None
+            "selectors": OpenTelemetryTraceV2Selectors.from_dict(obj["selectors"]) if obj.get("selectors") is not None else None
         })
         return _obj

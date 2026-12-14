@@ -16,6 +16,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
@@ -35,14 +36,16 @@ class OpenTelemetryMetricV2Operation(BaseModel):
     last_modified_date: Optional[StrictInt] = Field(default=None, description="The date when the resource was last modified (Unix timestamp in milliseconds).", alias="lastModifiedDate")
     links: Optional[SelfLinks] = Field(default=None, alias="_links")
     name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The operation name, up to 255 characters after trimming.")
-    enabled: StrictBool = Field(description="Whether the operation is enabled. Unassigned operations do not export data.")
+    enabled: StrictBool = Field(description="Whether the operation is enabled.")
     signal: StrictStr = Field(description="The OpenTelemetry signal. Cannot be changed after creation.")
     data_model_version: StrictStr = Field(description="The data model version. Cannot be changed after creation.", alias="dataModelVersion")
     type: Optional[OpenTelemetryOperationType] = None
     input: OpenTelemetryMetricV2Input
     processors: Optional[OpenTelemetryMetricV2Processors] = None
     status: Optional[OperationStatus] = Field(default=None, description="The delivery status, independent of whether the operation is enabled.")
-    __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "name", "enabled", "signal", "dataModelVersion", "type", "input", "processors", "status"]
+    last_success: Optional[datetime] = Field(default=None, description="The last successful export time, or null if unavailable.", alias="lastSuccess")
+    last_failure: Optional[datetime] = Field(default=None, description="The last failed export time, or null if unavailable.", alias="lastFailure")
+    __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "name", "enabled", "signal", "dataModelVersion", "type", "input", "processors", "status", "lastSuccess", "lastFailure"]
 
     @field_validator('name')
     def name_validate_regular_expression(cls, value):
@@ -99,11 +102,15 @@ class OpenTelemetryMetricV2Operation(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "last_modified_date",
             "status",
+            "last_success",
+            "last_failure",
         ])
 
         _dict = self.model_dump(
@@ -124,6 +131,16 @@ class OpenTelemetryMetricV2Operation(BaseModel):
         # and model_fields_set contains the field
         if self.processors is None and "processors" in self.model_fields_set:
             _dict['processors'] = None
+
+        # set to None if last_success (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_success is None and "last_success" in self.model_fields_set:
+            _dict['lastSuccess'] = None
+
+        # set to None if last_failure (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_failure is None and "last_failure" in self.model_fields_set:
+            _dict['lastFailure'] = None
 
         return _dict
 
@@ -148,6 +165,8 @@ class OpenTelemetryMetricV2Operation(BaseModel):
             "type": obj.get("type"),
             "input": OpenTelemetryMetricV2Input.from_dict(obj["input"]) if obj.get("input") is not None else None,
             "processors": OpenTelemetryMetricV2Processors.from_dict(obj["processors"]) if obj.get("processors") is not None else None,
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "lastSuccess": obj.get("lastSuccess"),
+            "lastFailure": obj.get("lastFailure")
         })
         return _obj

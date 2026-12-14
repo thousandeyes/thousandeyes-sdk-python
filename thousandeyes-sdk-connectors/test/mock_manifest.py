@@ -2710,6 +2710,19 @@ OPERATION_MANIFEST = {
                 content_type="application/json",
             ),
 
+            "409": ErrorResponseExpectation(
+                status=409,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
             "500": ErrorResponseExpectation(
                 status=500,
                 body=json.loads("""
@@ -3457,6 +3470,19 @@ OPERATION_MANIFEST = {
                 content_type="application/json",
             ),
 
+            "409": ErrorResponseExpectation(
+                status=409,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
             "500": ErrorResponseExpectation(
                 status=500,
                 body=json.loads("""
@@ -3483,22 +3509,6 @@ OPERATION_MANIFEST = {
         success_body=json.loads("""
 
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -3512,8 +3522,6 @@ OPERATION_MANIFEST = {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -3528,9 +3536,26 @@ OPERATION_MANIFEST = {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
 
@@ -3541,22 +3566,6 @@ OPERATION_MANIFEST = {
         request_body_example=json.loads("""
 
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -3570,8 +3579,6 @@ OPERATION_MANIFEST = {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -3586,9 +3593,26 @@ OPERATION_MANIFEST = {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
 
@@ -3642,6 +3666,19 @@ OPERATION_MANIFEST = {
 
             "404": ErrorResponseExpectation(
                 status=404,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
+            "412": ErrorResponseExpectation(
+                status=412,
                 body=json.loads("""
                 {
                   "instance" : "instance",
@@ -3767,22 +3804,6 @@ OPERATION_MANIFEST = {
         success_body=json.loads("""
 
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -3796,8 +3817,6 @@ OPERATION_MANIFEST = {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -3812,9 +3831,26 @@ OPERATION_MANIFEST = {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
 
@@ -4016,22 +4052,6 @@ OPERATION_MANIFEST = {
         success_body=json.loads("""
 
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -4045,8 +4065,6 @@ OPERATION_MANIFEST = {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -4061,9 +4079,26 @@ OPERATION_MANIFEST = {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
 
@@ -4074,22 +4109,6 @@ OPERATION_MANIFEST = {
         request_body_example=json.loads("""
 
                 {
-                  "input" : {
-                    "sources" : [ "test-result" ],
-                    "selectors" : {
-                      "endpointAgents" : {
-                        "tagIds" : [ "34567" ]
-                      },
-                      "networkAppSyntheticsTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      },
-                      "endpointExperienceTests" : {
-                        "testIds" : [ "12345" ],
-                        "tagIds" : [ "67890" ]
-                      }
-                    }
-                  },
                   "lastModifiedDate" : 1796644800000,
                   "_links" : {
                     "self" : {
@@ -4103,8 +4122,6 @@ OPERATION_MANIFEST = {
                       "title" : "title"
                     }
                   },
-                  "name" : "MetricV1 export",
-                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
                   "processors" : {
                     "filter" : {
                       "testTypesFilter" : {
@@ -4119,9 +4136,26 @@ OPERATION_MANIFEST = {
                     }
                   },
                   "type" : "opentelemetry",
-                  "signal" : "metric",
                   "enabled" : false,
                   "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
                   "status" : "pending"
                 }
 
@@ -4175,6 +4209,19 @@ OPERATION_MANIFEST = {
 
             "404": ErrorResponseExpectation(
                 status=404,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
+            "412": ErrorResponseExpectation(
+                status=412,
                 body=json.loads("""
                 {
                   "instance" : "instance",
@@ -5527,6 +5574,19 @@ OPERATION_MANIFEST = {
                 content_type="application/json",
             ),
 
+            "409": ErrorResponseExpectation(
+                status=409,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
             "500": ErrorResponseExpectation(
                 status=500,
                 body=json.loads("""
@@ -6254,6 +6314,19 @@ OPERATION_MANIFEST = {
 
             "404": ErrorResponseExpectation(
                 status=404,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
+            "409": ErrorResponseExpectation(
+                status=409,
                 body=json.loads("""
                 {
                   "instance" : "instance",

@@ -18,19 +18,17 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from thousandeyes_sdk.connectors.models.open_telemetry_endpoint_agent_selectors import OpenTelemetryEndpointAgentSelectors
 from thousandeyes_sdk.connectors.models.open_telemetry_test_selectors import OpenTelemetryTestSelectors
 from typing import Optional, Set
 from typing_extensions import Self
 
-class OpenTelemetrySelectors(BaseModel):
+class OpenTelemetryMetricV1Selectors(BaseModel):
     """
-    Selectors for the selected sources. test-result uses either test group, har/netpath use networkAppSyntheticsTests, and local-network uses endpointAgents. Nonempty selectors must apply to a selected source.
+    Selectors for the selected sources. Omitted, null or empty groups and ID lists select no resources. Nonempty selectors must apply to a selected source.
     """ # noqa: E501
     network_app_synthetics_tests: Optional[OpenTelemetryTestSelectors] = Field(default=None, alias="networkAppSyntheticsTests")
     endpoint_experience_tests: Optional[OpenTelemetryTestSelectors] = Field(default=None, alias="endpointExperienceTests")
-    endpoint_agents: Optional[OpenTelemetryEndpointAgentSelectors] = Field(default=None, alias="endpointAgents")
-    __properties: ClassVar[List[str]] = ["networkAppSyntheticsTests", "endpointExperienceTests", "endpointAgents"]
+    __properties: ClassVar[List[str]] = ["networkAppSyntheticsTests", "endpointExperienceTests"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -51,7 +49,7 @@ class OpenTelemetrySelectors(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of OpenTelemetrySelectors from a JSON string"""
+        """Create an instance of OpenTelemetryMetricV1Selectors from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -78,9 +76,6 @@ class OpenTelemetrySelectors(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of endpoint_experience_tests
         if self.endpoint_experience_tests:
             _dict['endpointExperienceTests'] = self.endpoint_experience_tests.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of endpoint_agents
-        if self.endpoint_agents:
-            _dict['endpointAgents'] = self.endpoint_agents.to_dict()
         # set to None if network_app_synthetics_tests (nullable) is None
         # and model_fields_set contains the field
         if self.network_app_synthetics_tests is None and "network_app_synthetics_tests" in self.model_fields_set:
@@ -91,16 +86,11 @@ class OpenTelemetrySelectors(BaseModel):
         if self.endpoint_experience_tests is None and "endpoint_experience_tests" in self.model_fields_set:
             _dict['endpointExperienceTests'] = None
 
-        # set to None if endpoint_agents (nullable) is None
-        # and model_fields_set contains the field
-        if self.endpoint_agents is None and "endpoint_agents" in self.model_fields_set:
-            _dict['endpointAgents'] = None
-
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of OpenTelemetrySelectors from a dict"""
+        """Create an instance of OpenTelemetryMetricV1Selectors from a dict"""
         if obj is None:
             return None
 
@@ -110,7 +100,6 @@ class OpenTelemetrySelectors(BaseModel):
         _obj = cls.model_validate({
             **obj,
             "networkAppSyntheticsTests": OpenTelemetryTestSelectors.from_dict(obj["networkAppSyntheticsTests"]) if obj.get("networkAppSyntheticsTests") is not None else None,
-            "endpointExperienceTests": OpenTelemetryTestSelectors.from_dict(obj["endpointExperienceTests"]) if obj.get("endpointExperienceTests") is not None else None,
-            "endpointAgents": OpenTelemetryEndpointAgentSelectors.from_dict(obj["endpointAgents"]) if obj.get("endpointAgents") is not None else None
+            "endpointExperienceTests": OpenTelemetryTestSelectors.from_dict(obj["endpointExperienceTests"]) if obj.get("endpointExperienceTests") is not None else None
         })
         return _obj

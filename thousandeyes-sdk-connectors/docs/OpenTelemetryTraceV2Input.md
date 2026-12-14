@@ -6,8 +6,8 @@ The sources and selectors for the operation.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources** | [**List[OpenTelemetryTraceV2Source]**](OpenTelemetryTraceV2Source.md) | The sources to export. At least one source is required. |
-**selectors** | [**OpenTelemetrySelectors**](OpenTelemetrySelectors.md) |  | [optional]
+**sources** | [**List[OpenTelemetryTraceV2Source]**](OpenTelemetryTraceV2Source.md) | The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests. |
+**selectors** | [**OpenTelemetryTraceV2Selectors**](OpenTelemetryTraceV2Selectors.md) |  | [optional]
 
 ## Example
 

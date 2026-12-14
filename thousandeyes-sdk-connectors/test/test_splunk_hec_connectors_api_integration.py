@@ -341,6 +341,64 @@ class TestSplunkHECConnectorsApiIntegration(IntegrationTestBase):
         assert_constructed_model_matches_example_json(context.exception.data, expected_error)
 
 
+    def test_create_splunk_hec_connector_error_409(self) -> None:
+        """Integration test for create_splunk_hec_connector error path (HTTP 409)"""
+        request_body_json = """
+
+                {
+                  "lastModifiedDate" : 1796644800000,
+                  "_links" : {
+                    "self" : {
+                      "hreflang" : "hreflang",
+                      "templated" : true,
+                      "profile" : "profile",
+                      "name" : "name",
+                      "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                      "type" : "type",
+                      "deprecation" : "deprecation",
+                      "title" : "title"
+                    }
+                  },
+                  "sourceType" : "ThousandEyesOTel",
+                  "name" : "Splunk HEC export",
+                  "index" : "observability",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "source" : "ThousandEyesOTel",
+                  "type" : "splunk-hec",
+                  "target" : "https://splunk.example.com:8088/services/collector",
+                  "authentication" : {
+                    "type" : "splunk-hec-token",
+                    "token" : "*****"
+                  }
+                }
+
+                """
+        splunk_hec_connector = thousandeyes_sdk.connectors.models.SplunkHecConnector.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(409)
+        ) as context:
+            self.api.create_splunk_hec_connector(
+
+                splunk_hec_connector=splunk_hec_connector,
+
+                aid=aid,
+
+                _headers=self.te_headers("create_splunk_hec_connector", error_status="409"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
     def test_create_splunk_hec_connector_error_500(self) -> None:
         """Integration test for create_splunk_hec_connector error path (HTTP 500)"""
         request_body_json = """
@@ -1715,6 +1773,67 @@ class TestSplunkHECConnectorsApiIntegration(IntegrationTestBase):
                 aid=aid,
 
                 _headers=self.te_headers("update_splunk_hec_connector", error_status="404"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
+    def test_update_splunk_hec_connector_error_409(self) -> None:
+        """Integration test for update_splunk_hec_connector error path (HTTP 409)"""
+        request_body_json = """
+
+                {
+                  "lastModifiedDate" : 1796644800000,
+                  "_links" : {
+                    "self" : {
+                      "hreflang" : "hreflang",
+                      "templated" : true,
+                      "profile" : "profile",
+                      "name" : "name",
+                      "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                      "type" : "type",
+                      "deprecation" : "deprecation",
+                      "title" : "title"
+                    }
+                  },
+                  "sourceType" : "ThousandEyesOTel",
+                  "name" : "Splunk HEC export",
+                  "index" : "observability",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "source" : "ThousandEyesOTel",
+                  "type" : "splunk-hec",
+                  "target" : "https://splunk.example.com:8088/services/collector",
+                  "authentication" : {
+                    "type" : "splunk-hec-token",
+                    "token" : "*****"
+                  }
+                }
+
+                """
+        splunk_hec_connector = thousandeyes_sdk.connectors.models.SplunkHecConnector.from_json(request_body_json)
+        id = 'cb1b8033-ea2d-4e9b-a920-fe87850693cf'
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(409)
+        ) as context:
+            self.api.update_splunk_hec_connector(
+
+                id=id,
+
+                splunk_hec_connector=splunk_hec_connector,
+
+                aid=aid,
+
+                _headers=self.te_headers("update_splunk_hec_connector", error_status="409"),
             )
         assert_constructed_model_matches_example_json(context.exception.data, expected_error)
 

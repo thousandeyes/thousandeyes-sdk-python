@@ -45,6 +45,7 @@ docs/OpenTelemetryMetricV1Input.md
 docs/OpenTelemetryMetricV1MetricExclusions.md
 docs/OpenTelemetryMetricV1Operation.md
 docs/OpenTelemetryMetricV1Processors.md
+docs/OpenTelemetryMetricV1Selectors.md
 docs/OpenTelemetryMetricV1Source.md
 docs/OpenTelemetryMetricV2AttributeExclusions.md
 docs/OpenTelemetryMetricV2Filter.md
@@ -52,12 +53,12 @@ docs/OpenTelemetryMetricV2Input.md
 docs/OpenTelemetryMetricV2MetricExclusions.md
 docs/OpenTelemetryMetricV2Operation.md
 docs/OpenTelemetryMetricV2Processors.md
+docs/OpenTelemetryMetricV2Selectors.md
 docs/OpenTelemetryMetricV2Source.md
 docs/OpenTelemetryOperation.md
 docs/OpenTelemetryOperationType.md
 docs/OpenTelemetryOperations.md
 docs/OpenTelemetryOperationsApi.md
-docs/OpenTelemetrySelectors.md
 docs/OpenTelemetryTestSelectors.md
 docs/OpenTelemetryTestTypesFilter.md
 docs/OpenTelemetryTraceOperation.md
@@ -66,6 +67,7 @@ docs/OpenTelemetryTraceV2Filter.md
 docs/OpenTelemetryTraceV2Input.md
 docs/OpenTelemetryTraceV2Operation.md
 docs/OpenTelemetryTraceV2Processors.md
+docs/OpenTelemetryTraceV2Selectors.md
 docs/OpenTelemetryTraceV2Source.md
 docs/OpenTelemetryTransport.md
 docs/OperationAssignments.md
@@ -154,6 +156,7 @@ src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_input.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_metric_exclusions.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_operation.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_processors.py
+src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_selectors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v1_source.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_attribute_exclusions.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_filter.py
@@ -161,11 +164,11 @@ src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_input.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_metric_exclusions.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_operation.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_processors.py
+src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_selectors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_metric_v2_source.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_operation.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_operation_type.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_operations.py
-src/thousandeyes_sdk/connectors/models/open_telemetry_selectors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_test_selectors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_test_types_filter.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_trace_operation.py
@@ -174,6 +177,7 @@ src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_filter.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_input.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_operation.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_processors.py
+src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_selectors.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_trace_v2_source.py
 src/thousandeyes_sdk/connectors/models/open_telemetry_transport.py
 src/thousandeyes_sdk/connectors/models/operation_assignments.py

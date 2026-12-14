@@ -19,8 +19,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_selectors import OpenTelemetryMetricV1Selectors
 from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_source import OpenTelemetryMetricV1Source
-from thousandeyes_sdk.connectors.models.open_telemetry_selectors import OpenTelemetrySelectors
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,8 +28,8 @@ class OpenTelemetryMetricV1Input(BaseModel):
     """
     The sources and selectors for the operation.
     """ # noqa: E501
-    sources: Annotated[List[OpenTelemetryMetricV1Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required.")
-    selectors: Optional[OpenTelemetrySelectors] = None
+    sources: Annotated[List[OpenTelemetryMetricV1Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required. test-result uses either test selector group.")
+    selectors: Optional[OpenTelemetryMetricV1Selectors] = None
     __properties: ClassVar[List[str]] = ["sources", "selectors"]
 
     model_config = ConfigDict(
@@ -94,6 +94,6 @@ class OpenTelemetryMetricV1Input(BaseModel):
         _obj = cls.model_validate({
             **obj,
             "sources": obj.get("sources"),
-            "selectors": OpenTelemetrySelectors.from_dict(obj["selectors"]) if obj.get("selectors") is not None else None
+            "selectors": OpenTelemetryMetricV1Selectors.from_dict(obj["selectors"]) if obj.get("selectors") is not None else None
         })
         return _obj
