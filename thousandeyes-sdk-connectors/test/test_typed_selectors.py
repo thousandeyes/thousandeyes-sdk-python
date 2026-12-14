@@ -37,4 +37,3 @@ def test_nullable_and_empty_selectors(value):
         return item
     if value is not None:
         assert without_nulls(encoded["selectors"]) == without_nulls(value)
-
