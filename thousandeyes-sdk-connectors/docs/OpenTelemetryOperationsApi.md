@@ -115,6 +115,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |
 **404** | Not found |  -  |
+**409** | An operation with the same name already exists in the account group. |  -  |
 **412** | The maximum number of operations has been reached. |  -  |
 **500** | Internal server error |  -  |
 
@@ -476,6 +477,7 @@ Name | Type | Description  | Notes
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |
 **404** | Not found |  -  |
+**409** | An operation with the same name already exists in the account group. |  -  |
 **412** | The operation changed while the update was being processed. |  -  |
 **500** | Internal server error |  -  |
 

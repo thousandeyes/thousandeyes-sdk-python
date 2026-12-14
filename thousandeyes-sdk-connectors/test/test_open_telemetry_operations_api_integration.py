@@ -485,6 +485,88 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
         assert_constructed_model_matches_example_json(context.exception.data, expected_error)
 
 
+    def test_create_open_telemetry_operation_error_409(self) -> None:
+        """Integration test for create_open_telemetry_operation error path (HTTP 409)"""
+        request_body_json = """
+
+                {
+                  "lastModifiedDate" : 1796644800000,
+                  "_links" : {
+                    "self" : {
+                      "hreflang" : "hreflang",
+                      "templated" : true,
+                      "profile" : "profile",
+                      "name" : "name",
+                      "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                      "type" : "type",
+                      "deprecation" : "deprecation",
+                      "title" : "title"
+                    }
+                  },
+                  "processors" : {
+                    "filter" : {
+                      "testTypesFilter" : {
+                        "include" : [ "http-server" ]
+                      },
+                      "attributesFilter" : {
+                        "exclude" : [ "agent.name" ]
+                      },
+                      "metricsFilter" : {
+                        "exclude" : [ "http.metrics.availability" ]
+                      }
+                    }
+                  },
+                  "type" : "opentelemetry",
+                  "enabled" : false,
+                  "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
+                  "status" : "pending"
+                }
+
+                """
+        open_telemetry_operation = thousandeyes_sdk.connectors.models.OpenTelemetryOperation.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(409)
+        ) as context:
+            self.api.create_open_telemetry_operation(
+
+                open_telemetry_operation=open_telemetry_operation,
+
+                aid=aid,
+
+                _headers=self.te_headers("create_open_telemetry_operation", error_status="409"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
     def test_create_open_telemetry_operation_error_412(self) -> None:
         """Integration test for create_open_telemetry_operation error path (HTTP 412)"""
         request_body_json = """
@@ -1661,6 +1743,91 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                 aid=aid,
 
                 _headers=self.te_headers("update_open_telemetry_operation", error_status="404"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
+    def test_update_open_telemetry_operation_error_409(self) -> None:
+        """Integration test for update_open_telemetry_operation error path (HTTP 409)"""
+        request_body_json = """
+
+                {
+                  "lastModifiedDate" : 1796644800000,
+                  "_links" : {
+                    "self" : {
+                      "hreflang" : "hreflang",
+                      "templated" : true,
+                      "profile" : "profile",
+                      "name" : "name",
+                      "href" : "https://api.thousandeyes.com/v7/link/to/resource/id",
+                      "type" : "type",
+                      "deprecation" : "deprecation",
+                      "title" : "title"
+                    }
+                  },
+                  "processors" : {
+                    "filter" : {
+                      "testTypesFilter" : {
+                        "include" : [ "http-server" ]
+                      },
+                      "attributesFilter" : {
+                        "exclude" : [ "agent.name" ]
+                      },
+                      "metricsFilter" : {
+                        "exclude" : [ "http.metrics.availability" ]
+                      }
+                    }
+                  },
+                  "type" : "opentelemetry",
+                  "enabled" : false,
+                  "dataModelVersion" : "v1",
+                  "lastSuccess" : "2026-12-14T12:34:56Z",
+                  "input" : {
+                    "sources" : [ "test-result" ],
+                    "selectors" : {
+                      "networkAppSyntheticsTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      },
+                      "endpointExperienceTests" : {
+                        "testIds" : [ "12345" ],
+                        "tagIds" : [ "67890" ]
+                      }
+                    }
+                  },
+                  "name" : "MetricV1 export",
+                  "id" : "cb1b8033-ea2d-4e9b-a920-fe87850693cf",
+                  "signal" : "metric",
+                  "lastFailure" : "2026-12-14T11:22:33Z",
+                  "status" : "pending"
+                }
+
+                """
+        open_telemetry_operation = thousandeyes_sdk.connectors.models.OpenTelemetryOperation.from_json(request_body_json)
+        id = 'cb1b8033-ea2d-4e9b-a920-fe87850693cf'
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(409)
+        ) as context:
+            self.api.update_open_telemetry_operation(
+
+                id=id,
+
+                open_telemetry_operation=open_telemetry_operation,
+
+                aid=aid,
+
+                _headers=self.te_headers("update_open_telemetry_operation", error_status="409"),
             )
         assert_constructed_model_matches_example_json(context.exception.data, expected_error)
 

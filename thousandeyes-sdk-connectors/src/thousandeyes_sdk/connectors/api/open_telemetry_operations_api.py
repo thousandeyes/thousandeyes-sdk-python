@@ -107,6 +107,7 @@ class OpenTelemetryOperationsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '412': "Error",
             '500': "Error",
         }
@@ -185,6 +186,7 @@ class OpenTelemetryOperationsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '412': "Error",
             '500': "Error",
         }
@@ -263,6 +265,7 @@ class OpenTelemetryOperationsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '412': "Error",
             '500': "Error",
         }
@@ -1287,6 +1290,7 @@ class OpenTelemetryOperationsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '412': "Error",
             '500': "Error",
         }
@@ -1369,6 +1373,7 @@ class OpenTelemetryOperationsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '412': "Error",
             '500': "Error",
         }
@@ -1451,6 +1456,7 @@ class OpenTelemetryOperationsApi:
             '401': "UnauthorizedError",
             '403': "Error",
             '404': "Error",
+            '409': "Error",
             '412': "Error",
             '500': "Error",
         }

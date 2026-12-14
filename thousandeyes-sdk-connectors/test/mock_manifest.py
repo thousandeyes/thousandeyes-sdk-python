@@ -3677,6 +3677,19 @@ OPERATION_MANIFEST = {
                 content_type="application/json",
             ),
 
+            "409": ErrorResponseExpectation(
+                status=409,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
             "412": ErrorResponseExpectation(
                 status=412,
                 body=json.loads("""
@@ -4209,6 +4222,19 @@ OPERATION_MANIFEST = {
 
             "404": ErrorResponseExpectation(
                 status=404,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "status" : 6
+                }"""),
+                content_type="application/json",
+            ),
+
+            "409": ErrorResponseExpectation(
+                status=409,
                 body=json.loads("""
                 {
                   "instance" : "instance",
