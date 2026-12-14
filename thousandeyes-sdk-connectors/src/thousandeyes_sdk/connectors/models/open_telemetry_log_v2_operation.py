@@ -47,13 +47,6 @@ class OpenTelemetryLogV2Operation(BaseModel):
     last_failure: Optional[datetime] = Field(default=None, description="The last failed export time, or null if unavailable.", alias="lastFailure")
     __properties: ClassVar[List[str]] = ["id", "lastModifiedDate", "_links", "name", "enabled", "signal", "dataModelVersion", "type", "input", "processors", "status", "lastSuccess", "lastFailure"]
 
-    @field_validator('name')
-    def name_validate_regular_expression(cls, value):
-        """Validates the regular expression"""
-        if not re.match(r"^\s*\S", value):
-            raise ValueError(r"must validate the regular expression /^\s*\S/")
-        return value
-
     @field_validator('signal')
     def signal_validate_enum(cls, value):
         """Validates the enum"""
