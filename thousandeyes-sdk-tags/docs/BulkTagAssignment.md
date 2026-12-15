@@ -21,7 +21,8 @@ bulk_tag_assignment_instance = BulkTagAssignment.from_json(json)
 # print the JSON string representation of the object
 print(bulk_tag_assignment_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 bulk_tag_assignment_dict = bulk_tag_assignment_instance.to_dict()
 # create an instance of BulkTagAssignment from a dict
 bulk_tag_assignment_from_dict = BulkTagAssignment.from_dict(bulk_tag_assignment_dict)

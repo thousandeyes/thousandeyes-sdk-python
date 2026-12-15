@@ -38,7 +38,8 @@ base_rule_instance = BaseRule.from_json(json)
 # print the JSON string representation of the object
 print(base_rule_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 base_rule_dict = base_rule_instance.to_dict()
 # create an instance of BaseRule from a dict
 base_rule_from_dict = BaseRule.from_dict(base_rule_dict)

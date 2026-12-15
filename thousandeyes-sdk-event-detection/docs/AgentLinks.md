@@ -20,7 +20,8 @@ agent_links_instance = AgentLinks.from_json(json)
 # print the JSON string representation of the object
 print(agent_links_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_links_dict = agent_links_instance.to_dict()
 # create an instance of AgentLinks from a dict
 agent_links_from_dict = AgentLinks.from_dict(agent_links_dict)

@@ -40,7 +40,8 @@ api_stacked_barchart_widget_instance = ApiStackedBarchartWidget.from_json(json)
 # print the JSON string representation of the object
 print(api_stacked_barchart_widget_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_stacked_barchart_widget_dict = api_stacked_barchart_widget_instance.to_dict()
 # create an instance of ApiStackedBarchartWidget from a dict
 api_stacked_barchart_widget_from_dict = ApiStackedBarchartWidget.from_dict(api_stacked_barchart_widget_dict)

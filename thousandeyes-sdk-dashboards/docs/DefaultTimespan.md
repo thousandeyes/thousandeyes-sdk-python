@@ -24,7 +24,8 @@ default_timespan_instance = DefaultTimespan.from_json(json)
 # print the JSON string representation of the object
 print(default_timespan_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 default_timespan_dict = default_timespan_instance.to_dict()
 # create an instance of DefaultTimespan from a dict
 default_timespan_from_dict = DefaultTimespan.from_dict(default_timespan_dict)

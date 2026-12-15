@@ -21,7 +21,8 @@ user_profile_instance = UserProfile.from_json(json)
 # print the JSON string representation of the object
 print(user_profile_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 user_profile_dict = user_profile_instance.to_dict()
 # create an instance of UserProfile from a dict
 user_profile_from_dict = UserProfile.from_dict(user_profile_dict)

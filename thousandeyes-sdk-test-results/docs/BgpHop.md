@@ -20,7 +20,8 @@ bgp_hop_instance = BgpHop.from_json(json)
 # print the JSON string representation of the object
 print(bgp_hop_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 bgp_hop_dict = bgp_hop_instance.to_dict()
 # create an instance of BgpHop from a dict
 bgp_hop_from_dict = BgpHop.from_dict(bgp_hop_dict)

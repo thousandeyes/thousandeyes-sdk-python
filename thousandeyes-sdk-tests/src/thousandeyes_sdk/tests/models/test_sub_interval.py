@@ -43,5 +43,5 @@ class TestSubInterval(int, Enum):
     @classmethod
     def _missing_(cls, value):
         """Handle unknown values"""
-        return cls.UNKNOWN
+        return cls(11184809)
 

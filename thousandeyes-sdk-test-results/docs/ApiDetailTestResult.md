@@ -29,7 +29,8 @@ api_detail_test_result_instance = ApiDetailTestResult.from_json(json)
 # print the JSON string representation of the object
 print(api_detail_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_detail_test_result_dict = api_detail_test_result_instance.to_dict()
 # create an instance of ApiDetailTestResult from a dict
 api_detail_test_result_from_dict = ApiDetailTestResult.from_dict(api_detail_test_result_dict)

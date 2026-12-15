@@ -20,7 +20,8 @@ endpoint_browser_instance = EndpointBrowser.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_browser_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_browser_dict = endpoint_browser_instance.to_dict()
 # create an instance of EndpointBrowser from a dict
 endpoint_browser_from_dict = EndpointBrowser.from_dict(endpoint_browser_dict)

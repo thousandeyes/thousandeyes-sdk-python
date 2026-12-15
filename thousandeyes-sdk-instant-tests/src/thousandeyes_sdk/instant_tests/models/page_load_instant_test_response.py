@@ -36,7 +36,7 @@ from thousandeyes_sdk.instant_tests.models.test_ssl_version_id import TestSslVer
 from thousandeyes_sdk.instant_tests.models.test_tag import TestTag
 from thousandeyes_sdk.instant_tests.models.test_vault_credential import TestVaultCredential
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class PageLoadInstantTestResponse(BaseModel):
     """
@@ -130,93 +130,106 @@ class PageLoadInstantTestResponse(BaseModel):
         """Create an instance of PageLoadInstantTestResponse from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "created_by",
-            "created_date",
-            "live_share",
-            "modified_by",
-            "modified_date",
-            "saved_event",
-            "test_id",
-            "type",
-            "labels",
-            "tags",
-            "shared_with_accounts",
-            "ssl_version",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "created_by",
+                "created_date",
+                "live_share",
+                "modified_by",
+                "modified_date",
+                "saved_event",
+                "test_id",
+                "type",
+                "labels",
+                "tags",
+                "shared_with_accounts",
+                "ssl_version",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of each item in labels (list)
         _items = []
-        if self.labels:
+        if "labels" not in excluded_fields and self.labels:
             for _item in self.labels:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['labels'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
-        if self.tags:
+        if "tags" not in excluded_fields and self.tags:
             for _item in self.tags:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['tags'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in shared_with_accounts (list)
         _items = []
-        if self.shared_with_accounts:
+        if "shared_with_accounts" not in excluded_fields and self.shared_with_accounts:
             for _item in self.shared_with_accounts:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['sharedWithAccounts'] = _items
         # override the default output from pydantic by calling `to_dict()` of custom_headers
-        if self.custom_headers:
-            _dict['customHeaders'] = self.custom_headers.to_dict()
+        if "custom_headers" not in excluded_fields and self.custom_headers:
+            _dict['customHeaders'] = self.custom_headers.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of o_auth
-        if self.o_auth:
-            _dict['oAuth'] = self.o_auth.to_dict()
+        if "o_auth" not in excluded_fields and self.o_auth:
+            _dict['oAuth'] = self.o_auth.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of each item in vault_credentials (list)
         _items = []
-        if self.vault_credentials:
+        if "vault_credentials" not in excluded_fields and self.vault_credentials:
             for _item in self.vault_credentials:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['vaultCredentials'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in agents (list)
         _items = []
-        if self.agents:
+        if "agents" not in excluded_fields and self.agents:
             for _item in self.agents:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['agents'] = _items
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

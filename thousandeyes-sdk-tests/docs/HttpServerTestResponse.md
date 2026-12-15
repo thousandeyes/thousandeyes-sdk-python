@@ -80,7 +80,8 @@ http_server_test_response_instance = HttpServerTestResponse.from_json(json)
 # print the JSON string representation of the object
 print(http_server_test_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 http_server_test_response_dict = http_server_test_response_instance.to_dict()
 # create an instance of HttpServerTestResponse from a dict
 http_server_test_response_from_dict = HttpServerTestResponse.from_dict(http_server_test_response_dict)

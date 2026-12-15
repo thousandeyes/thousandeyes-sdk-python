@@ -56,7 +56,8 @@ agent_to_server_test_request_instance = AgentToServerTestRequest.from_json(json)
 # print the JSON string representation of the object
 print(agent_to_server_test_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_to_server_test_request_dict = agent_to_server_test_request_instance.to_dict()
 # create an instance of AgentToServerTestRequest from a dict
 agent_to_server_test_request_from_dict = AgentToServerTestRequest.from_dict(agent_to_server_test_request_dict)

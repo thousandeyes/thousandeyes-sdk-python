@@ -37,7 +37,8 @@ api_pie_chart_widget_instance = ApiPieChartWidget.from_json(json)
 # print the JSON string representation of the object
 print(api_pie_chart_widget_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_pie_chart_widget_dict = api_pie_chart_widget_instance.to_dict()
 # create an instance of ApiPieChartWidget from a dict
 api_pie_chart_widget_from_dict = ApiPieChartWidget.from_dict(api_pie_chart_widget_dict)

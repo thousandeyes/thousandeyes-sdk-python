@@ -20,7 +20,8 @@ api_application_outage_affected_location_instance = ApiApplicationOutageAffected
 # print the JSON string representation of the object
 print(api_application_outage_affected_location_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_application_outage_affected_location_dict = api_application_outage_affected_location_instance.to_dict()
 # create an instance of ApiApplicationOutageAffectedLocation from a dict
 api_application_outage_affected_location_from_dict = ApiApplicationOutageAffectedLocation.from_dict(api_application_outage_affected_location_dict)

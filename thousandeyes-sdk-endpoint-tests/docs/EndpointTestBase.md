@@ -37,7 +37,8 @@ endpoint_test_base_instance = EndpointTestBase.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_test_base_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_test_base_dict = endpoint_test_base_instance.to_dict()
 # create an instance of EndpointTestBase from a dict
 endpoint_test_base_from_dict = EndpointTestBase.from_dict(endpoint_test_base_dict)

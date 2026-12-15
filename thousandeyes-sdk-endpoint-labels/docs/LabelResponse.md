@@ -24,7 +24,8 @@ label_response_instance = LabelResponse.from_json(json)
 # print the JSON string representation of the object
 print(label_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 label_response_dict = label_response_instance.to_dict()
 # create an instance of LabelResponse from a dict
 label_response_from_dict = LabelResponse.from_dict(label_response_dict)

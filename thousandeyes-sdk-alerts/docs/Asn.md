@@ -22,7 +22,8 @@ asn_instance = Asn.from_json(json)
 # print the JSON string representation of the object
 print(asn_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 asn_dict = asn_instance.to_dict()
 # create an instance of Asn from a dict
 asn_from_dict = Asn.from_dict(asn_dict)

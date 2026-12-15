@@ -23,7 +23,8 @@ repeat_instance = Repeat.from_json(json)
 # print the JSON string representation of the object
 print(repeat_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 repeat_dict = repeat_instance.to_dict()
 # create an instance of Repeat from a dict
 repeat_from_dict = Repeat.from_dict(repeat_dict)

@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.endpoint_tests.models
+from thousandeyes_sdk.endpoint_tests._request_serialization import serialize_request_value
 
 from pydantic import Field, StrictStr
 from typing import List, Optional
@@ -31,6 +32,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class AgentToServerEndpointDynamicTestsApi:
@@ -297,7 +300,7 @@ class AgentToServerEndpointDynamicTestsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -598,7 +601,7 @@ class AgentToServerEndpointDynamicTestsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -610,7 +613,7 @@ class AgentToServerEndpointDynamicTestsApi:
         # process the form parameters
         # process the body parameter
         if dynamic_test_request is not None:
-            _body_params = dynamic_test_request
+            _body_params = serialize_request_value(dynamic_test_request)
 
 
         # set the HTTP header `Accept`
@@ -911,7 +914,7 @@ class AgentToServerEndpointDynamicTestsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if test_id is not None:
@@ -1207,7 +1210,7 @@ class AgentToServerEndpointDynamicTestsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if test_id is not None:
@@ -1488,7 +1491,7 @@ class AgentToServerEndpointDynamicTestsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1799,7 +1802,7 @@ class AgentToServerEndpointDynamicTestsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if test_id is not None:
@@ -1813,7 +1816,7 @@ class AgentToServerEndpointDynamicTestsApi:
         # process the form parameters
         # process the body parameter
         if endpoint_dynamic_test_update is not None:
-            _body_params = endpoint_dynamic_test_update
+            _body_params = serialize_request_value(endpoint_dynamic_test_update)
 
 
         # set the HTTP header `Accept`

@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.administrative.models
+from thousandeyes_sdk.administrative._request_serialization import serialize_request_value
 
 from pydantic import Field, StrictStr
 from typing import Optional
@@ -29,6 +30,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class RolesApi:
@@ -294,7 +297,7 @@ class RolesApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -306,7 +309,7 @@ class RolesApi:
         # process the form parameters
         # process the body parameter
         if role_request_body is not None:
-            _body_params = role_request_body
+            _body_params = serialize_request_value(role_request_body)
 
 
         # set the HTTP header `Accept`
@@ -604,7 +607,7 @@ class RolesApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if id is not None:
@@ -900,7 +903,7 @@ class RolesApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if id is not None:
@@ -1184,7 +1187,7 @@ class RolesApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1492,7 +1495,7 @@ class RolesApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if id is not None:
@@ -1506,7 +1509,7 @@ class RolesApi:
         # process the form parameters
         # process the body parameter
         if role_request_body is not None:
-            _body_params = role_request_body
+            _body_params = serialize_request_value(role_request_body)
 
 
         # set the HTTP header `Accept`

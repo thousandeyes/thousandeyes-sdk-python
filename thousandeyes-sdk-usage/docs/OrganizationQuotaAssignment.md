@@ -20,7 +20,8 @@ organization_quota_assignment_instance = OrganizationQuotaAssignment.from_json(j
 # print the JSON string representation of the object
 print(organization_quota_assignment_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 organization_quota_assignment_dict = organization_quota_assignment_instance.to_dict()
 # create an instance of OrganizationQuotaAssignment from a dict
 organization_quota_assignment_from_dict = OrganizationQuotaAssignment.from_dict(organization_quota_assignment_dict)

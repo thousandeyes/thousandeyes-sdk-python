@@ -91,7 +91,8 @@ page_load_test_response_instance = PageLoadTestResponse.from_json(json)
 # print the JSON string representation of the object
 print(page_load_test_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 page_load_test_response_dict = page_load_test_response_instance.to_dict()
 # create an instance of PageLoadTestResponse from a dict
 page_load_test_response_from_dict = PageLoadTestResponse.from_dict(page_load_test_response_dict)

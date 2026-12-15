@@ -21,7 +21,8 @@ http_test_result_headers_instance = HttpTestResultHeaders.from_json(json)
 # print the JSON string representation of the object
 print(http_test_result_headers_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 http_test_result_headers_dict = http_test_result_headers_instance.to_dict()
 # create an instance of HttpTestResultHeaders from a dict
 http_test_result_headers_from_dict = HttpTestResultHeaders.from_dict(http_test_result_headers_dict)

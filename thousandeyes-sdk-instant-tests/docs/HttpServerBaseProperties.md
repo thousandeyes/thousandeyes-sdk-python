@@ -53,7 +53,8 @@ http_server_base_properties_instance = HttpServerBaseProperties.from_json(json)
 # print the JSON string representation of the object
 print(http_server_base_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 http_server_base_properties_dict = http_server_base_properties_instance.to_dict()
 # create an instance of HttpServerBaseProperties from a dict
 http_server_base_properties_from_dict = HttpServerBaseProperties.from_dict(http_server_base_properties_dict)

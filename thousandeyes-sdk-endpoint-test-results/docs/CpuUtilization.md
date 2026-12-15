@@ -24,7 +24,8 @@ cpu_utilization_instance = CpuUtilization.from_json(json)
 # print the JSON string representation of the object
 print(cpu_utilization_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 cpu_utilization_dict = cpu_utilization_instance.to_dict()
 # create an instance of CpuUtilization from a dict
 cpu_utilization_from_dict = CpuUtilization.from_dict(cpu_utilization_dict)

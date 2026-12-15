@@ -39,7 +39,8 @@ bgp_test_instance = BgpTest.from_json(json)
 # print the JSON string representation of the object
 print(bgp_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 bgp_test_dict = bgp_test_instance.to_dict()
 # create an instance of BgpTest from a dict
 bgp_test_from_dict = BgpTest.from_dict(bgp_test_dict)

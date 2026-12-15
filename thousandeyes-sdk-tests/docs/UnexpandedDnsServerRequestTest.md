@@ -49,7 +49,8 @@ unexpanded_dns_server_request_test_instance = UnexpandedDnsServerRequestTest.fro
 # print the JSON string representation of the object
 print(unexpanded_dns_server_request_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 unexpanded_dns_server_request_test_dict = unexpanded_dns_server_request_test_instance.to_dict()
 # create an instance of UnexpandedDnsServerRequestTest from a dict
 unexpanded_dns_server_request_test_from_dict = UnexpandedDnsServerRequestTest.from_dict(unexpanded_dns_server_request_test_dict)

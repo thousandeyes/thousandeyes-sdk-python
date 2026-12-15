@@ -19,7 +19,8 @@ agent_local_event_grouping_instance = AgentLocalEventGrouping.from_json(json)
 # print the JSON string representation of the object
 print(agent_local_event_grouping_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_local_event_grouping_dict = agent_local_event_grouping_instance.to_dict()
 # create an instance of AgentLocalEventGrouping from a dict
 agent_local_event_grouping_from_dict = AgentLocalEventGrouping.from_dict(agent_local_event_grouping_dict)

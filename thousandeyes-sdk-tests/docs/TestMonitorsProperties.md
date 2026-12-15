@@ -21,7 +21,8 @@ test_monitors_properties_instance = TestMonitorsProperties.from_json(json)
 # print the JSON string representation of the object
 print(test_monitors_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 test_monitors_properties_dict = test_monitors_properties_instance.to_dict()
 # create an instance of TestMonitorsProperties from a dict
 test_monitors_properties_from_dict = TestMonitorsProperties.from_dict(test_monitors_properties_dict)

@@ -21,7 +21,8 @@ legacy_default_timespan_instance = LegacyDefaultTimespan.from_json(json)
 # print the JSON string representation of the object
 print(legacy_default_timespan_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 legacy_default_timespan_dict = legacy_default_timespan_instance.to_dict()
 # create an instance of LegacyDefaultTimespan from a dict
 legacy_default_timespan_from_dict = LegacyDefaultTimespan.from_dict(legacy_default_timespan_dict)

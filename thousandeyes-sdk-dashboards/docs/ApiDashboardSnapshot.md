@@ -34,7 +34,8 @@ api_dashboard_snapshot_instance = ApiDashboardSnapshot.from_json(json)
 # print the JSON string representation of the object
 print(api_dashboard_snapshot_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_dashboard_snapshot_dict = api_dashboard_snapshot_instance.to_dict()
 # create an instance of ApiDashboardSnapshot from a dict
 api_dashboard_snapshot_from_dict = ApiDashboardSnapshot.from_dict(api_dashboard_snapshot_dict)

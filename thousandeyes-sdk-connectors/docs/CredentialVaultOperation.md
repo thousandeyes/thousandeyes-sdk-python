@@ -24,7 +24,8 @@ credential_vault_operation_instance = CredentialVaultOperation.from_json(json)
 # print the JSON string representation of the object
 print(credential_vault_operation_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 credential_vault_operation_dict = credential_vault_operation_instance.to_dict()
 # create an instance of CredentialVaultOperation from a dict
 credential_vault_operation_from_dict = CredentialVaultOperation.from_dict(credential_vault_operation_dict)

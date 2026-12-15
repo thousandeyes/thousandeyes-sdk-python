@@ -23,7 +23,8 @@ user_request_instance = UserRequest.from_json(json)
 # print the JSON string representation of the object
 print(user_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 user_request_dict = user_request_instance.to_dict()
 # create an instance of UserRequest from a dict
 user_request_from_dict = UserRequest.from_dict(user_request_dict)

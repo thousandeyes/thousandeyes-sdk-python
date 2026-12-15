@@ -29,7 +29,7 @@ from thousandeyes_sdk.event_detection.models.event_alert_severity import EventAl
 from thousandeyes_sdk.event_detection.models.event_state import EventState
 from thousandeyes_sdk.event_detection.models.self_links import SelfLinks
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class AgentLocalEventDetail(BaseModel):
     """
@@ -82,55 +82,72 @@ class AgentLocalEventDetail(BaseModel):
         """Create an instance of AgentLocalEventDetail from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "id",
-            "type_name",
-            "start_date",
-            "end_date",
-            "summary",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "id",
+                "type_name",
+                "start_date",
+                "end_date",
+                "summary",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of affected_tests
-        if self.affected_tests:
-            _dict['affectedTests'] = self.affected_tests.to_dict()
+        if "affected_tests" not in excluded_fields and self.affected_tests:
+            _dict['affectedTests'] = self.affected_tests.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of affected_targets
-        if self.affected_targets:
-            _dict['affectedTargets'] = self.affected_targets.to_dict()
+        if "affected_targets" not in excluded_fields and self.affected_targets:
+            _dict['affectedTargets'] = self.affected_targets.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of affected_agents
-        if self.affected_agents:
-            _dict['affectedAgents'] = self.affected_agents.to_dict()
+        if "affected_agents" not in excluded_fields and self.affected_agents:
+            _dict['affectedAgents'] = self.affected_agents.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of grouping
-        if self.grouping:
-            _dict['grouping'] = self.grouping.to_dict()
+        if "grouping" not in excluded_fields and self.grouping:
+            _dict['grouping'] = self.grouping.to_dict(include_read_only=include_read_only, mode=mode)
         # set to None if end_date (nullable) is None
         # and model_fields_set contains the field
-        if self.end_date is None and "end_date" in self.model_fields_set:
+        if (
+            "end_date" not in excluded_fields
+            and self.end_date is None
+            and "end_date" in self.model_fields_set
+        ):
             _dict['endDate'] = None
 
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

@@ -29,7 +29,7 @@ from thousandeyes_sdk.endpoint_test_results.models.target_profile import TargetP
 from thousandeyes_sdk.endpoint_test_results.models.user_profile import UserProfile
 from thousandeyes_sdk.endpoint_test_results.models.vpn_profile import VpnProfile
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class PathVisEndpointTestResult(BaseModel):
     """
@@ -78,72 +78,85 @@ class PathVisEndpointTestResult(BaseModel):
         """Create an instance of PathVisEndpointTestResult from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "test_id",
-            "agent_id",
-            "round_id",
-            "server_ip",
-            "server",
-            "source_ip",
-            "source_prefix",
-            "location",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "test_id",
+                "agent_id",
+                "round_id",
+                "server_ip",
+                "server",
+                "source_ip",
+                "source_prefix",
+                "location",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of network_profile
-        if self.network_profile:
-            _dict['networkProfile'] = self.network_profile.to_dict()
+        if "network_profile" not in excluded_fields and self.network_profile:
+            _dict['networkProfile'] = self.network_profile.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of system_metrics
-        if self.system_metrics:
-            _dict['systemMetrics'] = self.system_metrics.to_dict()
+        if "system_metrics" not in excluded_fields and self.system_metrics:
+            _dict['systemMetrics'] = self.system_metrics.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of original_target_profile
-        if self.original_target_profile:
-            _dict['originalTargetProfile'] = self.original_target_profile.to_dict()
+        if "original_target_profile" not in excluded_fields and self.original_target_profile:
+            _dict['originalTargetProfile'] = self.original_target_profile.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of user_profile
-        if self.user_profile:
-            _dict['userProfile'] = self.user_profile.to_dict()
+        if "user_profile" not in excluded_fields and self.user_profile:
+            _dict['userProfile'] = self.user_profile.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of vpn_profile
-        if self.vpn_profile:
-            _dict['vpnProfile'] = self.vpn_profile.to_dict()
+        if "vpn_profile" not in excluded_fields and self.vpn_profile:
+            _dict['vpnProfile'] = self.vpn_profile.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of battery_metrics
-        if self.battery_metrics:
-            _dict['batteryMetrics'] = self.battery_metrics.to_dict()
+        if "battery_metrics" not in excluded_fields and self.battery_metrics:
+            _dict['batteryMetrics'] = self.battery_metrics.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of cellular_profile
-        if self.cellular_profile:
-            _dict['cellularProfile'] = self.cellular_profile.to_dict()
+        if "cellular_profile" not in excluded_fields and self.cellular_profile:
+            _dict['cellularProfile'] = self.cellular_profile.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of asn_details
-        if self.asn_details:
-            _dict['asnDetails'] = self.asn_details.to_dict()
+        if "asn_details" not in excluded_fields and self.asn_details:
+            _dict['asnDetails'] = self.asn_details.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of each item in path_traces (list)
         _items = []
-        if self.path_traces:
+        if "path_traces" not in excluded_fields and self.path_traces:
             for _item in self.path_traces:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['pathTraces'] = _items
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

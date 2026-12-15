@@ -23,7 +23,8 @@ test_request_instance = TestRequest.from_json(json)
 # print the JSON string representation of the object
 print(test_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 test_request_dict = test_request_instance.to_dict()
 # create an instance of TestRequest from a dict
 test_request_from_dict = TestRequest.from_dict(test_request_dict)

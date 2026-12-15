@@ -21,7 +21,8 @@ agent_transfer_instance = AgentTransfer.from_json(json)
 # print the JSON string representation of the object
 print(agent_transfer_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_transfer_dict = agent_transfer_instance.to_dict()
 # create an instance of AgentTransfer from a dict
 agent_transfer_from_dict = AgentTransfer.from_dict(agent_transfer_dict)

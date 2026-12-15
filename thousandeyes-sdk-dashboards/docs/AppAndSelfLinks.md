@@ -21,7 +21,8 @@ app_and_self_links_instance = AppAndSelfLinks.from_json(json)
 # print the JSON string representation of the object
 print(app_and_self_links_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 app_and_self_links_dict = app_and_self_links_instance.to_dict()
 # create an instance of AppAndSelfLinks from a dict
 app_and_self_links_from_dict = AppAndSelfLinks.from_dict(app_and_self_links_dict)

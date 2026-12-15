@@ -24,7 +24,8 @@ api_widget_data_response_instance = ApiWidgetDataResponse.from_json(json)
 # print the JSON string representation of the object
 print(api_widget_data_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_widget_data_response_dict = api_widget_data_response_instance.to_dict()
 # create an instance of ApiWidgetDataResponse from a dict
 api_widget_data_response_from_dict = ApiWidgetDataResponse.from_dict(api_widget_data_response_dict)

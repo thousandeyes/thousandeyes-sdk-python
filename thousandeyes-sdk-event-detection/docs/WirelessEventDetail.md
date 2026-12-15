@@ -34,7 +34,8 @@ wireless_event_detail_instance = WirelessEventDetail.from_json(json)
 # print the JSON string representation of the object
 print(wireless_event_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 wireless_event_detail_dict = wireless_event_detail_instance.to_dict()
 # create an instance of WirelessEventDetail from a dict
 wireless_event_detail_from_dict = WirelessEventDetail.from_dict(wireless_event_detail_dict)

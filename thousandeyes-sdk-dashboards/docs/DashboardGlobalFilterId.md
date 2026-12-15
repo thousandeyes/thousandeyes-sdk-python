@@ -19,7 +19,8 @@ dashboard_global_filter_id_instance = DashboardGlobalFilterId.from_json(json)
 # print the JSON string representation of the object
 print(dashboard_global_filter_id_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 dashboard_global_filter_id_dict = dashboard_global_filter_id_instance.to_dict()
 # create an instance of DashboardGlobalFilterId from a dict
 dashboard_global_filter_id_from_dict = DashboardGlobalFilterId.from_dict(dashboard_global_filter_id_dict)

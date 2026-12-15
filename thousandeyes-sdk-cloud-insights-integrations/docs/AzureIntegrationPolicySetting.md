@@ -22,7 +22,8 @@ azure_integration_policy_setting_instance = AzureIntegrationPolicySetting.from_j
 # print the JSON string representation of the object
 print(azure_integration_policy_setting_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 azure_integration_policy_setting_dict = azure_integration_policy_setting_instance.to_dict()
 # create an instance of AzureIntegrationPolicySetting from a dict
 azure_integration_policy_setting_from_dict = AzureIntegrationPolicySetting.from_dict(azure_integration_policy_setting_dict)

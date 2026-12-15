@@ -21,7 +21,8 @@ credential_without_value_instance = CredentialWithoutValue.from_json(json)
 # print the JSON string representation of the object
 print(credential_without_value_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 credential_without_value_dict = credential_without_value_instance.to_dict()
 # create an instance of CredentialWithoutValue from a dict
 credential_without_value_from_dict = CredentialWithoutValue.from_dict(credential_without_value_dict)

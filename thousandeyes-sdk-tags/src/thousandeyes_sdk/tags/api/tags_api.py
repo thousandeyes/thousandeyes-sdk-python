@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.tags.models
+from thousandeyes_sdk.tags._request_serialization import serialize_request_value
 
 from pydantic import Field, StrictStr
 from typing import List, Optional
@@ -31,6 +32,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class TagsApi:
@@ -293,7 +296,7 @@ class TagsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -305,7 +308,7 @@ class TagsApi:
         # process the form parameters
         # process the body parameter
         if tag_info is not None:
-            _body_params = tag_info
+            _body_params = serialize_request_value(tag_info)
 
 
         # set the HTTP header `Accept`
@@ -597,7 +600,7 @@ class TagsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -609,7 +612,7 @@ class TagsApi:
         # process the form parameters
         # process the body parameter
         if bulk_tag_response is not None:
-            _body_params = bulk_tag_response
+            _body_params = serialize_request_value(bulk_tag_response)
 
 
         # set the HTTP header `Accept`
@@ -904,7 +907,7 @@ class TagsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if id is not None:
@@ -1211,7 +1214,7 @@ class TagsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if id is not None:
@@ -1510,7 +1513,7 @@ class TagsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1819,7 +1822,7 @@ class TagsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if id is not None:
@@ -1833,7 +1836,7 @@ class TagsApi:
         # process the form parameters
         # process the body parameter
         if tag_info is not None:
-            _body_params = tag_info
+            _body_params = serialize_request_value(tag_info)
 
 
         # set the HTTP header `Accept`

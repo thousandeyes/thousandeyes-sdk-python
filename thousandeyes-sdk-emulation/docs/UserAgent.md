@@ -21,7 +21,8 @@ user_agent_instance = UserAgent.from_json(json)
 # print the JSON string representation of the object
 print(user_agent_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 user_agent_dict = user_agent_instance.to_dict()
 # create an instance of UserAgent from a dict
 user_agent_from_dict = UserAgent.from_dict(user_agent_dict)

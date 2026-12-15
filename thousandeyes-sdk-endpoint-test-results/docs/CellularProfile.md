@@ -29,7 +29,8 @@ cellular_profile_instance = CellularProfile.from_json(json)
 # print the JSON string representation of the object
 print(cellular_profile_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 cellular_profile_dict = cellular_profile_instance.to_dict()
 # create an instance of CellularProfile from a dict
 cellular_profile_from_dict = CellularProfile.from_dict(cellular_profile_dict)

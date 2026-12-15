@@ -22,7 +22,8 @@ tcp_connect_instance = TcpConnect.from_json(json)
 # print the JSON string representation of the object
 print(tcp_connect_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 tcp_connect_dict = tcp_connect_instance.to_dict()
 # create an instance of TcpConnect from a dict
 tcp_connect_from_dict = TcpConnect.from_dict(tcp_connect_dict)

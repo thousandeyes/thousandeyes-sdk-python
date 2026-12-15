@@ -20,7 +20,8 @@ shared_with_account_instance = SharedWithAccount.from_json(json)
 # print the JSON string representation of the object
 print(shared_with_account_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 shared_with_account_dict = shared_with_account_instance.to_dict()
 # create an instance of SharedWithAccount from a dict
 shared_with_account_from_dict = SharedWithAccount.from_dict(shared_with_account_dict)

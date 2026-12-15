@@ -19,7 +19,8 @@ name_server_event_grouping_instance = NameServerEventGrouping.from_json(json)
 # print the JSON string representation of the object
 print(name_server_event_grouping_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 name_server_event_grouping_dict = name_server_event_grouping_instance.to_dict()
 # create an instance of NameServerEventGrouping from a dict
 name_server_event_grouping_from_dict = NameServerEventGrouping.from_dict(name_server_event_grouping_dict)

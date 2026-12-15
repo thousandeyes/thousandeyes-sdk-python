@@ -28,7 +28,8 @@ api_alert_list_alert_instance = ApiAlertListAlert.from_json(json)
 # print the JSON string representation of the object
 print(api_alert_list_alert_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_alert_list_alert_dict = api_alert_list_alert_instance.to_dict()
 # create an instance of ApiAlertListAlert from a dict
 api_alert_list_alert_from_dict = ApiAlertListAlert.from_dict(api_alert_list_alert_dict)

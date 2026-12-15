@@ -51,7 +51,8 @@ enterprise_agent_detail_instance = EnterpriseAgentDetail.from_json(json)
 # print the JSON string representation of the object
 print(enterprise_agent_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 enterprise_agent_detail_dict = enterprise_agent_detail_instance.to_dict()
 # create an instance of EnterpriseAgentDetail from a dict
 enterprise_agent_detail_from_dict = EnterpriseAgentDetail.from_dict(enterprise_agent_detail_dict)

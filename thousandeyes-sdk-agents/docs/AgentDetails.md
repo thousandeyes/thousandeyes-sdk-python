@@ -27,7 +27,8 @@ print(type(agent_details_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 agent_details_wrapped = AgentDetails(actual_instance=agent_details_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_details_dict = agent_details_instance.to_dict()
 # create an instance of AgentDetails from a dict
 agent_details_from_dict = AgentDetails.from_dict(agent_details_dict)

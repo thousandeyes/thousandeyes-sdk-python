@@ -22,7 +22,7 @@ from thousandeyes_sdk.tags.models.self_links import SelfLinks
 from thousandeyes_sdk.tags.models.tag import Tag
 from thousandeyes_sdk.tags.models.tag_bulk_create_error import TagBulkCreateError
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class BulkTagResponse(BaseModel):
     """
@@ -55,44 +55,57 @@ class BulkTagResponse(BaseModel):
         """Create an instance of BulkTagResponse from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "errors",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "errors",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
-        if self.tags:
+        if "tags" not in excluded_fields and self.tags:
             for _item in self.tags:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['tags'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in errors (list)
         _items = []
-        if self.errors:
+        if "errors" not in excluded_fields and self.errors:
             for _item in self.errors:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['errors'] = _items
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(include_read_only=include_read_only, mode=mode)
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

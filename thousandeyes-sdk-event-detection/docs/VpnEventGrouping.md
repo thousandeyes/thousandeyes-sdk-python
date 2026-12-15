@@ -20,7 +20,8 @@ vpn_event_grouping_instance = VpnEventGrouping.from_json(json)
 # print the JSON string representation of the object
 print(vpn_event_grouping_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 vpn_event_grouping_dict = vpn_event_grouping_instance.to_dict()
 # create an instance of VpnEventGrouping from a dict
 vpn_event_grouping_from_dict = VpnEventGrouping.from_dict(vpn_event_grouping_dict)

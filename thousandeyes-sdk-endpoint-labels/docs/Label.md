@@ -24,7 +24,8 @@ label_instance = Label.from_json(json)
 # print the JSON string representation of the object
 print(label_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 label_dict = label_instance.to_dict()
 # create an instance of Label from a dict
 label_from_dict = Label.from_dict(label_dict)

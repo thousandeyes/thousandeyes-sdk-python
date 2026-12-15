@@ -152,6 +152,7 @@ docs/WidgetPosition.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/dashboards/__init__.py
+src/thousandeyes_sdk/dashboards/_request_serialization.py
 src/thousandeyes_sdk/dashboards/api/__init__.py
 src/thousandeyes_sdk/dashboards/api/dashboard_snapshots_api.py
 src/thousandeyes_sdk/dashboards/api/dashboards_api.py

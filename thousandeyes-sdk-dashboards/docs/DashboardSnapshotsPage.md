@@ -22,7 +22,8 @@ dashboard_snapshots_page_instance = DashboardSnapshotsPage.from_json(json)
 # print the JSON string representation of the object
 print(dashboard_snapshots_page_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 dashboard_snapshots_page_dict = dashboard_snapshots_page_instance.to_dict()
 # create an instance of DashboardSnapshotsPage from a dict
 dashboard_snapshots_page_from_dict = DashboardSnapshotsPage.from_dict(dashboard_snapshots_page_dict)

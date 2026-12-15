@@ -21,7 +21,8 @@ scalable_widget_instance = ScalableWidget.from_json(json)
 # print the JSON string representation of the object
 print(scalable_widget_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 scalable_widget_dict = scalable_widget_instance.to_dict()
 # create an instance of ScalableWidget from a dict
 scalable_widget_from_dict = ScalableWidget.from_dict(scalable_widget_dict)

@@ -20,7 +20,8 @@ test_dns_server_instance = TestDnsServer.from_json(json)
 # print the JSON string representation of the object
 print(test_dns_server_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 test_dns_server_dict = test_dns_server_instance.to_dict()
 # create an instance of TestDnsServer from a dict
 test_dns_server_from_dict = TestDnsServer.from_dict(test_dns_server_dict)

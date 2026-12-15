@@ -19,6 +19,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/bgp_updates/__init__.py
+src/thousandeyes_sdk/bgp_updates/_request_serialization.py
 src/thousandeyes_sdk/bgp_updates/api/__init__.py
 src/thousandeyes_sdk/bgp_updates/api/bgp_updates_api.py
 src/thousandeyes_sdk/bgp_updates/models/__init__.py

@@ -29,7 +29,8 @@ endpoint_proxy_instance = EndpointProxy.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_proxy_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_proxy_dict = endpoint_proxy_instance.to_dict()
 # create an instance of EndpointProxy from a dict
 endpoint_proxy_from_dict = EndpointProxy.from_dict(endpoint_proxy_dict)

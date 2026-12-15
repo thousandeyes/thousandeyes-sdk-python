@@ -23,7 +23,8 @@ console_logs_result_instance = ConsoleLogsResult.from_json(json)
 # print the JSON string representation of the object
 print(console_logs_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 console_logs_result_dict = console_logs_result_instance.to_dict()
 # create an instance of ConsoleLogsResult from a dict
 console_logs_result_from_dict = ConsoleLogsResult.from_dict(console_logs_result_dict)

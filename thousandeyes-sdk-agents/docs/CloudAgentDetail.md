@@ -35,7 +35,8 @@ cloud_agent_detail_instance = CloudAgentDetail.from_json(json)
 # print the JSON string representation of the object
 print(cloud_agent_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 cloud_agent_detail_dict = cloud_agent_detail_instance.to_dict()
 # create an instance of CloudAgentDetail from a dict
 cloud_agent_detail_from_dict = CloudAgentDetail.from_dict(cloud_agent_detail_dict)

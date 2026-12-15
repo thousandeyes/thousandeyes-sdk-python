@@ -22,7 +22,8 @@ multi_test_id_endpoint_tests_data_search_filter_instance = MultiTestIdEndpointTe
 # print the JSON string representation of the object
 print(multi_test_id_endpoint_tests_data_search_filter_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 multi_test_id_endpoint_tests_data_search_filter_dict = multi_test_id_endpoint_tests_data_search_filter_instance.to_dict()
 # create an instance of MultiTestIdEndpointTestsDataSearchFilter from a dict
 multi_test_id_endpoint_tests_data_search_filter_from_dict = MultiTestIdEndpointTestsDataSearchFilter.from_dict(multi_test_id_endpoint_tests_data_search_filter_dict)

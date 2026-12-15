@@ -47,7 +47,8 @@ http_endpoint_test_result_instance = HttpEndpointTestResult.from_json(json)
 # print the JSON string representation of the object
 print(http_endpoint_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 http_endpoint_test_result_dict = http_endpoint_test_result_instance.to_dict()
 # create an instance of HttpEndpointTestResult from a dict
 http_endpoint_test_result_from_dict = HttpEndpointTestResult.from_dict(http_endpoint_test_result_dict)

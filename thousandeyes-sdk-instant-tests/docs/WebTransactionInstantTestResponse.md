@@ -85,7 +85,8 @@ web_transaction_instant_test_response_instance = WebTransactionInstantTestRespon
 # print the JSON string representation of the object
 print(web_transaction_instant_test_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 web_transaction_instant_test_response_dict = web_transaction_instant_test_response_instance.to_dict()
 # create an instance of WebTransactionInstantTestResponse from a dict
 web_transaction_instant_test_response_from_dict = WebTransactionInstantTestResponse.from_dict(web_transaction_instant_test_response_dict)

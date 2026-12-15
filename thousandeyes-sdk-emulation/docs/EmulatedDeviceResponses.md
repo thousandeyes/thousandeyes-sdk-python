@@ -20,7 +20,8 @@ emulated_device_responses_instance = EmulatedDeviceResponses.from_json(json)
 # print the JSON string representation of the object
 print(emulated_device_responses_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 emulated_device_responses_dict = emulated_device_responses_instance.to_dict()
 # create an instance of EmulatedDeviceResponses from a dict
 emulated_device_responses_from_dict = EmulatedDeviceResponses.from_dict(emulated_device_responses_dict)

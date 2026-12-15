@@ -31,7 +31,8 @@ sip_server_properties_instance = SipServerProperties.from_json(json)
 # print the JSON string representation of the object
 print(sip_server_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 sip_server_properties_dict = sip_server_properties_instance.to_dict()
 # create an instance of SipServerProperties from a dict
 sip_server_properties_from_dict = SipServerProperties.from_dict(sip_server_properties_dict)
