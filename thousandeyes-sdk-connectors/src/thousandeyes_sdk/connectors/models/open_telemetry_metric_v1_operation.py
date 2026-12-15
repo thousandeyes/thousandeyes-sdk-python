@@ -97,10 +97,14 @@ class OpenTelemetryMetricV1Operation(BaseModel):
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "id",
             "last_modified_date",
+            "links",
+            "type",
             "status",
             "last_success",
             "last_failure",
