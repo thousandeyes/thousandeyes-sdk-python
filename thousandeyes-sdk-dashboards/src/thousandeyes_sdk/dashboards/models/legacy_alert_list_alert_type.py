@@ -59,5 +59,5 @@ class LegacyAlertListAlertType(str, Enum):
     @classmethod
     def _missing_(cls, value):
         """Handle unknown values"""
-        return cls.UNKNOWN
+        return cls('unknown')
 

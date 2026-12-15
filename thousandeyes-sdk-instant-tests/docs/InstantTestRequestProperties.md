@@ -21,7 +21,8 @@ instant_test_request_properties_instance = InstantTestRequestProperties.from_jso
 # print the JSON string representation of the object
 print(instant_test_request_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 instant_test_request_properties_dict = instant_test_request_properties_instance.to_dict()
 # create an instance of InstantTestRequestProperties from a dict
 instant_test_request_properties_from_dict = InstantTestRequestProperties.from_dict(instant_test_request_properties_dict)

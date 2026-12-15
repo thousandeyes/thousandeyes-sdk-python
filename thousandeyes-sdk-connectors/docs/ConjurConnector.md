@@ -26,7 +26,8 @@ conjur_connector_instance = ConjurConnector.from_json(json)
 # print the JSON string representation of the object
 print(conjur_connector_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 conjur_connector_dict = conjur_connector_instance.to_dict()
 # create an instance of ConjurConnector from a dict
 conjur_connector_from_dict = ConjurConnector.from_dict(conjur_connector_dict)

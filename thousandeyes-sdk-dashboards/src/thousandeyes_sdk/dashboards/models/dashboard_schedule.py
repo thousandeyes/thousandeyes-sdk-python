@@ -24,7 +24,7 @@ from thousandeyes_sdk.dashboards.models.dashboard_schedule_cron_spec import Dash
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_data_source import DashboardScheduleDataSource
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_timespan import DashboardScheduleTimespan
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class DashboardSchedule(BaseModel):
     """
@@ -65,36 +65,49 @@ class DashboardSchedule(BaseModel):
         """Create an instance of DashboardSchedule from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "next_date",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "next_date",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of cron_spec
-        if self.cron_spec:
-            _dict['cronSpec'] = self.cron_spec.to_dict()
+        if "cron_spec" not in excluded_fields and self.cron_spec:
+            _dict['cronSpec'] = self.cron_spec.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of data_source
-        if self.data_source:
-            _dict['dataSource'] = self.data_source.to_dict()
+        if "data_source" not in excluded_fields and self.data_source:
+            _dict['dataSource'] = self.data_source.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of data_timespan
-        if self.data_timespan:
-            _dict['dataTimespan'] = self.data_timespan.to_dict()
+        if "data_timespan" not in excluded_fields and self.data_timespan:
+            _dict['dataTimespan'] = self.data_timespan.to_dict(include_read_only=include_read_only, mode=mode)
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

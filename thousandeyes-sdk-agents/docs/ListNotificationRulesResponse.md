@@ -20,7 +20,8 @@ list_notification_rules_response_instance = ListNotificationRulesResponse.from_j
 # print the JSON string representation of the object
 print(list_notification_rules_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 list_notification_rules_response_dict = list_notification_rules_response_instance.to_dict()
 # create an instance of ListNotificationRulesResponse from a dict
 list_notification_rules_response_from_dict = ListNotificationRulesResponse.from_dict(list_notification_rules_response_dict)

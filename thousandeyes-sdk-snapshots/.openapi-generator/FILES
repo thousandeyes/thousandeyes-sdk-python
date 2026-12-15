@@ -21,6 +21,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/snapshots/__init__.py
+src/thousandeyes_sdk/snapshots/_request_serialization.py
 src/thousandeyes_sdk/snapshots/api/__init__.py
 src/thousandeyes_sdk/snapshots/api/test_snapshots_api.py
 src/thousandeyes_sdk/snapshots/models/__init__.py

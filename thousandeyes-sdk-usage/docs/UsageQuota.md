@@ -26,7 +26,8 @@ usage_quota_instance = UsageQuota.from_json(json)
 # print the JSON string representation of the object
 print(usage_quota_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 usage_quota_dict = usage_quota_instance.to_dict()
 # create an instance of UsageQuota from a dict
 usage_quota_from_dict = UsageQuota.from_dict(usage_quota_dict)

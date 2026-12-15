@@ -27,7 +27,8 @@ api_dashboard_asw_instance = ApiDashboardAsw.from_json(json)
 # print the JSON string representation of the object
 print(api_dashboard_asw_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_dashboard_asw_dict = api_dashboard_asw_instance.to_dict()
 # create an instance of ApiDashboardAsw from a dict
 api_dashboard_asw_from_dict = ApiDashboardAsw.from_dict(api_dashboard_asw_dict)

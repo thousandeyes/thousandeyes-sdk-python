@@ -23,7 +23,8 @@ path_vis_endpoint_test_results_instance = PathVisEndpointTestResults.from_json(j
 # print the JSON string representation of the object
 print(path_vis_endpoint_test_results_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 path_vis_endpoint_test_results_dict = path_vis_endpoint_test_results_instance.to_dict()
 # create an instance of PathVisEndpointTestResults from a dict
 path_vis_endpoint_test_results_from_dict = PathVisEndpointTestResults.from_dict(path_vis_endpoint_test_results_dict)

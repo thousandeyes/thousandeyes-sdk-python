@@ -20,7 +20,8 @@ roles_instance = Roles.from_json(json)
 # print the JSON string representation of the object
 print(roles_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 roles_dict = roles_instance.to_dict()
 # create an instance of Roles from a dict
 roles_from_dict = Roles.from_dict(roles_dict)

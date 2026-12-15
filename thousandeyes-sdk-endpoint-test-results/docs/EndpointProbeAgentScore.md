@@ -20,7 +20,8 @@ endpoint_probe_agent_score_instance = EndpointProbeAgentScore.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_probe_agent_score_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_probe_agent_score_dict = endpoint_probe_agent_score_instance.to_dict()
 # create an instance of EndpointProbeAgentScore from a dict
 endpoint_probe_agent_score_from_dict = EndpointProbeAgentScore.from_dict(endpoint_probe_agent_score_dict)

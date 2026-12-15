@@ -35,7 +35,7 @@ from thousandeyes_sdk.endpoint_test_results.models.system_metrics import SystemM
 from thousandeyes_sdk.endpoint_test_results.models.tcp_connect import TcpConnect
 from thousandeyes_sdk.endpoint_test_results.models.wireless_onboarding import WirelessOnboarding
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class LocalNetworkTopologyResultBase(BaseModel):
     """
@@ -87,78 +87,91 @@ class LocalNetworkTopologyResultBase(BaseModel):
         """Create an instance of LocalNetworkTopologyResultBase from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "agent_id",
-            "var_date",
-            "network_topology_id",
-            "round_id",
-            "target",
-            "target_port",
-            "is_icmp_blocked",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "agent_id",
+                "var_date",
+                "network_topology_id",
+                "round_id",
+                "target",
+                "target_port",
+                "is_icmp_blocked",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of dns_server_test
-        if self.dns_server_test:
-            _dict['dnsServerTest'] = self.dns_server_test.to_dict()
+        if "dns_server_test" not in excluded_fields and self.dns_server_test:
+            _dict['dnsServerTest'] = self.dns_server_test.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of icmp_ping
-        if self.icmp_ping:
-            _dict['icmpPing'] = self.icmp_ping.to_dict()
+        if "icmp_ping" not in excluded_fields and self.icmp_ping:
+            _dict['icmpPing'] = self.icmp_ping.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of tcp_connect
-        if self.tcp_connect:
-            _dict['tcpConnect'] = self.tcp_connect.to_dict()
+        if "tcp_connect" not in excluded_fields and self.tcp_connect:
+            _dict['tcpConnect'] = self.tcp_connect.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of system_metrics
-        if self.system_metrics:
-            _dict['systemMetrics'] = self.system_metrics.to_dict()
+        if "system_metrics" not in excluded_fields and self.system_metrics:
+            _dict['systemMetrics'] = self.system_metrics.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of system_metric_details
-        if self.system_metric_details:
-            _dict['systemMetricDetails'] = self.system_metric_details.to_dict()
+        if "system_metric_details" not in excluded_fields and self.system_metric_details:
+            _dict['systemMetricDetails'] = self.system_metric_details.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of vpn_score
-        if self.vpn_score:
-            _dict['vpnScore'] = self.vpn_score.to_dict()
+        if "vpn_score" not in excluded_fields and self.vpn_score:
+            _dict['vpnScore'] = self.vpn_score.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of gateway_score
-        if self.gateway_score:
-            _dict['gatewayScore'] = self.gateway_score.to_dict()
+        if "gateway_score" not in excluded_fields and self.gateway_score:
+            _dict['gatewayScore'] = self.gateway_score.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of proxy_score
-        if self.proxy_score:
-            _dict['proxyScore'] = self.proxy_score.to_dict()
+        if "proxy_score" not in excluded_fields and self.proxy_score:
+            _dict['proxyScore'] = self.proxy_score.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of connection_score
-        if self.connection_score:
-            _dict['connectionScore'] = self.connection_score.to_dict()
+        if "connection_score" not in excluded_fields and self.connection_score:
+            _dict['connectionScore'] = self.connection_score.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of wireless_onboarding
-        if self.wireless_onboarding:
-            _dict['wirelessOnboarding'] = self.wireless_onboarding.to_dict()
+        if "wireless_onboarding" not in excluded_fields and self.wireless_onboarding:
+            _dict['wirelessOnboarding'] = self.wireless_onboarding.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of agent_score
-        if self.agent_score:
-            _dict['agentScore'] = self.agent_score.to_dict()
+        if "agent_score" not in excluded_fields and self.agent_score:
+            _dict['agentScore'] = self.agent_score.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of battery_metrics
-        if self.battery_metrics:
-            _dict['batteryMetrics'] = self.battery_metrics.to_dict()
+        if "battery_metrics" not in excluded_fields and self.battery_metrics:
+            _dict['batteryMetrics'] = self.battery_metrics.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of cellular_profile
-        if self.cellular_profile:
-            _dict['cellularProfile'] = self.cellular_profile.to_dict()
+        if "cellular_profile" not in excluded_fields and self.cellular_profile:
+            _dict['cellularProfile'] = self.cellular_profile.to_dict(include_read_only=include_read_only, mode=mode)
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

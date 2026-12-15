@@ -27,7 +27,8 @@ print(type(dashboard_schedule_cron_spec_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 dashboard_schedule_cron_spec_wrapped = DashboardScheduleCronSpec(actual_instance=dashboard_schedule_cron_spec_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 dashboard_schedule_cron_spec_dict = dashboard_schedule_cron_spec_instance.to_dict()
 # create an instance of DashboardScheduleCronSpec from a dict
 dashboard_schedule_cron_spec_from_dict = DashboardScheduleCronSpec.from_dict(dashboard_schedule_cron_spec_dict)

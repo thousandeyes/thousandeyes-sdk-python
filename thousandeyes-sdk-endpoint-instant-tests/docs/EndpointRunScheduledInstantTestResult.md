@@ -19,7 +19,8 @@ endpoint_run_scheduled_instant_test_result_instance = EndpointRunScheduledInstan
 # print the JSON string representation of the object
 print(endpoint_run_scheduled_instant_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_run_scheduled_instant_test_result_dict = endpoint_run_scheduled_instant_test_result_instance.to_dict()
 # create an instance of EndpointRunScheduledInstantTestResult from a dict
 endpoint_run_scheduled_instant_test_result_from_dict = EndpointRunScheduledInstantTestResult.from_dict(endpoint_run_scheduled_instant_test_result_dict)

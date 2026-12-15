@@ -19,7 +19,8 @@ organizations_quotas_assign_instance = OrganizationsQuotasAssign.from_json(json)
 # print the JSON string representation of the object
 print(organizations_quotas_assign_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 organizations_quotas_assign_dict = organizations_quotas_assign_instance.to_dict()
 # create an instance of OrganizationsQuotasAssign from a dict
 organizations_quotas_assign_from_dict = OrganizationsQuotasAssign.from_dict(organizations_quotas_assign_dict)

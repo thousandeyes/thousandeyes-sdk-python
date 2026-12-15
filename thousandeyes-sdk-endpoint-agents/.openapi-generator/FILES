@@ -83,6 +83,7 @@ docs/WirelessProfile.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/endpoint_agents/__init__.py
+src/thousandeyes_sdk/endpoint_agents/_request_serialization.py
 src/thousandeyes_sdk/endpoint_agents/api/__init__.py
 src/thousandeyes_sdk/endpoint_agents/api/endpoint_agent_log_items_api.py
 src/thousandeyes_sdk/endpoint_agents/api/endpoint_agents_api.py

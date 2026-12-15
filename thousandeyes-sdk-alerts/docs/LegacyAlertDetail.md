@@ -20,7 +20,8 @@ legacy_alert_detail_instance = LegacyAlertDetail.from_json(json)
 # print the JSON string representation of the object
 print(legacy_alert_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 legacy_alert_detail_dict = legacy_alert_detail_instance.to_dict()
 # create an instance of LegacyAlertDetail from a dict
 legacy_alert_detail_from_dict = LegacyAlertDetail.from_dict(legacy_alert_detail_dict)

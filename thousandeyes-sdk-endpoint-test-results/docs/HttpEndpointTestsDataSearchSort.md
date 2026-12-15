@@ -20,7 +20,8 @@ http_endpoint_tests_data_search_sort_instance = HttpEndpointTestsDataSearchSort.
 # print the JSON string representation of the object
 print(http_endpoint_tests_data_search_sort_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 http_endpoint_tests_data_search_sort_dict = http_endpoint_tests_data_search_sort_instance.to_dict()
 # create an instance of HttpEndpointTestsDataSearchSort from a dict
 http_endpoint_tests_data_search_sort_from_dict = HttpEndpointTestsDataSearchSort.from_dict(http_endpoint_tests_data_search_sort_dict)

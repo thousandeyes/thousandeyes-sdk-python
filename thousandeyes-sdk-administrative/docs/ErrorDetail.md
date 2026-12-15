@@ -20,7 +20,8 @@ error_detail_instance = ErrorDetail.from_json(json)
 # print the JSON string representation of the object
 print(error_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 error_detail_dict = error_detail_instance.to_dict()
 # create an instance of ErrorDetail from a dict
 error_detail_from_dict = ErrorDetail.from_dict(error_detail_dict)

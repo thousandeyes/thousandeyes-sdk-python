@@ -22,7 +22,8 @@ end_repeat_instance = EndRepeat.from_json(json)
 # print the JSON string representation of the object
 print(end_repeat_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 end_repeat_dict = end_repeat_instance.to_dict()
 # create an instance of EndRepeat from a dict
 end_repeat_from_dict = EndRepeat.from_dict(end_repeat_dict)

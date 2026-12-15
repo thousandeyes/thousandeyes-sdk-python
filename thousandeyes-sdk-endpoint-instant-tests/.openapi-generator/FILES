@@ -37,6 +37,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/endpoint_instant_tests/__init__.py
+src/thousandeyes_sdk/endpoint_instant_tests/_request_serialization.py
 src/thousandeyes_sdk/endpoint_instant_tests/api/__init__.py
 src/thousandeyes_sdk/endpoint_instant_tests/api/agent_to_server_endpoint_instant_scheduled_tests_api.py
 src/thousandeyes_sdk/endpoint_instant_tests/api/http_server_endpoint_instant_scheduled_tests_api.py

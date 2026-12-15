@@ -21,7 +21,8 @@ from thousandeyes_sdk.endpoint_test_results.models.endpoint_agent_tags_selector_
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_all_agents_selector_config import EndpointAllAgentsSelectorConfig
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_specific_agents_selector_config import EndpointSpecificAgentsSelectorConfig
 from pydantic import StrictStr, Field, model_serializer
-from typing import Union, List, Set, Optional, Dict
+from pydantic_core import to_jsonable_python
+from typing import Union, Any, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 ENDPOINTAGENTSELECTORCONFIG_ONE_OF_SCHEMAS = ["EndpointAgentLabelsSelectorConfig", "EndpointAgentTagsSelectorConfig", "EndpointAllAgentsSelectorConfig", "EndpointSpecificAgentsSelectorConfig"]
@@ -151,18 +152,31 @@ class EndpointAgentSelectorConfig(BaseModel):
         if hasattr(self.actual_instance, "to_json") and callable(self.actual_instance.to_json):
             return self.actual_instance.to_json()
         else:
-            return json.dumps(self.actual_instance)
+            return json.dumps(to_jsonable_python(self.actual_instance))
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], EndpointAgentLabelsSelectorConfig, EndpointAgentTagsSelectorConfig, EndpointAllAgentsSelectorConfig, EndpointSpecificAgentsSelectorConfig]]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Optional[Union[Dict[str, Any], EndpointAgentLabelsSelectorConfig, EndpointAgentTagsSelectorConfig, EndpointAllAgentsSelectorConfig, EndpointSpecificAgentsSelectorConfig]]:
         """Returns the dict representation of the actual instance"""
-        if self.actual_instance is None:
-            return None
+        return self._to_dict_value(self.actual_instance, include_read_only, mode)
 
-        if hasattr(self.actual_instance, "to_dict") and callable(self.actual_instance.to_dict):
-            return self.actual_instance.to_dict()
-        else:
-            # primitive type
-            return self.actual_instance
+    @classmethod
+    def _to_dict_value(cls, value: Any, include_read_only: bool, mode: Literal["python", "json"]) -> Any:
+        """Convert union members using the same options as the enclosing model."""
+        if hasattr(value, "to_dict") and callable(value.to_dict):
+            return value.to_dict(include_read_only=include_read_only, mode=mode)
+        if isinstance(value, list):
+            return [cls._to_dict_value(item, include_read_only, mode) for item in value]
+        if isinstance(value, tuple):
+            items = [cls._to_dict_value(item, include_read_only, mode) for item in value]
+            return items if mode == "json" else tuple(items)
+        if isinstance(value, dict):
+            return {key: cls._to_dict_value(item, include_read_only, mode) for key, item in value.items()}
+        return to_jsonable_python(value) if mode == "json" else value
+
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     def to_str(self) -> str:
         """Returns the string representation of the actual instance"""

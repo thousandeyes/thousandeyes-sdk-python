@@ -23,7 +23,8 @@ local_problem_instance = LocalProblem.from_json(json)
 # print the JSON string representation of the object
 print(local_problem_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 local_problem_dict = local_problem_instance.to_dict()
 # create an instance of LocalProblem from a dict
 local_problem_from_dict = LocalProblem.from_dict(local_problem_dict)

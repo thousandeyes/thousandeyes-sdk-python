@@ -20,7 +20,8 @@ api_widget_filter_api_test_table_filter_key_instance = ApiWidgetFilterApiTestTab
 # print the JSON string representation of the object
 print(api_widget_filter_api_test_table_filter_key_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_widget_filter_api_test_table_filter_key_dict = api_widget_filter_api_test_table_filter_key_instance.to_dict()
 # create an instance of ApiWidgetFilterApiTestTableFilterKey from a dict
 api_widget_filter_api_test_table_filter_key_from_dict = ApiWidgetFilterApiTestTableFilterKey.from_dict(api_widget_filter_api_test_table_filter_key_dict)

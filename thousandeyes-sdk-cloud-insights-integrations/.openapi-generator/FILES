@@ -29,6 +29,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/cloud_insights_integrations/__init__.py
+src/thousandeyes_sdk/cloud_insights_integrations/_request_serialization.py
 src/thousandeyes_sdk/cloud_insights_integrations/api/__init__.py
 src/thousandeyes_sdk/cloud_insights_integrations/api/cloud_insights_integration_policy_settings_api.py
 src/thousandeyes_sdk/cloud_insights_integrations/api/cloud_insights_integrations_api.py

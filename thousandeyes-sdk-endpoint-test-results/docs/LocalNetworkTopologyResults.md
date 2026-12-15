@@ -22,7 +22,8 @@ local_network_topology_results_instance = LocalNetworkTopologyResults.from_json(
 # print the JSON string representation of the object
 print(local_network_topology_results_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 local_network_topology_results_dict = local_network_topology_results_instance.to_dict()
 # create an instance of LocalNetworkTopologyResults from a dict
 local_network_topology_results_from_dict = LocalNetworkTopologyResults.from_dict(local_network_topology_results_dict)

@@ -21,7 +21,8 @@ basic_authentication_instance = BasicAuthentication.from_json(json)
 # print the JSON string representation of the object
 print(basic_authentication_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 basic_authentication_dict = basic_authentication_instance.to_dict()
 # create an instance of BasicAuthentication from a dict
 basic_authentication_from_dict = BasicAuthentication.from_dict(basic_authentication_dict)

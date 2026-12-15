@@ -21,7 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from thousandeyes_sdk.endpoint_agents.models.endpoint_wifi_log_item_type import EndpointWifiLogItemType
 from thousandeyes_sdk.endpoint_agents.models.endpoint_wireless_connection_failure import EndpointWirelessConnectionFailure
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class EndpointWifiLogItem(BaseModel):
     """
@@ -60,82 +60,127 @@ class EndpointWifiLogItem(BaseModel):
         """Create an instance of EndpointWifiLogItem from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "ssid",
-            "bssid",
-            "bssid_from",
-            "channel",
-            "channel_from",
-            "physical_mode",
-            "physical_mode_from",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "ssid",
+                "bssid",
+                "bssid_from",
+                "channel",
+                "channel_from",
+                "physical_mode",
+                "physical_mode_from",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of failure
-        if self.failure:
-            _dict['failure'] = self.failure.to_dict()
+        if "failure" not in excluded_fields and self.failure:
+            _dict['failure'] = self.failure.to_dict(include_read_only=include_read_only, mode=mode)
         # set to None if ssid (nullable) is None
         # and model_fields_set contains the field
-        if self.ssid is None and "ssid" in self.model_fields_set:
+        if (
+            "ssid" not in excluded_fields
+            and self.ssid is None
+            and "ssid" in self.model_fields_set
+        ):
             _dict['ssid'] = None
 
         # set to None if bssid (nullable) is None
         # and model_fields_set contains the field
-        if self.bssid is None and "bssid" in self.model_fields_set:
+        if (
+            "bssid" not in excluded_fields
+            and self.bssid is None
+            and "bssid" in self.model_fields_set
+        ):
             _dict['bssid'] = None
 
         # set to None if bssid_from (nullable) is None
         # and model_fields_set contains the field
-        if self.bssid_from is None and "bssid_from" in self.model_fields_set:
+        if (
+            "bssid_from" not in excluded_fields
+            and self.bssid_from is None
+            and "bssid_from" in self.model_fields_set
+        ):
             _dict['bssidFrom'] = None
 
         # set to None if channel (nullable) is None
         # and model_fields_set contains the field
-        if self.channel is None and "channel" in self.model_fields_set:
+        if (
+            "channel" not in excluded_fields
+            and self.channel is None
+            and "channel" in self.model_fields_set
+        ):
             _dict['channel'] = None
 
         # set to None if channel_from (nullable) is None
         # and model_fields_set contains the field
-        if self.channel_from is None and "channel_from" in self.model_fields_set:
+        if (
+            "channel_from" not in excluded_fields
+            and self.channel_from is None
+            and "channel_from" in self.model_fields_set
+        ):
             _dict['channelFrom'] = None
 
         # set to None if physical_mode (nullable) is None
         # and model_fields_set contains the field
-        if self.physical_mode is None and "physical_mode" in self.model_fields_set:
+        if (
+            "physical_mode" not in excluded_fields
+            and self.physical_mode is None
+            and "physical_mode" in self.model_fields_set
+        ):
             _dict['physicalMode'] = None
 
         # set to None if physical_mode_from (nullable) is None
         # and model_fields_set contains the field
-        if self.physical_mode_from is None and "physical_mode_from" in self.model_fields_set:
+        if (
+            "physical_mode_from" not in excluded_fields
+            and self.physical_mode_from is None
+            and "physical_mode_from" in self.model_fields_set
+        ):
             _dict['physicalModeFrom'] = None
 
         # set to None if failure (nullable) is None
         # and model_fields_set contains the field
-        if self.failure is None and "failure" in self.model_fields_set:
+        if (
+            "failure" not in excluded_fields
+            and self.failure is None
+            and "failure" in self.model_fields_set
+        ):
             _dict['failure'] = None
 
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

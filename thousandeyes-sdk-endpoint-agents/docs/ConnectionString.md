@@ -20,7 +20,8 @@ connection_string_instance = ConnectionString.from_json(json)
 # print the JSON string representation of the object
 print(connection_string_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 connection_string_dict = connection_string_instance.to_dict()
 # create an instance of ConnectionString from a dict
 connection_string_from_dict = ConnectionString.from_dict(connection_string_dict)

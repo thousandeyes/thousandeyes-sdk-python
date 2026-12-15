@@ -23,7 +23,8 @@ dashboard_schedule_custom_cron_spec_instance = DashboardScheduleCustomCronSpec.f
 # print the JSON string representation of the object
 print(dashboard_schedule_custom_cron_spec_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 dashboard_schedule_custom_cron_spec_dict = dashboard_schedule_custom_cron_spec_instance.to_dict()
 # create an instance of DashboardScheduleCustomCronSpec from a dict
 dashboard_schedule_custom_cron_spec_from_dict = DashboardScheduleCustomCronSpec.from_dict(dashboard_schedule_custom_cron_spec_dict)

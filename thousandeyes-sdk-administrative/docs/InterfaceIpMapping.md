@@ -20,7 +20,8 @@ interface_ip_mapping_instance = InterfaceIpMapping.from_json(json)
 # print the JSON string representation of the object
 print(interface_ip_mapping_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 interface_ip_mapping_dict = interface_ip_mapping_instance.to_dict()
 # create an instance of InterfaceIpMapping from a dict
 interface_ip_mapping_from_dict = InterfaceIpMapping.from_dict(interface_ip_mapping_dict)

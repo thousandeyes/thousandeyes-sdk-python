@@ -34,7 +34,8 @@ target_event_detail_instance = TargetEventDetail.from_json(json)
 # print the JSON string representation of the object
 print(target_event_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 target_event_detail_dict = target_event_detail_instance.to_dict()
 # create an instance of TargetEventDetail from a dict
 target_event_detail_from_dict = TargetEventDetail.from_dict(target_event_detail_dict)

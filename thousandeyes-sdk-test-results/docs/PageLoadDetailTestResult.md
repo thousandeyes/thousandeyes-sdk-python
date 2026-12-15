@@ -31,7 +31,8 @@ page_load_detail_test_result_instance = PageLoadDetailTestResult.from_json(json)
 # print the JSON string representation of the object
 print(page_load_detail_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 page_load_detail_test_result_dict = page_load_detail_test_result_instance.to_dict()
 # create an instance of PageLoadDetailTestResult from a dict
 page_load_detail_test_result_from_dict = PageLoadDetailTestResult.from_dict(page_load_detail_test_result_dict)

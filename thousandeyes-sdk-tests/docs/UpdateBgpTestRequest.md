@@ -38,7 +38,8 @@ update_bgp_test_request_instance = UpdateBgpTestRequest.from_json(json)
 # print the JSON string representation of the object
 print(update_bgp_test_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 update_bgp_test_request_dict = update_bgp_test_request_instance.to_dict()
 # create an instance of UpdateBgpTestRequest from a dict
 update_bgp_test_request_from_dict = UpdateBgpTestRequest.from_dict(update_bgp_test_request_dict)

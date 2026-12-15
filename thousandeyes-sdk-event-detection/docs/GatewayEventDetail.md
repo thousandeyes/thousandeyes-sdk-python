@@ -34,7 +34,8 @@ gateway_event_detail_instance = GatewayEventDetail.from_json(json)
 # print the JSON string representation of the object
 print(gateway_event_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 gateway_event_detail_dict = gateway_event_detail_instance.to_dict()
 # create an instance of GatewayEventDetail from a dict
 gateway_event_detail_from_dict = GatewayEventDetail.from_dict(gateway_event_detail_dict)

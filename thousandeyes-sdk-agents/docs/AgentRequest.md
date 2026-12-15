@@ -26,7 +26,8 @@ agent_request_instance = AgentRequest.from_json(json)
 # print the JSON string representation of the object
 print(agent_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_request_dict = agent_request_instance.to_dict()
 # create an instance of AgentRequest from a dict
 agent_request_from_dict = AgentRequest.from_dict(agent_request_dict)

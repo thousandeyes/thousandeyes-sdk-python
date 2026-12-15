@@ -28,7 +28,8 @@ endpoint_dynamic_test_update_instance = EndpointDynamicTestUpdate.from_json(json
 # print the JSON string representation of the object
 print(endpoint_dynamic_test_update_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_dynamic_test_update_dict = endpoint_dynamic_test_update_instance.to_dict()
 # create an instance of EndpointDynamicTestUpdate from a dict
 endpoint_dynamic_test_update_from_dict = EndpointDynamicTestUpdate.from_dict(endpoint_dynamic_test_update_dict)

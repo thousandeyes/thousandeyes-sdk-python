@@ -102,6 +102,7 @@ docs/WebTransactionsTestResultsApi.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/test_results/__init__.py
+src/thousandeyes_sdk/test_results/_request_serialization.py
 src/thousandeyes_sdk/test_results/api/__init__.py
 src/thousandeyes_sdk/test_results/api/api_test_results_api.py
 src/thousandeyes_sdk/test_results/api/dns_server_test_results_api.py

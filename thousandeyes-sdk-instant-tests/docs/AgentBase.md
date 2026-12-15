@@ -21,7 +21,8 @@ agent_base_instance = AgentBase.from_json(json)
 # print the JSON string representation of the object
 print(agent_base_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_base_dict = agent_base_instance.to_dict()
 # create an instance of AgentBase from a dict
 agent_base_from_dict = AgentBase.from_dict(agent_base_dict)

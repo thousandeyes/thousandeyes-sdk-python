@@ -20,7 +20,8 @@ role_request_body_instance = RoleRequestBody.from_json(json)
 # print the JSON string representation of the object
 print(role_request_body_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 role_request_body_dict = role_request_body_instance.to_dict()
 # create an instance of RoleRequestBody from a dict
 role_request_body_from_dict = RoleRequestBody.from_dict(role_request_body_dict)

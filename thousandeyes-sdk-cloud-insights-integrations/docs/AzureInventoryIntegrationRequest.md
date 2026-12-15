@@ -22,7 +22,8 @@ azure_inventory_integration_request_instance = AzureInventoryIntegrationRequest.
 # print the JSON string representation of the object
 print(azure_inventory_integration_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 azure_inventory_integration_request_dict = azure_inventory_integration_request_instance.to_dict()
 # create an instance of AzureInventoryIntegrationRequest from a dict
 azure_inventory_integration_request_from_dict = AzureInventoryIntegrationRequest.from_dict(azure_inventory_integration_request_dict)

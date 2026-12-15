@@ -22,7 +22,8 @@ vpn_profile_instance = VpnProfile.from_json(json)
 # print the JSON string representation of the object
 print(vpn_profile_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 vpn_profile_dict = vpn_profile_instance.to_dict()
 # create an instance of VpnProfile from a dict
 vpn_profile_from_dict = VpnProfile.from_dict(vpn_profile_dict)

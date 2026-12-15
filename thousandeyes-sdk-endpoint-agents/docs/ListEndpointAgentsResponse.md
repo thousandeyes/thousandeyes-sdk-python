@@ -21,7 +21,8 @@ list_endpoint_agents_response_instance = ListEndpointAgentsResponse.from_json(js
 # print the JSON string representation of the object
 print(list_endpoint_agents_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 list_endpoint_agents_response_dict = list_endpoint_agents_response_instance.to_dict()
 # create an instance of ListEndpointAgentsResponse from a dict
 list_endpoint_agents_response_from_dict = ListEndpointAgentsResponse.from_dict(list_endpoint_agents_response_dict)

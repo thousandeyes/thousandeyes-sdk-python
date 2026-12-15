@@ -77,6 +77,7 @@ docs/WebhookIntegrationType.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/alerts/__init__.py
+src/thousandeyes_sdk/alerts/_request_serialization.py
 src/thousandeyes_sdk/alerts/api/__init__.py
 src/thousandeyes_sdk/alerts/api/alert_rules_api.py
 src/thousandeyes_sdk/alerts/api/alert_suppression_windows_api.py

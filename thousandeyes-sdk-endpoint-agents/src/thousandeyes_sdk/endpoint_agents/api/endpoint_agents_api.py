@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.endpoint_agents.models
+from thousandeyes_sdk.endpoint_agents._request_serialization import serialize_request_value
 
 from pydantic import Field, StrictBool, StrictInt, StrictStr
 from typing import List, Optional
@@ -35,6 +36,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 from thousandeyes_sdk.core.pagination_iterable import PaginationIterable
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class EndpointAgentsApi:
@@ -297,7 +300,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -309,7 +312,7 @@ class EndpointAgentsApi:
         # process the form parameters
         # process the body parameter
         if endpoint_agent_bulk_restore_request is not None:
-            _body_params = endpoint_agent_bulk_restore_request
+            _body_params = serialize_request_value(endpoint_agent_bulk_restore_request)
 
 
         # set the HTTP header `Accept`
@@ -615,7 +618,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if agent_id is not None:
@@ -909,7 +912,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if agent_id is not None:
@@ -1200,7 +1203,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if agent_id is not None:
@@ -1614,7 +1617,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1642,7 +1645,7 @@ class EndpointAgentsApi:
         # process the form parameters
         # process the body parameter
         if agent_search_request is not None:
-            _body_params = agent_search_request
+            _body_params = serialize_request_value(agent_search_request)
 
 
         # set the HTTP header `Accept`
@@ -1961,7 +1964,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if agent_id is not None:
@@ -2428,7 +2431,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -2730,7 +2733,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -3046,7 +3049,7 @@ class EndpointAgentsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if agent_id is not None:
@@ -3064,7 +3067,7 @@ class EndpointAgentsApi:
         # process the form parameters
         # process the body parameter
         if endpoint_agent_update is not None:
-            _body_params = endpoint_agent_update
+            _body_params = serialize_request_value(endpoint_agent_update)
 
 
         # set the HTTP header `Accept`

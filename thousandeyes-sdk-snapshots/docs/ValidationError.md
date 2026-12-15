@@ -24,7 +24,8 @@ validation_error_instance = ValidationError.from_json(json)
 # print the JSON string representation of the object
 print(validation_error_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 validation_error_dict = validation_error_instance.to_dict()
 # create an instance of ValidationError from a dict
 validation_error_from_dict = ValidationError.from_dict(validation_error_dict)

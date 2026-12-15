@@ -72,7 +72,8 @@ http_server_instant_test_instance = HttpServerInstantTest.from_json(json)
 # print the JSON string representation of the object
 print(http_server_instant_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 http_server_instant_test_dict = http_server_instant_test_instance.to_dict()
 # create an instance of HttpServerInstantTest from a dict
 http_server_instant_test_from_dict = HttpServerInstantTest.from_dict(http_server_instant_test_dict)

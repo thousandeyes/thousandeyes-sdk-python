@@ -21,7 +21,8 @@ unit_allocation_summary_instance = UnitAllocationSummary.from_json(json)
 # print the JSON string representation of the object
 print(unit_allocation_summary_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 unit_allocation_summary_dict = unit_allocation_summary_instance.to_dict()
 # create an instance of UnitAllocationSummary from a dict
 unit_allocation_summary_from_dict = UnitAllocationSummary.from_dict(unit_allocation_summary_dict)

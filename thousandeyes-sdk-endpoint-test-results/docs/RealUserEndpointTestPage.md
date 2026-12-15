@@ -24,7 +24,8 @@ real_user_endpoint_test_page_instance = RealUserEndpointTestPage.from_json(json)
 # print the JSON string representation of the object
 print(real_user_endpoint_test_page_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 real_user_endpoint_test_page_dict = real_user_endpoint_test_page_instance.to_dict()
 # create an instance of RealUserEndpointTestPage from a dict
 real_user_endpoint_test_page_from_dict = RealUserEndpointTestPage.from_dict(real_user_endpoint_test_page_dict)

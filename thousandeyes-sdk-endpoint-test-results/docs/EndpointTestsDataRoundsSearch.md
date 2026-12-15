@@ -21,7 +21,8 @@ endpoint_tests_data_rounds_search_instance = EndpointTestsDataRoundsSearch.from_
 # print the JSON string representation of the object
 print(endpoint_tests_data_rounds_search_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_tests_data_rounds_search_dict = endpoint_tests_data_rounds_search_instance.to_dict()
 # create an instance of EndpointTestsDataRoundsSearch from a dict
 endpoint_tests_data_rounds_search_from_dict = EndpointTestsDataRoundsSearch.from_dict(endpoint_tests_data_rounds_search_dict)

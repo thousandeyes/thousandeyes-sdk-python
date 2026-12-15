@@ -21,6 +21,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/endpoint_labels/__init__.py
+src/thousandeyes_sdk/endpoint_labels/_request_serialization.py
 src/thousandeyes_sdk/endpoint_labels/api/__init__.py
 src/thousandeyes_sdk/endpoint_labels/api/endpoint_agent_labels_api.py
 src/thousandeyes_sdk/endpoint_labels/models/__init__.py

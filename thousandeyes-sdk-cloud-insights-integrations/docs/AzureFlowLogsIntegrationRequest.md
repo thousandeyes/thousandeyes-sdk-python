@@ -23,7 +23,8 @@ azure_flow_logs_integration_request_instance = AzureFlowLogsIntegrationRequest.f
 # print the JSON string representation of the object
 print(azure_flow_logs_integration_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 azure_flow_logs_integration_request_dict = azure_flow_logs_integration_request_instance.to_dict()
 # create an instance of AzureFlowLogsIntegrationRequest from a dict
 azure_flow_logs_integration_request_from_dict = AzureFlowLogsIntegrationRequest.from_dict(azure_flow_logs_integration_request_dict)

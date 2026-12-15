@@ -23,7 +23,8 @@ dynamic_base_endpoint_test_result_instance = DynamicBaseEndpointTestResult.from_
 # print the JSON string representation of the object
 print(dynamic_base_endpoint_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 dynamic_base_endpoint_test_result_dict = dynamic_base_endpoint_test_result_instance.to_dict()
 # create an instance of DynamicBaseEndpointTestResult from a dict
 dynamic_base_endpoint_test_result_from_dict = DynamicBaseEndpointTestResult.from_dict(dynamic_base_endpoint_test_result_dict)

@@ -22,7 +22,8 @@ audit_user_events_instance = AuditUserEvents.from_json(json)
 # print the JSON string representation of the object
 print(audit_user_events_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 audit_user_events_dict = audit_user_events_instance.to_dict()
 # create an instance of AuditUserEvents from a dict
 audit_user_events_from_dict = AuditUserEvents.from_dict(audit_user_events_dict)

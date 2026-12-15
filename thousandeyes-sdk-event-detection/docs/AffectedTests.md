@@ -21,7 +21,8 @@ affected_tests_instance = AffectedTests.from_json(json)
 # print the JSON string representation of the object
 print(affected_tests_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 affected_tests_dict = affected_tests_instance.to_dict()
 # create an instance of AffectedTests from a dict
 affected_tests_from_dict = AffectedTests.from_dict(affected_tests_dict)

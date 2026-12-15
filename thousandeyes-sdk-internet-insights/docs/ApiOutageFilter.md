@@ -26,7 +26,8 @@ api_outage_filter_instance = ApiOutageFilter.from_json(json)
 # print the JSON string representation of the object
 print(api_outage_filter_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_outage_filter_dict = api_outage_filter_instance.to_dict()
 # create an instance of ApiOutageFilter from a dict
 api_outage_filter_from_dict = ApiOutageFilter.from_dict(api_outage_filter_dict)

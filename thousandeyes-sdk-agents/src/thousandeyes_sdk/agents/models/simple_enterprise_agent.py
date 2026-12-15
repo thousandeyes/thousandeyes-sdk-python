@@ -29,7 +29,7 @@ from thousandeyes_sdk.agents.models.interface_ip_mapping import InterfaceIpMappi
 from thousandeyes_sdk.agents.models.simple_agent_all_of_network_provider_info import SimpleAgentAllOfNetworkProviderInfo
 from thousandeyes_sdk.agents.models.simple_test import SimpleTest
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class SimpleEnterpriseAgent(BaseModel):
     """
@@ -87,100 +87,113 @@ class SimpleEnterpriseAgent(BaseModel):
         """Create an instance of SimpleEnterpriseAgent from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "ip_addresses",
-            "public_ip_addresses",
-            "network",
-            "agent_id",
-            "location",
-            "country_id",
-            "verify_ssl_certificates",
-            "prefix",
-            "test_ids",
-            "cluster_members",
-            "utilization",
-            "error_details",
-            "hostname",
-            "last_seen",
-            "created_date",
-            "serial_number",
-            "interface_ip_mapping",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "ip_addresses",
+                "public_ip_addresses",
+                "network",
+                "agent_id",
+                "location",
+                "country_id",
+                "verify_ssl_certificates",
+                "prefix",
+                "test_ids",
+                "cluster_members",
+                "utilization",
+                "error_details",
+                "hostname",
+                "last_seen",
+                "created_date",
+                "serial_number",
+                "interface_ip_mapping",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of coordinates
-        if self.coordinates:
-            _dict['coordinates'] = self.coordinates.to_dict()
+        if "coordinates" not in excluded_fields and self.coordinates:
+            _dict['coordinates'] = self.coordinates.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of network_provider_info
-        if self.network_provider_info:
-            _dict['networkProviderInfo'] = self.network_provider_info.to_dict()
+        if "network_provider_info" not in excluded_fields and self.network_provider_info:
+            _dict['networkProviderInfo'] = self.network_provider_info.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of each item in tests (list)
         _items = []
-        if self.tests:
+        if "tests" not in excluded_fields and self.tests:
             for _item in self.tests:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['tests'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in cluster_members (list)
         _items = []
-        if self.cluster_members:
+        if "cluster_members" not in excluded_fields and self.cluster_members:
             for _item in self.cluster_members:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['clusterMembers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in account_groups (list)
         _items = []
-        if self.account_groups:
+        if "account_groups" not in excluded_fields and self.account_groups:
             for _item in self.account_groups:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['accountGroups'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in error_details (list)
         _items = []
-        if self.error_details:
+        if "error_details" not in excluded_fields and self.error_details:
             for _item in self.error_details:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['errorDetails'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in interface_ip_mapping (list)
         _items = []
-        if self.interface_ip_mapping:
+        if "interface_ip_mapping" not in excluded_fields and self.interface_ip_mapping:
             for _item in self.interface_ip_mapping:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['interfaceIpMapping'] = _items
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.tests.models
+from thousandeyes_sdk.tests._request_serialization import serialize_request_value
 
 from pydantic import Field, StrictStr
 from typing import Optional
@@ -28,6 +29,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class PathVisualizationInterfaceGroupsApi:
@@ -296,7 +299,7 @@ class PathVisualizationInterfaceGroupsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -308,7 +311,7 @@ class PathVisualizationInterfaceGroupsApi:
         # process the form parameters
         # process the body parameter
         if interface_group is not None:
-            _body_params = interface_group
+            _body_params = serialize_request_value(interface_group)
 
 
         # set the HTTP header `Accept`
@@ -606,7 +609,7 @@ class PathVisualizationInterfaceGroupsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if interface_group_id is not None:
@@ -889,7 +892,7 @@ class PathVisualizationInterfaceGroupsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1200,7 +1203,7 @@ class PathVisualizationInterfaceGroupsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if interface_group_id is not None:
@@ -1214,7 +1217,7 @@ class PathVisualizationInterfaceGroupsApi:
         # process the form parameters
         # process the body parameter
         if interface_group is not None:
-            _body_params = interface_group
+            _body_params = serialize_request_value(interface_group)
 
 
         # set the HTTP header `Accept`

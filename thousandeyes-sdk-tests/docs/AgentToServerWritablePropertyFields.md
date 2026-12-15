@@ -33,7 +33,8 @@ agent_to_server_writable_property_fields_instance = AgentToServerWritablePropert
 # print the JSON string representation of the object
 print(agent_to_server_writable_property_fields_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_to_server_writable_property_fields_dict = agent_to_server_writable_property_fields_instance.to_dict()
 # create an instance of AgentToServerWritablePropertyFields from a dict
 agent_to_server_writable_property_fields_from_dict = AgentToServerWritablePropertyFields.from_dict(agent_to_server_writable_property_fields_dict)

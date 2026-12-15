@@ -28,7 +28,7 @@ from thousandeyes_sdk.dashboards.models.api_numbers_card_data import ApiNumbersC
 from thousandeyes_sdk.dashboards.models.api_test_table_data import ApiTestTableData
 from thousandeyes_sdk.dashboards.models.api_widget_data_point import ApiWidgetDataPoint
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class ApiWidgetsDataV2(BaseModel):
     """
@@ -72,84 +72,97 @@ class ApiWidgetsDataV2(BaseModel):
         """Create an instance of ApiWidgetsDataV2 from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of each item in cards (list)
         _items = []
-        if self.cards:
+        if "cards" not in excluded_fields and self.cards:
             for _item in self.cards:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['cards'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in columns (list)
         _items = []
-        if self.columns:
+        if "columns" not in excluded_fields and self.columns:
             for _item in self.columns:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['columns'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in points (list)
         _items = []
-        if self.points:
+        if "points" not in excluded_fields and self.points:
             for _item in self.points:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['points'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tests (list)
         _items = []
-        if self.tests:
+        if "tests" not in excluded_fields and self.tests:
             for _item in self.tests:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['tests'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in alert_suppression_windows (list)
         _items = []
-        if self.alert_suppression_windows:
+        if "alert_suppression_windows" not in excluded_fields and self.alert_suppression_windows:
             for _item in self.alert_suppression_windows:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['alertSuppressionWindows'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in alerts (list)
         _items = []
-        if self.alerts:
+        if "alerts" not in excluded_fields and self.alerts:
             for _item in self.alerts:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['alerts'] = _items
         # override the default output from pydantic by calling `to_dict()` of summary
-        if self.summary:
-            _dict['summary'] = self.summary.to_dict()
+        if "summary" not in excluded_fields and self.summary:
+            _dict['summary'] = self.summary.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of each item in agents (list)
         _items = []
-        if self.agents:
+        if "agents" not in excluded_fields and self.agents:
             for _item in self.agents:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['agents'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rows (list)
         _items = []
-        if self.rows:
+        if "rows" not in excluded_fields and self.rows:
             for _item in self.rows:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['rows'] = _items
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

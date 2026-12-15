@@ -34,7 +34,8 @@ unexpanded_bgp_test_instance = UnexpandedBgpTest.from_json(json)
 # print the JSON string representation of the object
 print(unexpanded_bgp_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 unexpanded_bgp_test_dict = unexpanded_bgp_test_instance.to_dict()
 # create an instance of UnexpandedBgpTest from a dict
 unexpanded_bgp_test_from_dict = UnexpandedBgpTest.from_dict(unexpanded_bgp_test_dict)
