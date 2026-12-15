@@ -1,6 +1,6 @@
 # OpenTelemetryConnectorAuthentication
 
-The authentication settings. Custom Authorization headers take precedence. Masked values retain the corresponding secret when the authentication method is unchanged.
+The authentication settings. Masked values retain the corresponding secret when the authentication method is unchanged.
 
 ## Composed model
 
