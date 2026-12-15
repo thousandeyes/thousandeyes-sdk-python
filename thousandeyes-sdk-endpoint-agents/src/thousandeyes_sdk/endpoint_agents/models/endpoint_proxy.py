@@ -21,7 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from thousandeyes_sdk.endpoint_agents.models.endpoint_proxy_auth_type import EndpointProxyAuthType
 from thousandeyes_sdk.endpoint_agents.models.endpoint_proxy_type import EndpointProxyType
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class EndpointProxy(BaseModel):
     """
@@ -62,74 +62,115 @@ class EndpointProxy(BaseModel):
         """Create an instance of EndpointProxy from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "proxy_id",
-            "name",
-            "host",
-            "port",
-            "pac",
-            "user_name",
-            "bypass_list",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "proxy_id",
+                "name",
+                "host",
+                "port",
+                "pac",
+                "user_name",
+                "bypass_list",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # set to None if host (nullable) is None
         # and model_fields_set contains the field
-        if self.host is None and "host" in self.model_fields_set:
+        if (
+            "host" not in excluded_fields
+            and self.host is None
+            and "host" in self.model_fields_set
+        ):
             _dict['host'] = None
 
         # set to None if port (nullable) is None
         # and model_fields_set contains the field
-        if self.port is None and "port" in self.model_fields_set:
+        if (
+            "port" not in excluded_fields
+            and self.port is None
+            and "port" in self.model_fields_set
+        ):
             _dict['port'] = None
 
         # set to None if pac (nullable) is None
         # and model_fields_set contains the field
-        if self.pac is None and "pac" in self.model_fields_set:
+        if (
+            "pac" not in excluded_fields
+            and self.pac is None
+            and "pac" in self.model_fields_set
+        ):
             _dict['pac'] = None
 
         # set to None if user_name (nullable) is None
         # and model_fields_set contains the field
-        if self.user_name is None and "user_name" in self.model_fields_set:
+        if (
+            "user_name" not in excluded_fields
+            and self.user_name is None
+            and "user_name" in self.model_fields_set
+        ):
             _dict['userName'] = None
 
         # set to None if bypass_list (nullable) is None
         # and model_fields_set contains the field
-        if self.bypass_list is None and "bypass_list" in self.model_fields_set:
+        if (
+            "bypass_list" not in excluded_fields
+            and self.bypass_list is None
+            and "bypass_list" in self.model_fields_set
+        ):
             _dict['bypassList'] = None
 
         # set to None if agent_ids (nullable) is None
         # and model_fields_set contains the field
-        if self.agent_ids is None and "agent_ids" in self.model_fields_set:
+        if (
+            "agent_ids" not in excluded_fields
+            and self.agent_ids is None
+            and "agent_ids" in self.model_fields_set
+        ):
             _dict['agentIds'] = None
 
         # set to None if test_ids (nullable) is None
         # and model_fields_set contains the field
-        if self.test_ids is None and "test_ids" in self.model_fields_set:
+        if (
+            "test_ids" not in excluded_fields
+            and self.test_ids is None
+            and "test_ids" in self.model_fields_set
+        ):
             _dict['testIds'] = None
 
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

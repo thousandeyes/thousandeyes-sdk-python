@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.cloud_insights_integrations.models
+from thousandeyes_sdk.cloud_insights_integrations._request_serialization import serialize_request_value
 
 from pydantic import Field, StrictStr
 from typing import Optional
@@ -28,6 +29,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class CloudInsightsIntegrationPolicySettingsApi:
@@ -277,7 +280,7 @@ class CloudInsightsIntegrationPolicySettingsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -556,7 +559,7 @@ class CloudInsightsIntegrationPolicySettingsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -851,7 +854,7 @@ class CloudInsightsIntegrationPolicySettingsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -863,7 +866,7 @@ class CloudInsightsIntegrationPolicySettingsApi:
         # process the form parameters
         # process the body parameter
         if aws_integration_policy_setting is not None:
-            _body_params = aws_integration_policy_setting
+            _body_params = serialize_request_value(aws_integration_policy_setting)
 
 
         # set the HTTP header `Accept`
@@ -1161,7 +1164,7 @@ class CloudInsightsIntegrationPolicySettingsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1173,7 +1176,7 @@ class CloudInsightsIntegrationPolicySettingsApi:
         # process the form parameters
         # process the body parameter
         if azure_integration_policy_setting is not None:
-            _body_params = azure_integration_policy_setting
+            _body_params = serialize_request_value(azure_integration_policy_setting)
 
 
         # set the HTTP header `Accept`

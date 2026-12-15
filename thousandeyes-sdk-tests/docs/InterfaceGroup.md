@@ -23,7 +23,8 @@ interface_group_instance = InterfaceGroup.from_json(json)
 # print the JSON string representation of the object
 print(interface_group_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 interface_group_dict = interface_group_instance.to_dict()
 # create an instance of InterfaceGroup from a dict
 interface_group_from_dict = InterfaceGroup.from_dict(interface_group_dict)

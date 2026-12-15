@@ -20,7 +20,8 @@ resource_instance = Resource.from_json(json)
 # print the JSON string representation of the object
 print(resource_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 resource_dict = resource_instance.to_dict()
 # create an instance of Resource from a dict
 resource_from_dict = Resource.from_dict(resource_dict)

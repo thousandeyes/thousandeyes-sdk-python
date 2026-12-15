@@ -22,7 +22,8 @@ battery_metrics_instance = BatteryMetrics.from_json(json)
 # print the JSON string representation of the object
 print(battery_metrics_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 battery_metrics_dict = battery_metrics_instance.to_dict()
 # create an instance of BatteryMetrics from a dict
 battery_metrics_from_dict = BatteryMetrics.from_dict(battery_metrics_dict)

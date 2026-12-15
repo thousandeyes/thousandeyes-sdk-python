@@ -58,7 +58,8 @@ ftp_server_test_instance = FtpServerTest.from_json(json)
 # print the JSON string representation of the object
 print(ftp_server_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 ftp_server_test_dict = ftp_server_test_instance.to_dict()
 # create an instance of FtpServerTest from a dict
 ftp_server_test_from_dict = FtpServerTest.from_dict(ftp_server_test_dict)

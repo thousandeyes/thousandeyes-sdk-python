@@ -29,7 +29,8 @@ print(type(endpoint_agent_selector_config_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 endpoint_agent_selector_config_wrapped = EndpointAgentSelectorConfig(actual_instance=endpoint_agent_selector_config_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_agent_selector_config_dict = endpoint_agent_selector_config_instance.to_dict()
 # create an instance of EndpointAgentSelectorConfig from a dict
 endpoint_agent_selector_config_from_dict = EndpointAgentSelectorConfig.from_dict(endpoint_agent_selector_config_dict)

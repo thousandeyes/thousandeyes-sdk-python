@@ -27,7 +27,7 @@ from thousandeyes_sdk.tags.models.tag_filter import TagFilter
 from thousandeyes_sdk.tags.models.tag_match_type import TagMatchType
 from thousandeyes_sdk.tags.models.type import Type
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class Tag(BaseModel):
     """
@@ -75,81 +75,114 @@ class Tag(BaseModel):
         """Create an instance of Tag from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "assignments",
-            "aid",
-            "built_in",
-            "create_date",
-            "id",
-            "legacy_id",
-            "modified_date",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "assignments",
+                "aid",
+                "built_in",
+                "create_date",
+                "id",
+                "legacy_id",
+                "modified_date",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of each item in assignments (list)
         _items = []
-        if self.assignments:
+        if "assignments" not in excluded_fields and self.assignments:
             for _item in self.assignments:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['assignments'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in filters (list)
         _items = []
-        if self.filters:
+        if "filters" not in excluded_fields and self.filters:
             for _item in self.filters:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['filters'] = _items
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(include_read_only=include_read_only, mode=mode)
         # set to None if aid (nullable) is None
         # and model_fields_set contains the field
-        if self.aid is None and "aid" in self.model_fields_set:
+        if (
+            "aid" not in excluded_fields
+            and self.aid is None
+            and "aid" in self.model_fields_set
+        ):
             _dict['aid'] = None
 
         # set to None if icon (nullable) is None
         # and model_fields_set contains the field
-        if self.icon is None and "icon" in self.model_fields_set:
+        if (
+            "icon" not in excluded_fields
+            and self.icon is None
+            and "icon" in self.model_fields_set
+        ):
             _dict['icon'] = None
 
         # set to None if description (nullable) is None
         # and model_fields_set contains the field
-        if self.description is None and "description" in self.model_fields_set:
+        if (
+            "description" not in excluded_fields
+            and self.description is None
+            and "description" in self.model_fields_set
+        ):
             _dict['description'] = None
 
         # set to None if legacy_id (nullable) is None
         # and model_fields_set contains the field
-        if self.legacy_id is None and "legacy_id" in self.model_fields_set:
+        if (
+            "legacy_id" not in excluded_fields
+            and self.legacy_id is None
+            and "legacy_id" in self.model_fields_set
+        ):
             _dict['legacyId'] = None
 
         # set to None if modified_date (nullable) is None
         # and model_fields_set contains the field
-        if self.modified_date is None and "modified_date" in self.model_fields_set:
+        if (
+            "modified_date" not in excluded_fields
+            and self.modified_date is None
+            and "modified_date" in self.model_fields_set
+        ):
             _dict['modifiedDate'] = None
 
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

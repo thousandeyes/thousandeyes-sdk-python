@@ -35,7 +35,7 @@ from thousandeyes_sdk.endpoint_agents.models.platform import Platform
 from thousandeyes_sdk.endpoint_agents.models.self_links import SelfLinks
 from thousandeyes_sdk.endpoint_agents.models.status import Status
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class EndpointAgent(BaseModel):
     """
@@ -103,151 +103,176 @@ class EndpointAgent(BaseModel):
         """Create an instance of EndpointAgent from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "id",
-            "computer_name",
-            "free_disk_space_normalized",
-            "os_version",
-            "kernel_version",
-            "manufacturer",
-            "model",
-            "nic_driver_version",
-            "nic_model",
-            "serial_number",
-            "last_seen",
-            "deleted",
-            "deleted_at",
-            "version",
-            "target_version",
-            "created_at",
-            "number_of_clients",
-            "public_ip",
-            "clients",
-            "total_memory",
-            "agent_type",
-            "vpn_profiles",
-            "agent_explainability_failures",
-            "deployment_info",
-            "network_interface_profiles",
-            "tcp_driver_available",
-            "npcap_version",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "id",
+                "computer_name",
+                "free_disk_space_normalized",
+                "os_version",
+                "kernel_version",
+                "manufacturer",
+                "model",
+                "nic_driver_version",
+                "nic_model",
+                "serial_number",
+                "last_seen",
+                "deleted",
+                "deleted_at",
+                "version",
+                "target_version",
+                "created_at",
+                "number_of_clients",
+                "public_ip",
+                "clients",
+                "total_memory",
+                "agent_type",
+                "vpn_profiles",
+                "agent_explainability_failures",
+                "deployment_info",
+                "network_interface_profiles",
+                "tcp_driver_available",
+                "npcap_version",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # override the default output from pydantic by calling `to_dict()` of location
-        if self.location:
-            _dict['location'] = self.location.to_dict()
+        if "location" not in excluded_fields and self.location:
+            _dict['location'] = self.location.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of each item in clients (list)
         _items = []
-        if self.clients:
+        if "clients" not in excluded_fields and self.clients:
             for _item in self.clients:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['clients'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in vpn_profiles (list)
         _items = []
-        if self.vpn_profiles:
+        if "vpn_profiles" not in excluded_fields and self.vpn_profiles:
             for _item in self.vpn_profiles:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['vpnProfiles'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in external_metadata (list)
         _items = []
-        if self.external_metadata:
+        if "external_metadata" not in excluded_fields and self.external_metadata:
             for _item in self.external_metadata:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['externalMetadata'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in agent_explainability_failures (list)
         _items = []
-        if self.agent_explainability_failures:
+        if "agent_explainability_failures" not in excluded_fields and self.agent_explainability_failures:
             for _item in self.agent_explainability_failures:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['agentExplainabilityFailures'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in deployment_info (list)
         _items = []
-        if self.deployment_info:
+        if "deployment_info" not in excluded_fields and self.deployment_info:
             for _item in self.deployment_info:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['deploymentInfo'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in network_interface_profiles (list)
         _items = []
-        if self.network_interface_profiles:
+        if "network_interface_profiles" not in excluded_fields and self.network_interface_profiles:
             for _item in self.network_interface_profiles:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(include_read_only=include_read_only, mode=mode))
             _dict['networkInterfaceProfiles'] = _items
         # override the default output from pydantic by calling `to_dict()` of asn_details
-        if self.asn_details:
-            _dict['asnDetails'] = self.asn_details.to_dict()
+        if "asn_details" not in excluded_fields and self.asn_details:
+            _dict['asnDetails'] = self.asn_details.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of battery_metrics
-        if self.battery_metrics:
-            _dict['batteryMetrics'] = self.battery_metrics.to_dict()
+        if "battery_metrics" not in excluded_fields and self.battery_metrics:
+            _dict['batteryMetrics'] = self.battery_metrics.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of cellular_profile
-        if self.cellular_profile:
-            _dict['cellularProfile'] = self.cellular_profile.to_dict()
+        if "cellular_profile" not in excluded_fields and self.cellular_profile:
+            _dict['cellularProfile'] = self.cellular_profile.to_dict(include_read_only=include_read_only, mode=mode)
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(include_read_only=include_read_only, mode=mode)
         # set to None if free_disk_space_normalized (nullable) is None
         # and model_fields_set contains the field
-        if self.free_disk_space_normalized is None and "free_disk_space_normalized" in self.model_fields_set:
+        if (
+            "free_disk_space_normalized" not in excluded_fields
+            and self.free_disk_space_normalized is None
+            and "free_disk_space_normalized" in self.model_fields_set
+        ):
             _dict['freeDiskSpaceNormalized'] = None
 
         # set to None if nic_driver_version (nullable) is None
         # and model_fields_set contains the field
-        if self.nic_driver_version is None and "nic_driver_version" in self.model_fields_set:
+        if (
+            "nic_driver_version" not in excluded_fields
+            and self.nic_driver_version is None
+            and "nic_driver_version" in self.model_fields_set
+        ):
             _dict['nicDriverVersion'] = None
 
         # set to None if nic_model (nullable) is None
         # and model_fields_set contains the field
-        if self.nic_model is None and "nic_model" in self.model_fields_set:
+        if (
+            "nic_model" not in excluded_fields
+            and self.nic_model is None
+            and "nic_model" in self.model_fields_set
+        ):
             _dict['nicModel'] = None
 
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.usage.models
+from thousandeyes_sdk.usage._request_serialization import serialize_request_value
 
 from typing import Optional
 from thousandeyes_sdk.usage.models.organizations_quotas_assign import OrganizationsQuotasAssign
@@ -30,6 +31,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class QuotasApi:
@@ -282,7 +285,7 @@ class QuotasApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -290,7 +293,7 @@ class QuotasApi:
         # process the form parameters
         # process the body parameter
         if organizations_quotas_assign is not None:
-            _body_params = organizations_quotas_assign
+            _body_params = serialize_request_value(organizations_quotas_assign)
 
 
         # set the HTTP header `Accept`
@@ -575,7 +578,7 @@ class QuotasApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -583,7 +586,7 @@ class QuotasApi:
         # process the form parameters
         # process the body parameter
         if quotas_assign_request is not None:
-            _body_params = quotas_assign_request
+            _body_params = serialize_request_value(quotas_assign_request)
 
 
         # set the HTTP header `Accept`
@@ -855,7 +858,7 @@ class QuotasApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1133,7 +1136,7 @@ class QuotasApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1141,7 +1144,7 @@ class QuotasApi:
         # process the form parameters
         # process the body parameter
         if organizations_quotas_unassign is not None:
-            _body_params = organizations_quotas_unassign
+            _body_params = serialize_request_value(organizations_quotas_unassign)
 
 
         # set the HTTP header `Accept`
@@ -1425,7 +1428,7 @@ class QuotasApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -1433,7 +1436,7 @@ class QuotasApi:
         # process the form parameters
         # process the body parameter
         if quotas_unassign is not None:
-            _body_params = quotas_unassign
+            _body_params = serialize_request_value(quotas_unassign)
 
 
         # set the HTTP header `Accept`

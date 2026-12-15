@@ -21,7 +21,8 @@ pagination_next_and_self_links_instance = PaginationNextAndSelfLinks.from_json(j
 # print the JSON string representation of the object
 print(pagination_next_and_self_links_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 pagination_next_and_self_links_dict = pagination_next_and_self_links_instance.to_dict()
 # create an instance of PaginationNextAndSelfLinks from a dict
 pagination_next_and_self_links_from_dict = PaginationNextAndSelfLinks.from_dict(pagination_next_and_self_links_dict)

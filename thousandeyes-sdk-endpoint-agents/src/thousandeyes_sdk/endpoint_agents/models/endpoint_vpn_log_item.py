@@ -21,7 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from thousandeyes_sdk.endpoint_agents.models.endpoint_vpn_log_item_type import EndpointVpnLogItemType
 from thousandeyes_sdk.endpoint_agents.models.endpoint_vpn_type import EndpointVpnType
 from typing import Optional, Set
-from typing_extensions import Self
+from typing_extensions import Literal, Self
 
 class EndpointVpnLogItem(BaseModel):
     """
@@ -55,39 +55,60 @@ class EndpointVpnLogItem(BaseModel):
         """Create an instance of EndpointVpnLogItem from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = True, mode: Literal["python", "json"] = "json") -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
         `self.model_dump(by_alias=True)`:
 
-        * `None` is only added to the output dict for nullable fields that
-          were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+        * Fields with value `None` are included by default. With
+          `include_read_only=False`, only explicitly set nullable writable
+          fields retain `None`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+        * OpenAPI `readOnly` fields are included unless `include_read_only=False`.
+
+        In the default `mode="json"`, values are JSON-compatible: enums are replaced by their
+        values and datetimes by ISO 8601 strings, so the result can be passed to `json.dumps`.
+        Use `mode="python"` to keep enum and datetime objects.
         """
         excluded_fields: Set[str] = set([
-            "vpn_server_name",
-            "vpn_server_address",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "vpn_server_name",
+                "vpn_server_address",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
+            mode=mode,
         )
         # set to None if vpn_server_name (nullable) is None
         # and model_fields_set contains the field
-        if self.vpn_server_name is None and "vpn_server_name" in self.model_fields_set:
+        if (
+            "vpn_server_name" not in excluded_fields
+            and self.vpn_server_name is None
+            and "vpn_server_name" in self.model_fields_set
+        ):
             _dict['vpnServerName'] = None
 
         # set to None if vpn_server_address (nullable) is None
         # and model_fields_set contains the field
-        if self.vpn_server_address is None and "vpn_server_address" in self.model_fields_set:
+        if (
+            "vpn_server_address" not in excluded_fields
+            and self.vpn_server_address is None
+            and "vpn_server_address" in self.model_fields_set
+        ):
             _dict['vpnServerAddress'] = None
 
         return _dict
+
+    def _to_request_value(self) -> Any:
+        """Return the writable values for the API client's serializer."""
+        return self.to_dict(include_read_only=False, mode="python")
+
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:

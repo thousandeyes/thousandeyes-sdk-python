@@ -21,7 +21,8 @@ coordinates_instance = Coordinates.from_json(json)
 # print the JSON string representation of the object
 print(coordinates_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 coordinates_dict = coordinates_instance.to_dict()
 # create an instance of Coordinates from a dict
 coordinates_from_dict = Coordinates.from_dict(coordinates_dict)

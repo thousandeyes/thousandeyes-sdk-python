@@ -21,7 +21,8 @@ deployment_info_item_instance = DeploymentInfoItem.from_json(json)
 # print the JSON string representation of the object
 print(deployment_info_item_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 deployment_info_item_dict = deployment_info_item_instance.to_dict()
 # create an instance of DeploymentInfoItem from a dict
 deployment_info_item_from_dict = DeploymentInfoItem.from_dict(deployment_info_item_dict)

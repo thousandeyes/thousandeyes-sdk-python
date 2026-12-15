@@ -17,6 +17,7 @@ from typing_extensions import Annotated
 from importlib.metadata import version
 
 import thousandeyes_sdk.endpoint_test_results.models
+from thousandeyes_sdk.endpoint_test_results._request_serialization import serialize_request_value
 
 from datetime import datetime
 from pydantic import Field, StrictBool, StrictStr, field_validator
@@ -31,6 +32,8 @@ from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 from thousandeyes_sdk.core.pagination_iterable import PaginationIterable
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
 
 
 class HTTPServerEndpointScheduledTestResultsApi:
@@ -435,7 +438,7 @@ class HTTPServerEndpointScheduledTestResultsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if test_id is not None:
@@ -451,27 +454,39 @@ class HTTPServerEndpointScheduledTestResultsApi:
             
         if start_date is not None:
             if isinstance(start_date, datetime):
-                _query_params.append(
-                    (
-                        'startDate',
-                        start_date.strftime(
-                            self.api_client.configuration.datetime_format
+                datetime_format = self.api_client.configuration.datetime_format
+                if datetime_format not in (None, _DEFAULT_DATETIME_FORMAT):
+                    _query_params.append(
+                        (
+                            'startDate',
+                            start_date.strftime(datetime_format)
                         )
                     )
-                )
+                else:
+                    from thousandeyes_sdk.core.datetime_utils import format_datetime
+
+                    _query_params.append(
+                        ('startDate', format_datetime(start_date))
+                    )
             else:
                 _query_params.append(('startDate', start_date))
             
         if end_date is not None:
             if isinstance(end_date, datetime):
-                _query_params.append(
-                    (
-                        'endDate',
-                        end_date.strftime(
-                            self.api_client.configuration.datetime_format
+                datetime_format = self.api_client.configuration.datetime_format
+                if datetime_format not in (None, _DEFAULT_DATETIME_FORMAT):
+                    _query_params.append(
+                        (
+                            'endDate',
+                            end_date.strftime(datetime_format)
                         )
                     )
-                )
+                else:
+                    from thousandeyes_sdk.core.datetime_utils import format_datetime
+
+                    _query_params.append(
+                        ('endDate', format_datetime(end_date))
+                    )
             else:
                 _query_params.append(('endDate', end_date))
             
@@ -928,7 +943,7 @@ class HTTPServerEndpointScheduledTestResultsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         # process the query parameters
@@ -942,27 +957,39 @@ class HTTPServerEndpointScheduledTestResultsApi:
             
         if start_date is not None:
             if isinstance(start_date, datetime):
-                _query_params.append(
-                    (
-                        'startDate',
-                        start_date.strftime(
-                            self.api_client.configuration.datetime_format
+                datetime_format = self.api_client.configuration.datetime_format
+                if datetime_format not in (None, _DEFAULT_DATETIME_FORMAT):
+                    _query_params.append(
+                        (
+                            'startDate',
+                            start_date.strftime(datetime_format)
                         )
                     )
-                )
+                else:
+                    from thousandeyes_sdk.core.datetime_utils import format_datetime
+
+                    _query_params.append(
+                        ('startDate', format_datetime(start_date))
+                    )
             else:
                 _query_params.append(('startDate', start_date))
             
         if end_date is not None:
             if isinstance(end_date, datetime):
-                _query_params.append(
-                    (
-                        'endDate',
-                        end_date.strftime(
-                            self.api_client.configuration.datetime_format
+                datetime_format = self.api_client.configuration.datetime_format
+                if datetime_format not in (None, _DEFAULT_DATETIME_FORMAT):
+                    _query_params.append(
+                        (
+                            'endDate',
+                            end_date.strftime(datetime_format)
                         )
                     )
-                )
+                else:
+                    from thousandeyes_sdk.core.datetime_utils import format_datetime
+
+                    _query_params.append(
+                        ('endDate', format_datetime(end_date))
+                    )
             else:
                 _query_params.append(('endDate', end_date))
             
@@ -982,7 +1009,7 @@ class HTTPServerEndpointScheduledTestResultsApi:
         # process the form parameters
         # process the body parameter
         if http_endpoint_tests_data_rounds_search is not None:
-            _body_params = http_endpoint_tests_data_rounds_search
+            _body_params = serialize_request_value(http_endpoint_tests_data_rounds_search)
 
 
         # set the HTTP header `Accept`
@@ -1438,7 +1465,7 @@ class HTTPServerEndpointScheduledTestResultsApi:
         _header_params: Dict[str, Optional[str]] = _headers or {}
         _form_params: List[Tuple[str, str]] = []
         _files: Dict[str, Union[str, bytes]] = {}
-        _body_params: Optional[bytes] = None
+        _body_params: Any = None
 
         # process the path parameters
         if test_id is not None:
@@ -1454,27 +1481,39 @@ class HTTPServerEndpointScheduledTestResultsApi:
             
         if start_date is not None:
             if isinstance(start_date, datetime):
-                _query_params.append(
-                    (
-                        'startDate',
-                        start_date.strftime(
-                            self.api_client.configuration.datetime_format
+                datetime_format = self.api_client.configuration.datetime_format
+                if datetime_format not in (None, _DEFAULT_DATETIME_FORMAT):
+                    _query_params.append(
+                        (
+                            'startDate',
+                            start_date.strftime(datetime_format)
                         )
                     )
-                )
+                else:
+                    from thousandeyes_sdk.core.datetime_utils import format_datetime
+
+                    _query_params.append(
+                        ('startDate', format_datetime(start_date))
+                    )
             else:
                 _query_params.append(('startDate', start_date))
             
         if end_date is not None:
             if isinstance(end_date, datetime):
-                _query_params.append(
-                    (
-                        'endDate',
-                        end_date.strftime(
-                            self.api_client.configuration.datetime_format
+                datetime_format = self.api_client.configuration.datetime_format
+                if datetime_format not in (None, _DEFAULT_DATETIME_FORMAT):
+                    _query_params.append(
+                        (
+                            'endDate',
+                            end_date.strftime(datetime_format)
                         )
                     )
-                )
+                else:
+                    from thousandeyes_sdk.core.datetime_utils import format_datetime
+
+                    _query_params.append(
+                        ('endDate', format_datetime(end_date))
+                    )
             else:
                 _query_params.append(('endDate', end_date))
             
@@ -1490,7 +1529,7 @@ class HTTPServerEndpointScheduledTestResultsApi:
         # process the form parameters
         # process the body parameter
         if http_endpoint_tests_data_rounds_search is not None:
-            _body_params = http_endpoint_tests_data_rounds_search
+            _body_params = serialize_request_value(http_endpoint_tests_data_rounds_search)
 
 
         # set the HTTP header `Accept`

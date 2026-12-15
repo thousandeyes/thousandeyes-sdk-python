@@ -26,7 +26,8 @@ user_event_instance = UserEvent.from_json(json)
 # print the JSON string representation of the object
 print(user_event_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 user_event_dict = user_event_instance.to_dict()
 # create an instance of UserEvent from a dict
 user_event_from_dict = UserEvent.from_dict(user_event_dict)

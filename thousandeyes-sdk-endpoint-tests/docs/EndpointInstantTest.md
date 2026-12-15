@@ -25,7 +25,8 @@ endpoint_instant_test_instance = EndpointInstantTest.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_instant_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_instant_test_dict = endpoint_instant_test_instance.to_dict()
 # create an instance of EndpointInstantTest from a dict
 endpoint_instant_test_from_dict = EndpointInstantTest.from_dict(endpoint_instant_test_dict)

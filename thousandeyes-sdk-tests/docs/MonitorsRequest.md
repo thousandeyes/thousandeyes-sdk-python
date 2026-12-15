@@ -19,7 +19,8 @@ monitors_request_instance = MonitorsRequest.from_json(json)
 # print the JSON string representation of the object
 print(monitors_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 monitors_request_dict = monitors_request_instance.to_dict()
 # create an instance of MonitorsRequest from a dict
 monitors_request_from_dict = MonitorsRequest.from_dict(monitors_request_dict)

@@ -26,7 +26,8 @@ o_auth_instance = OAuth.from_json(json)
 # print the JSON string representation of the object
 print(o_auth_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 o_auth_dict = o_auth_instance.to_dict()
 # create an instance of OAuth from a dict
 o_auth_from_dict = OAuth.from_dict(o_auth_dict)

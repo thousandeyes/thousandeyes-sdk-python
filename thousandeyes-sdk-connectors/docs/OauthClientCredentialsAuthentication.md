@@ -24,7 +24,8 @@ oauth_client_credentials_authentication_instance = OauthClientCredentialsAuthent
 # print the JSON string representation of the object
 print(oauth_client_credentials_authentication_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 oauth_client_credentials_authentication_dict = oauth_client_credentials_authentication_instance.to_dict()
 # create an instance of OauthClientCredentialsAuthentication from a dict
 oauth_client_credentials_authentication_from_dict = OauthClientCredentialsAuthentication.from_dict(oauth_client_credentials_authentication_dict)

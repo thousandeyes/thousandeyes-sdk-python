@@ -25,7 +25,8 @@ optimization_data_unavailable_error_instance = OptimizationDataUnavailableError.
 # print the JSON string representation of the object
 print(optimization_data_unavailable_error_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 optimization_data_unavailable_error_dict = optimization_data_unavailable_error_instance.to_dict()
 # create an instance of OptimizationDataUnavailableError from a dict
 optimization_data_unavailable_error_from_dict = OptimizationDataUnavailableError.from_dict(optimization_data_unavailable_error_dict)

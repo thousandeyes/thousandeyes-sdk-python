@@ -40,7 +40,8 @@ network_endpoint_test_result_instance = NetworkEndpointTestResult.from_json(json
 # print the JSON string representation of the object
 print(network_endpoint_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 network_endpoint_test_result_dict = network_endpoint_test_result_instance.to_dict()
 # create an instance of NetworkEndpointTestResult from a dict
 network_endpoint_test_result_from_dict = NetworkEndpointTestResult.from_dict(network_endpoint_test_result_dict)

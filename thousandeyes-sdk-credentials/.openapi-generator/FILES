@@ -15,6 +15,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/credentials/__init__.py
+src/thousandeyes_sdk/credentials/_request_serialization.py
 src/thousandeyes_sdk/credentials/api/__init__.py
 src/thousandeyes_sdk/credentials/api/credentials_api.py
 src/thousandeyes_sdk/credentials/models/__init__.py

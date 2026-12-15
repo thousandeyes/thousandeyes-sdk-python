@@ -40,7 +40,8 @@ rule_list_item_instance = RuleListItem.from_json(json)
 # print the JSON string representation of the object
 print(rule_list_item_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 rule_list_item_dict = rule_list_item_instance.to_dict()
 # create an instance of RuleListItem from a dict
 rule_list_item_from_dict = RuleListItem.from_dict(rule_list_item_dict)

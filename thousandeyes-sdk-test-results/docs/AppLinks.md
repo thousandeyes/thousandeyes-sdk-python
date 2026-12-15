@@ -20,7 +20,8 @@ app_links_instance = AppLinks.from_json(json)
 # print the JSON string representation of the object
 print(app_links_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 app_links_dict = app_links_instance.to_dict()
 # create an instance of AppLinks from a dict
 app_links_from_dict = AppLinks.from_dict(app_links_dict)

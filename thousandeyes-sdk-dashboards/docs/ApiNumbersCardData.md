@@ -31,7 +31,8 @@ api_numbers_card_data_instance = ApiNumbersCardData.from_json(json)
 # print the JSON string representation of the object
 print(api_numbers_card_data_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_numbers_card_data_dict = api_numbers_card_data_instance.to_dict()
 # create an instance of ApiNumbersCardData from a dict
 api_numbers_card_data_from_dict = ApiNumbersCardData.from_dict(api_numbers_card_data_dict)

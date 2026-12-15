@@ -22,7 +22,8 @@ real_user_endpoint_test_network_results_instance = RealUserEndpointTestNetworkRe
 # print the JSON string representation of the object
 print(real_user_endpoint_test_network_results_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 real_user_endpoint_test_network_results_dict = real_user_endpoint_test_network_results_instance.to_dict()
 # create an instance of RealUserEndpointTestNetworkResults from a dict
 real_user_endpoint_test_network_results_from_dict = RealUserEndpointTestNetworkResults.from_dict(real_user_endpoint_test_network_results_dict)

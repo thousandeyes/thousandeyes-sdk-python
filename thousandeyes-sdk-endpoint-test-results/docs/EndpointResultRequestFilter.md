@@ -30,7 +30,8 @@ endpoint_result_request_filter_instance = EndpointResultRequestFilter.from_json(
 # print the JSON string representation of the object
 print(endpoint_result_request_filter_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 endpoint_result_request_filter_dict = endpoint_result_request_filter_instance.to_dict()
 # create an instance of EndpointResultRequestFilter from a dict
 endpoint_result_request_filter_from_dict = EndpointResultRequestFilter.from_dict(endpoint_result_request_filter_dict)

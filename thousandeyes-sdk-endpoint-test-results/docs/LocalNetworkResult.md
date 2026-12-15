@@ -22,7 +22,8 @@ local_network_result_instance = LocalNetworkResult.from_json(json)
 # print the JSON string representation of the object
 print(local_network_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 local_network_result_dict = local_network_result_instance.to_dict()
 # create an instance of LocalNetworkResult from a dict
 local_network_result_from_dict = LocalNetworkResult.from_dict(local_network_result_dict)

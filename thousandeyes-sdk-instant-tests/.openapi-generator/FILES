@@ -130,6 +130,7 @@ docs/WebTransactionProperties.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/instant_tests/__init__.py
+src/thousandeyes_sdk/instant_tests/_request_serialization.py
 src/thousandeyes_sdk/instant_tests/api/__init__.py
 src/thousandeyes_sdk/instant_tests/api/agent_to_agent_instant_tests_api.py
 src/thousandeyes_sdk/instant_tests/api/agent_to_server_instant_tests_api.py

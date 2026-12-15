@@ -21,7 +21,8 @@ notification_third_party_instance = NotificationThirdParty.from_json(json)
 # print the JSON string representation of the object
 print(notification_third_party_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 notification_third_party_dict = notification_third_party_instance.to_dict()
 # create an instance of NotificationThirdParty from a dict
 notification_third_party_from_dict = NotificationThirdParty.from_dict(notification_third_party_dict)

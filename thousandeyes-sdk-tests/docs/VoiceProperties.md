@@ -29,7 +29,8 @@ voice_properties_instance = VoiceProperties.from_json(json)
 # print the JSON string representation of the object
 print(voice_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 voice_properties_dict = voice_properties_instance.to_dict()
 # create an instance of VoiceProperties from a dict
 voice_properties_from_dict = VoiceProperties.from_dict(voice_properties_dict)

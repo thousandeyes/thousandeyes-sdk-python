@@ -20,7 +20,8 @@ tests_instance = Tests.from_json(json)
 # print the JSON string representation of the object
 print(tests_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 tests_dict = tests_instance.to_dict()
 # create an instance of Tests from a dict
 tests_from_dict = Tests.from_dict(tests_dict)

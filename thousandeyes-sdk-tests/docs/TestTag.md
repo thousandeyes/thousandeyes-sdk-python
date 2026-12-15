@@ -21,7 +21,8 @@ test_tag_instance = TestTag.from_json(json)
 # print the JSON string representation of the object
 print(test_tag_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 test_tag_dict = test_tag_instance.to_dict()
 # create an instance of TestTag from a dict
 test_tag_from_dict = TestTag.from_dict(test_tag_dict)

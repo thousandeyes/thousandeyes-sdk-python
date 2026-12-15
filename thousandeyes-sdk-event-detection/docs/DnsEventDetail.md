@@ -34,7 +34,8 @@ dns_event_detail_instance = DnsEventDetail.from_json(json)
 # print the JSON string representation of the object
 print(dns_event_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 dns_event_detail_dict = dns_event_detail_instance.to_dict()
 # create an instance of DnsEventDetail from a dict
 dns_event_detail_from_dict = DnsEventDetail.from_dict(dns_event_detail_dict)

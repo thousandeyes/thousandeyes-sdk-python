@@ -20,7 +20,8 @@ alert_embedded_instance = AlertEmbedded.from_json(json)
 # print the JSON string representation of the object
 print(alert_embedded_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 alert_embedded_dict = alert_embedded_instance.to_dict()
 # create an instance of AlertEmbedded from a dict
 alert_embedded_from_dict = AlertEmbedded.from_dict(alert_embedded_dict)

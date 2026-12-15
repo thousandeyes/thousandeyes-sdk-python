@@ -20,7 +20,8 @@ pagination_next_link_instance = PaginationNextLink.from_json(json)
 # print the JSON string representation of the object
 print(pagination_next_link_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 pagination_next_link_dict = pagination_next_link_instance.to_dict()
 # create an instance of PaginationNextLink from a dict
 pagination_next_link_from_dict = PaginationNextLink.from_dict(pagination_next_link_dict)

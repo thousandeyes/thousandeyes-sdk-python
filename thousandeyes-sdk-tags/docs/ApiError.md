@@ -22,7 +22,8 @@ api_error_instance = ApiError.from_json(json)
 # print the JSON string representation of the object
 print(api_error_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_error_dict = api_error_instance.to_dict()
 # create an instance of ApiError from a dict
 api_error_from_dict = ApiError.from_dict(api_error_dict)

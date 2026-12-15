@@ -27,7 +27,8 @@ vpn_network_ping_instance = VpnNetworkPing.from_json(json)
 # print the JSON string representation of the object
 print(vpn_network_ping_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 vpn_network_ping_dict = vpn_network_ping_instance.to_dict()
 # create an instance of VpnNetworkPing from a dict
 vpn_network_ping_from_dict = VpnNetworkPing.from_dict(vpn_network_ping_dict)

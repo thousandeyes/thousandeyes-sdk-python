@@ -26,7 +26,8 @@ created_user_instance = CreatedUser.from_json(json)
 # print the JSON string representation of the object
 print(created_user_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 created_user_dict = created_user_instance.to_dict()
 # create an instance of CreatedUser from a dict
 created_user_from_dict = CreatedUser.from_dict(created_user_dict)

@@ -23,7 +23,8 @@ sip_server_test_results_instance = SipServerTestResults.from_json(json)
 # print the JSON string representation of the object
 print(sip_server_test_results_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 sip_server_test_results_dict = sip_server_test_results_instance.to_dict()
 # create an instance of SipServerTestResults from a dict
 sip_server_test_results_from_dict = SipServerTestResults.from_dict(sip_server_test_results_dict)

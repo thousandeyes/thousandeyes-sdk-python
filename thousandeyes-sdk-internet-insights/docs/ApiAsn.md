@@ -20,7 +20,8 @@ api_asn_instance = ApiAsn.from_json(json)
 # print the JSON string representation of the object
 print(api_asn_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_asn_dict = api_asn_instance.to_dict()
 # create an instance of ApiAsn from a dict
 api_asn_from_dict = ApiAsn.from_dict(api_asn_dict)

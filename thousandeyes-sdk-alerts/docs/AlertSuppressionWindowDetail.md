@@ -28,7 +28,8 @@ alert_suppression_window_detail_instance = AlertSuppressionWindowDetail.from_jso
 # print the JSON string representation of the object
 print(alert_suppression_window_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 alert_suppression_window_detail_dict = alert_suppression_window_detail_instance.to_dict()
 # create an instance of AlertSuppressionWindowDetail from a dict
 alert_suppression_window_detail_from_dict = AlertSuppressionWindowDetail.from_dict(alert_suppression_window_detail_dict)

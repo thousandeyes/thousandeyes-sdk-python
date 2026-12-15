@@ -23,7 +23,8 @@ wireless_onboarding_instance = WirelessOnboarding.from_json(json)
 # print the JSON string representation of the object
 print(wireless_onboarding_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 wireless_onboarding_dict = wireless_onboarding_instance.to_dict()
 # create an instance of WirelessOnboarding from a dict
 wireless_onboarding_from_dict = WirelessOnboarding.from_dict(wireless_onboarding_dict)

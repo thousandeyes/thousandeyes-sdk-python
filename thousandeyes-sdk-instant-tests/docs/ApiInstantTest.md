@@ -54,7 +54,8 @@ api_instant_test_instance = ApiInstantTest.from_json(json)
 # print the JSON string representation of the object
 print(api_instant_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 api_instant_test_dict = api_instant_test_instance.to_dict()
 # create an instance of ApiInstantTest from a dict
 api_instant_test_from_dict = ApiInstantTest.from_dict(api_instant_test_dict)

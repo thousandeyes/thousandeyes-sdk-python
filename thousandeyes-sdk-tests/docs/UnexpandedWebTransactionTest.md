@@ -86,7 +86,8 @@ unexpanded_web_transaction_test_instance = UnexpandedWebTransactionTest.from_jso
 # print the JSON string representation of the object
 print(unexpanded_web_transaction_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 unexpanded_web_transaction_test_dict = unexpanded_web_transaction_test_instance.to_dict()
 # create an instance of UnexpandedWebTransactionTest from a dict
 unexpanded_web_transaction_test_from_dict = UnexpandedWebTransactionTest.from_dict(unexpanded_web_transaction_test_dict)

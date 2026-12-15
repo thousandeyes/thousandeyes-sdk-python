@@ -20,7 +20,8 @@ permissions_instance = Permissions.from_json(json)
 # print the JSON string representation of the object
 print(permissions_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 permissions_dict = permissions_instance.to_dict()
 # create an instance of Permissions from a dict
 permissions_from_dict = Permissions.from_dict(permissions_dict)

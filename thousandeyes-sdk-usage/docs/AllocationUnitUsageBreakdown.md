@@ -20,7 +20,8 @@ allocation_unit_usage_breakdown_instance = AllocationUnitUsageBreakdown.from_jso
 # print the JSON string representation of the object
 print(allocation_unit_usage_breakdown_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 allocation_unit_usage_breakdown_dict = allocation_unit_usage_breakdown_instance.to_dict()
 # create an instance of AllocationUnitUsageBreakdown from a dict
 allocation_unit_usage_breakdown_from_dict = AllocationUnitUsageBreakdown.from_dict(allocation_unit_usage_breakdown_dict)

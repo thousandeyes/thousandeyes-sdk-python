@@ -20,7 +20,8 @@ agent_explainability_failure_instance = AgentExplainabilityFailure.from_json(jso
 # print the JSON string representation of the object
 print(agent_explainability_failure_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 agent_explainability_failure_dict = agent_explainability_failure_instance.to_dict()
 # create an instance of AgentExplainabilityFailure from a dict
 agent_explainability_failure_from_dict = AgentExplainabilityFailure.from_dict(agent_explainability_failure_dict)

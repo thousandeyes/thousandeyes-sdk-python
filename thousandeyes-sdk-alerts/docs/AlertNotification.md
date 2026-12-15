@@ -23,7 +23,8 @@ alert_notification_instance = AlertNotification.from_json(json)
 # print the JSON string representation of the object
 print(alert_notification_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 alert_notification_dict = alert_notification_instance.to_dict()
 # create an instance of AlertNotification from a dict
 alert_notification_from_dict = AlertNotification.from_dict(alert_notification_dict)

@@ -52,7 +52,8 @@ ftp_server_instant_test_response_instance = FtpServerInstantTestResponse.from_js
 # print the JSON string representation of the object
 print(ftp_server_instant_test_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object to a JSON-compatible dict, including read-only and null-valued fields
+# pass include_read_only=False to omit read-only fields or mode="python" to keep Python objects
 ftp_server_instant_test_response_dict = ftp_server_instant_test_response_instance.to_dict()
 # create an instance of FtpServerInstantTestResponse from a dict
 ftp_server_instant_test_response_from_dict = FtpServerInstantTestResponse.from_dict(ftp_server_instant_test_response_dict)
