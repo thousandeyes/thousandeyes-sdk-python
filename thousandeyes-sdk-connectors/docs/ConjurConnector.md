@@ -28,6 +28,7 @@ print(conjur_connector_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 conjur_connector_dict = conjur_connector_instance.to_dict()
 # create an instance of ConjurConnector from a dict
 conjur_connector_from_dict = ConjurConnector.from_dict(conjur_connector_dict)

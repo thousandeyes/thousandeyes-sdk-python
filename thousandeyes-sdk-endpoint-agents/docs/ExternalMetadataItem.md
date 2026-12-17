@@ -22,6 +22,7 @@ print(external_metadata_item_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 external_metadata_item_dict = external_metadata_item_instance.to_dict()
 # create an instance of ExternalMetadataItem from a dict
 external_metadata_item_from_dict = ExternalMetadataItem.from_dict(external_metadata_item_dict)

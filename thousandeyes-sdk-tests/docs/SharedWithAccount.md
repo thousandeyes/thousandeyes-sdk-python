@@ -22,6 +22,7 @@ print(shared_with_account_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 shared_with_account_dict = shared_with_account_instance.to_dict()
 # create an instance of SharedWithAccount from a dict
 shared_with_account_from_dict = SharedWithAccount.from_dict(shared_with_account_dict)

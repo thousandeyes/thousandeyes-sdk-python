@@ -22,6 +22,7 @@ print(sip_server_tests_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 sip_server_tests_dict = sip_server_tests_instance.to_dict()
 # create an instance of SipServerTests from a dict
 sip_server_tests_from_dict = SipServerTests.from_dict(sip_server_tests_dict)

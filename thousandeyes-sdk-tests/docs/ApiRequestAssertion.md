@@ -23,6 +23,7 @@ print(api_request_assertion_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_request_assertion_dict = api_request_assertion_instance.to_dict()
 # create an instance of ApiRequestAssertion from a dict
 api_request_assertion_from_dict = ApiRequestAssertion.from_dict(api_request_assertion_dict)

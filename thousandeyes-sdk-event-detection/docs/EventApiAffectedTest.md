@@ -26,6 +26,7 @@ print(event_api_affected_test_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 event_api_affected_test_dict = event_api_affected_test_instance.to_dict()
 # create an instance of EventApiAffectedTest from a dict
 event_api_affected_test_from_dict = EventApiAffectedTest.from_dict(event_api_affected_test_dict)

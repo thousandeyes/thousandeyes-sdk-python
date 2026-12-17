@@ -21,6 +21,7 @@ print(target_event_grouping_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 target_event_grouping_dict = target_event_grouping_instance.to_dict()
 # create an instance of TargetEventGrouping from a dict
 target_event_grouping_from_dict = TargetEventGrouping.from_dict(target_event_grouping_dict)

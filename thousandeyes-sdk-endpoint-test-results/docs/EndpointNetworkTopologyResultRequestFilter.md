@@ -33,6 +33,7 @@ print(endpoint_network_topology_result_request_filter_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 endpoint_network_topology_result_request_filter_dict = endpoint_network_topology_result_request_filter_instance.to_dict()
 # create an instance of EndpointNetworkTopologyResultRequestFilter from a dict
 endpoint_network_topology_result_request_filter_from_dict = EndpointNetworkTopologyResultRequestFilter.from_dict(endpoint_network_topology_result_request_filter_dict)

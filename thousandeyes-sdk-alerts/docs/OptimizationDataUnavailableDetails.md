@@ -22,6 +22,7 @@ print(optimization_data_unavailable_details_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 optimization_data_unavailable_details_dict = optimization_data_unavailable_details_instance.to_dict()
 # create an instance of OptimizationDataUnavailableDetails from a dict
 optimization_data_unavailable_details_from_dict = OptimizationDataUnavailableDetails.from_dict(optimization_data_unavailable_details_dict)

@@ -82,6 +82,7 @@ print(http_server_test_request_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 http_server_test_request_dict = http_server_test_request_instance.to_dict()
 # create an instance of HttpServerTestRequest from a dict
 http_server_test_request_from_dict = HttpServerTestRequest.from_dict(http_server_test_request_dict)

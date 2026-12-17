@@ -23,6 +23,7 @@ print(deployment_info_item_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 deployment_info_item_dict = deployment_info_item_instance.to_dict()
 # create an instance of DeploymentInfoItem from a dict
 deployment_info_item_from_dict = DeploymentInfoItem.from_dict(deployment_info_item_dict)

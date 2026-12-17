@@ -24,6 +24,7 @@ print(dashboard_layout_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 dashboard_layout_dict = dashboard_layout_instance.to_dict()
 # create an instance of DashboardLayout from a dict
 dashboard_layout_from_dict = DashboardLayout.from_dict(dashboard_layout_dict)

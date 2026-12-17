@@ -42,6 +42,7 @@ print(rule_list_item_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 rule_list_item_dict = rule_list_item_instance.to_dict()
 # create an instance of RuleListItem from a dict
 rule_list_item_from_dict = RuleListItem.from_dict(rule_list_item_dict)

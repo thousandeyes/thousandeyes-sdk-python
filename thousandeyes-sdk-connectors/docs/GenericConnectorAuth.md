@@ -31,6 +31,7 @@ generic_connector_auth_wrapped = GenericConnectorAuth(actual_instance=generic_co
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 generic_connector_auth_dict = generic_connector_auth_instance.to_dict()
 # create an instance of GenericConnectorAuth from a dict
 generic_connector_auth_from_dict = GenericConnectorAuth.from_dict(generic_connector_auth_dict)

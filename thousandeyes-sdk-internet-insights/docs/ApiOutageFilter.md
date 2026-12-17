@@ -28,6 +28,7 @@ print(api_outage_filter_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_outage_filter_dict = api_outage_filter_instance.to_dict()
 # create an instance of ApiOutageFilter from a dict
 api_outage_filter_from_dict = ApiOutageFilter.from_dict(api_outage_filter_dict)

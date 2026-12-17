@@ -22,6 +22,7 @@ print(webhook_operations_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 webhook_operations_dict = webhook_operations_instance.to_dict()
 # create an instance of WebhookOperations from a dict
 webhook_operations_from_dict = WebhookOperations.from_dict(webhook_operations_dict)

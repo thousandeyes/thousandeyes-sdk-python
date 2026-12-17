@@ -28,6 +28,7 @@ print(panorama_connector_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 panorama_connector_dict = panorama_connector_instance.to_dict()
 # create an instance of PanoramaConnector from a dict
 panorama_connector_from_dict = PanoramaConnector.from_dict(panorama_connector_dict)

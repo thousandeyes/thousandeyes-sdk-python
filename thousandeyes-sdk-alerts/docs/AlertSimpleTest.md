@@ -35,6 +35,7 @@ print(alert_simple_test_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 alert_simple_test_dict = alert_simple_test_instance.to_dict()
 # create an instance of AlertSimpleTest from a dict
 alert_simple_test_from_dict = AlertSimpleTest.from_dict(alert_simple_test_dict)

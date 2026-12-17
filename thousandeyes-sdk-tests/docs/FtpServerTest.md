@@ -60,6 +60,7 @@ print(ftp_server_test_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 ftp_server_test_dict = ftp_server_test_instance.to_dict()
 # create an instance of FtpServerTest from a dict
 ftp_server_test_from_dict = FtpServerTest.from_dict(ftp_server_test_dict)

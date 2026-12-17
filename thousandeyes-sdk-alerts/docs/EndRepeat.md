@@ -24,6 +24,7 @@ print(end_repeat_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 end_repeat_dict = end_repeat_instance.to_dict()
 # create an instance of EndRepeat from a dict
 end_repeat_from_dict = EndRepeat.from_dict(end_repeat_dict)

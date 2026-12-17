@@ -25,6 +25,7 @@ print(api_test_results_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_test_results_dict = api_test_results_instance.to_dict()
 # create an instance of ApiTestResults from a dict
 api_test_results_from_dict = ApiTestResults.from_dict(api_test_results_dict)

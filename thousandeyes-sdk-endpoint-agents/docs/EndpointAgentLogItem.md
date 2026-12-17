@@ -27,6 +27,7 @@ print(endpoint_agent_log_item_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 endpoint_agent_log_item_dict = endpoint_agent_log_item_instance.to_dict()
 # create an instance of EndpointAgentLogItem from a dict
 endpoint_agent_log_item_from_dict = EndpointAgentLogItem.from_dict(endpoint_agent_log_item_dict)

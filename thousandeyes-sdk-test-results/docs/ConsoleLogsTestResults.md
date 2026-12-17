@@ -23,6 +23,7 @@ print(console_logs_test_results_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 console_logs_test_results_dict = console_logs_test_results_instance.to_dict()
 # create an instance of ConsoleLogsTestResults from a dict
 console_logs_test_results_from_dict = ConsoleLogsTestResults.from_dict(console_logs_test_results_dict)

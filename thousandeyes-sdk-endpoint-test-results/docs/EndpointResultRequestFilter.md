@@ -32,6 +32,7 @@ print(endpoint_result_request_filter_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 endpoint_result_request_filter_dict = endpoint_result_request_filter_instance.to_dict()
 # create an instance of EndpointResultRequestFilter from a dict
 endpoint_result_request_filter_from_dict = EndpointResultRequestFilter.from_dict(endpoint_result_request_filter_dict)

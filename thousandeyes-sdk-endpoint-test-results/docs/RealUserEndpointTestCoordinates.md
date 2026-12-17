@@ -24,6 +24,7 @@ print(real_user_endpoint_test_coordinates_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 real_user_endpoint_test_coordinates_dict = real_user_endpoint_test_coordinates_instance.to_dict()
 # create an instance of RealUserEndpointTestCoordinates from a dict
 real_user_endpoint_test_coordinates_from_dict = RealUserEndpointTestCoordinates.from_dict(real_user_endpoint_test_coordinates_dict)

@@ -32,6 +32,7 @@ print(page_load_test_result_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 page_load_test_result_dict = page_load_test_result_instance.to_dict()
 # create an instance of PageLoadTestResult from a dict
 page_load_test_result_from_dict = PageLoadTestResult.from_dict(page_load_test_result_dict)
