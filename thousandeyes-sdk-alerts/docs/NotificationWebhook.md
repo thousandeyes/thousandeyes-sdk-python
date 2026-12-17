@@ -23,7 +23,8 @@ notification_webhook_instance = NotificationWebhook.from_json(json)
 # print the JSON string representation of the object
 print(notification_webhook_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 notification_webhook_dict = notification_webhook_instance.to_dict()
 # create an instance of NotificationWebhook from a dict
 notification_webhook_from_dict = NotificationWebhook.from_dict(notification_webhook_dict)

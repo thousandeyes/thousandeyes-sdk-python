@@ -20,7 +20,8 @@ internet_insights_api_affected_agent_instance = InternetInsightsApiAffectedAgent
 # print the JSON string representation of the object
 print(internet_insights_api_affected_agent_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 internet_insights_api_affected_agent_dict = internet_insights_api_affected_agent_instance.to_dict()
 # create an instance of InternetInsightsApiAffectedAgent from a dict
 internet_insights_api_affected_agent_from_dict = InternetInsightsApiAffectedAgent.from_dict(internet_insights_api_affected_agent_dict)

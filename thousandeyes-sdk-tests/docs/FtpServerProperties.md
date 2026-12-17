@@ -38,7 +38,8 @@ ftp_server_properties_instance = FtpServerProperties.from_json(json)
 # print the JSON string representation of the object
 print(ftp_server_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 ftp_server_properties_dict = ftp_server_properties_instance.to_dict()
 # create an instance of FtpServerProperties from a dict
 ftp_server_properties_from_dict = FtpServerProperties.from_dict(ftp_server_properties_dict)

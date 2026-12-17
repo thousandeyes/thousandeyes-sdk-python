@@ -23,7 +23,8 @@ endpoint_monitoring_settings_instance = EndpointMonitoringSettings.from_json(jso
 # print the JSON string representation of the object
 print(endpoint_monitoring_settings_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_monitoring_settings_dict = endpoint_monitoring_settings_instance.to_dict()
 # create an instance of EndpointMonitoringSettings from a dict
 endpoint_monitoring_settings_from_dict = EndpointMonitoringSettings.from_dict(endpoint_monitoring_settings_dict)

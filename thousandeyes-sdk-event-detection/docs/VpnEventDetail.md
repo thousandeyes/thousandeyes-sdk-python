@@ -34,7 +34,8 @@ vpn_event_detail_instance = VpnEventDetail.from_json(json)
 # print the JSON string representation of the object
 print(vpn_event_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 vpn_event_detail_dict = vpn_event_detail_instance.to_dict()
 # create an instance of VpnEventDetail from a dict
 vpn_event_detail_from_dict = VpnEventDetail.from_dict(vpn_event_detail_dict)

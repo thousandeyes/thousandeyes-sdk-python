@@ -21,7 +21,8 @@ test_label_instance = TestLabel.from_json(json)
 # print the JSON string representation of the object
 print(test_label_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_label_dict = test_label_instance.to_dict()
 # create an instance of TestLabel from a dict
 test_label_from_dict = TestLabel.from_dict(test_label_dict)

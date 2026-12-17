@@ -37,7 +37,8 @@ dynamic_test_instance = DynamicTest.from_json(json)
 # print the JSON string representation of the object
 print(dynamic_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dynamic_test_dict = dynamic_test_instance.to_dict()
 # create an instance of DynamicTest from a dict
 dynamic_test_from_dict = DynamicTest.from_dict(dynamic_test_dict)

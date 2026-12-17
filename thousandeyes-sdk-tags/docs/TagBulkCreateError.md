@@ -21,7 +21,8 @@ tag_bulk_create_error_instance = TagBulkCreateError.from_json(json)
 # print the JSON string representation of the object
 print(tag_bulk_create_error_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 tag_bulk_create_error_dict = tag_bulk_create_error_instance.to_dict()
 # create an instance of TagBulkCreateError from a dict
 tag_bulk_create_error_from_dict = TagBulkCreateError.from_dict(tag_bulk_create_error_dict)

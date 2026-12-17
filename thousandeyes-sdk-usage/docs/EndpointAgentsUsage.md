@@ -21,7 +21,8 @@ endpoint_agents_usage_instance = EndpointAgentsUsage.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_agents_usage_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_agents_usage_dict = endpoint_agents_usage_instance.to_dict()
 # create an instance of EndpointAgentsUsage from a dict
 endpoint_agents_usage_from_dict = EndpointAgentsUsage.from_dict(endpoint_agents_usage_dict)

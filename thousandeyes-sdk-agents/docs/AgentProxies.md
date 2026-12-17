@@ -20,7 +20,8 @@ agent_proxies_instance = AgentProxies.from_json(json)
 # print the JSON string representation of the object
 print(agent_proxies_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 agent_proxies_dict = agent_proxies_instance.to_dict()
 # create an instance of AgentProxies from a dict
 agent_proxies_from_dict = AgentProxies.from_dict(agent_proxies_dict)

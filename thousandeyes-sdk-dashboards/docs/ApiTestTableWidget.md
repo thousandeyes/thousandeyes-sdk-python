@@ -37,7 +37,8 @@ api_test_table_widget_instance = ApiTestTableWidget.from_json(json)
 # print the JSON string representation of the object
 print(api_test_table_widget_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_test_table_widget_dict = api_test_table_widget_instance.to_dict()
 # create an instance of ApiTestTableWidget from a dict
 api_test_table_widget_from_dict = ApiTestTableWidget.from_dict(api_test_table_widget_dict)

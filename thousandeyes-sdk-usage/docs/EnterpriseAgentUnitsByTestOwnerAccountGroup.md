@@ -24,7 +24,8 @@ enterprise_agent_units_by_test_owner_account_group_instance = EnterpriseAgentUni
 # print the JSON string representation of the object
 print(enterprise_agent_units_by_test_owner_account_group_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 enterprise_agent_units_by_test_owner_account_group_dict = enterprise_agent_units_by_test_owner_account_group_instance.to_dict()
 # create an instance of EnterpriseAgentUnitsByTestOwnerAccountGroup from a dict
 enterprise_agent_units_by_test_owner_account_group_from_dict = EnterpriseAgentUnitsByTestOwnerAccountGroup.from_dict(enterprise_agent_units_by_test_owner_account_group_dict)

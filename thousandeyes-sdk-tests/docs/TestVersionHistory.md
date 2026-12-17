@@ -22,7 +22,8 @@ test_version_history_instance = TestVersionHistory.from_json(json)
 # print the JSON string representation of the object
 print(test_version_history_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_version_history_dict = test_version_history_instance.to_dict()
 # create an instance of TestVersionHistory from a dict
 test_version_history_from_dict = TestVersionHistory.from_dict(test_version_history_dict)

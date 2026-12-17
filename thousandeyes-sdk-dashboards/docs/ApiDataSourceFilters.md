@@ -21,7 +21,8 @@ api_data_source_filters_instance = ApiDataSourceFilters.from_json(json)
 # print the JSON string representation of the object
 print(api_data_source_filters_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_data_source_filters_dict = api_data_source_filters_instance.to_dict()
 # create an instance of ApiDataSourceFilters from a dict
 api_data_source_filters_from_dict = ApiDataSourceFilters.from_dict(api_data_source_filters_dict)

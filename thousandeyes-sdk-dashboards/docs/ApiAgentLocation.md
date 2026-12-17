@@ -22,7 +22,8 @@ api_agent_location_instance = ApiAgentLocation.from_json(json)
 # print the JSON string representation of the object
 print(api_agent_location_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_agent_location_dict = api_agent_location_instance.to_dict()
 # create an instance of ApiAgentLocation from a dict
 api_agent_location_from_dict = ApiAgentLocation.from_dict(api_agent_location_dict)

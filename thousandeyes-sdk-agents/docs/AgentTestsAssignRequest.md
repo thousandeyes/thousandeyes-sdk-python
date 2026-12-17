@@ -19,7 +19,8 @@ agent_tests_assign_request_instance = AgentTestsAssignRequest.from_json(json)
 # print the JSON string representation of the object
 print(agent_tests_assign_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 agent_tests_assign_request_dict = agent_tests_assign_request_instance.to_dict()
 # create an instance of AgentTestsAssignRequest from a dict
 agent_tests_assign_request_from_dict = AgentTestsAssignRequest.from_dict(agent_tests_assign_request_dict)

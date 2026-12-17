@@ -55,7 +55,7 @@ class UserRequest(BaseModel):
         """Create an instance of UserRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -63,22 +63,28 @@ class UserRequest(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each item in account_group_roles (list)
         _items = []
-        if self.account_group_roles:
+        if "account_group_roles" not in excluded_fields and self.account_group_roles:
             for _item in self.account_group_roles:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['accountGroupRoles'] = _items
         return _dict
 

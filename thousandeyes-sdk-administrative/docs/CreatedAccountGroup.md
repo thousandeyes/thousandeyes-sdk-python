@@ -26,7 +26,8 @@ created_account_group_instance = CreatedAccountGroup.from_json(json)
 # print the JSON string representation of the object
 print(created_account_group_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 created_account_group_dict = created_account_group_instance.to_dict()
 # create an instance of CreatedAccountGroup from a dict
 created_account_group_from_dict = CreatedAccountGroup.from_dict(created_account_group_dict)

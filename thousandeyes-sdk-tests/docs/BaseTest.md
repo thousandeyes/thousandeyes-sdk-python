@@ -22,7 +22,8 @@ base_test_instance = BaseTest.from_json(json)
 # print the JSON string representation of the object
 print(base_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 base_test_dict = base_test_instance.to_dict()
 # create an instance of BaseTest from a dict
 base_test_from_dict = BaseTest.from_dict(base_test_dict)

@@ -49,7 +49,8 @@ unexpanded_agent_to_agent_test_instance = UnexpandedAgentToAgentTest.from_json(j
 # print the JSON string representation of the object
 print(unexpanded_agent_to_agent_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 unexpanded_agent_to_agent_test_dict = unexpanded_agent_to_agent_test_instance.to_dict()
 # create an instance of UnexpandedAgentToAgentTest from a dict
 unexpanded_agent_to_agent_test_from_dict = UnexpandedAgentToAgentTest.from_dict(unexpanded_agent_to_agent_test_dict)

@@ -23,7 +23,8 @@ rtp_stream_test_results_instance = RtpStreamTestResults.from_json(json)
 # print the JSON string representation of the object
 print(rtp_stream_test_results_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 rtp_stream_test_results_dict = rtp_stream_test_results_instance.to_dict()
 # create an instance of RtpStreamTestResults from a dict
 rtp_stream_test_results_from_dict = RtpStreamTestResults.from_dict(rtp_stream_test_results_dict)

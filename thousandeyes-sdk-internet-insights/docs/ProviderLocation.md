@@ -20,7 +20,8 @@ provider_location_instance = ProviderLocation.from_json(json)
 # print the JSON string representation of the object
 print(provider_location_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 provider_location_dict = provider_location_instance.to_dict()
 # create an instance of ProviderLocation from a dict
 provider_location_from_dict = ProviderLocation.from_dict(provider_location_dict)

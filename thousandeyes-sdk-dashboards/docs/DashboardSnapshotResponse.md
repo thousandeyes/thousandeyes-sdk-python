@@ -20,7 +20,8 @@ dashboard_snapshot_response_instance = DashboardSnapshotResponse.from_json(json)
 # print the JSON string representation of the object
 print(dashboard_snapshot_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dashboard_snapshot_response_dict = dashboard_snapshot_response_instance.to_dict()
 # create an instance of DashboardSnapshotResponse from a dict
 dashboard_snapshot_response_from_dict = DashboardSnapshotResponse.from_dict(dashboard_snapshot_response_dict)

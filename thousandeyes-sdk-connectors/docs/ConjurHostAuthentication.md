@@ -21,7 +21,8 @@ conjur_host_authentication_instance = ConjurHostAuthentication.from_json(json)
 # print the JSON string representation of the object
 print(conjur_host_authentication_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 conjur_host_authentication_dict = conjur_host_authentication_instance.to_dict()
 # create an instance of ConjurHostAuthentication from a dict
 conjur_host_authentication_from_dict = ConjurHostAuthentication.from_dict(conjur_host_authentication_dict)

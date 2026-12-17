@@ -21,7 +21,8 @@ affected_targets_instance = AffectedTargets.from_json(json)
 # print the JSON string representation of the object
 print(affected_targets_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 affected_targets_dict = affected_targets_instance.to_dict()
 # create an instance of AffectedTargets from a dict
 affected_targets_from_dict = AffectedTargets.from_dict(affected_targets_dict)

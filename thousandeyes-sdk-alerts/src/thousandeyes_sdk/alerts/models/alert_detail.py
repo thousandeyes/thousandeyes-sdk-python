@@ -72,7 +72,7 @@ class AlertDetail(BaseModel):
         """Create an instance of AlertDetail from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -80,38 +80,44 @@ class AlertDetail(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "id",
-            "start_date",
-            "end_date",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "id",
+                "start_date",
+                "end_date",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of meta
-        if self.meta:
-            _dict['meta'] = self.meta.to_dict()
+        if "meta" not in excluded_fields and self.meta:
+            _dict['meta'] = self.meta.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of each item in details (list)
         _items = []
-        if self.details:
+        if "details" not in excluded_fields and self.details:
             for _item in self.details:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['details'] = _items
         # override the default output from pydantic by calling `to_dict()` of embedded
-        if self.embedded:
-            _dict['_embedded'] = self.embedded.to_dict()
+        if "embedded" not in excluded_fields and self.embedded:
+            _dict['_embedded'] = self.embedded.to_dict(**_nested_kwargs)
         return _dict
 
     @classmethod

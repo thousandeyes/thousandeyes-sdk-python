@@ -32,7 +32,8 @@ snapshot_test_instance = SnapshotTest.from_json(json)
 # print the JSON string representation of the object
 print(snapshot_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 snapshot_test_dict = snapshot_test_instance.to_dict()
 # create an instance of SnapshotTest from a dict
 snapshot_test_from_dict = SnapshotTest.from_dict(snapshot_test_dict)

@@ -20,7 +20,8 @@ endpoint_probe_connection_score_instance = EndpointProbeConnectionScore.from_jso
 # print the JSON string representation of the object
 print(endpoint_probe_connection_score_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_probe_connection_score_dict = endpoint_probe_connection_score_instance.to_dict()
 # create an instance of EndpointProbeConnectionScore from a dict
 endpoint_probe_connection_score_from_dict = EndpointProbeConnectionScore.from_dict(endpoint_probe_connection_score_dict)

@@ -20,7 +20,8 @@ alerts_instance = Alerts.from_json(json)
 # print the JSON string representation of the object
 print(alerts_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 alerts_dict = alerts_instance.to_dict()
 # create an instance of Alerts from a dict
 alerts_from_dict = Alerts.from_dict(alerts_dict)

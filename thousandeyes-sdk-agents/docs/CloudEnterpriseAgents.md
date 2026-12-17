@@ -20,7 +20,8 @@ cloud_enterprise_agents_instance = CloudEnterpriseAgents.from_json(json)
 # print the JSON string representation of the object
 print(cloud_enterprise_agents_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 cloud_enterprise_agents_dict = cloud_enterprise_agents_instance.to_dict()
 # create an instance of CloudEnterpriseAgents from a dict
 cloud_enterprise_agents_from_dict = CloudEnterpriseAgents.from_dict(cloud_enterprise_agents_dict)

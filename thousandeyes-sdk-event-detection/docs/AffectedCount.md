@@ -20,7 +20,8 @@ affected_count_instance = AffectedCount.from_json(json)
 # print the JSON string representation of the object
 print(affected_count_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 affected_count_dict = affected_count_instance.to_dict()
 # create an instance of AffectedCount from a dict
 affected_count_from_dict = AffectedCount.from_dict(affected_count_dict)

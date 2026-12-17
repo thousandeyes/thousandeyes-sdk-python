@@ -20,7 +20,8 @@ api_catalog_provider_response_instance = ApiCatalogProviderResponse.from_json(js
 # print the JSON string representation of the object
 print(api_catalog_provider_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_catalog_provider_response_dict = api_catalog_provider_response_instance.to_dict()
 # create an instance of ApiCatalogProviderResponse from a dict
 api_catalog_provider_response_from_dict = ApiCatalogProviderResponse.from_dict(api_catalog_provider_response_dict)

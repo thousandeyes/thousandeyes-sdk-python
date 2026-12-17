@@ -29,7 +29,8 @@ webhook_operation_instance = WebhookOperation.from_json(json)
 # print the JSON string representation of the object
 print(webhook_operation_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 webhook_operation_dict = webhook_operation_instance.to_dict()
 # create an instance of WebhookOperation from a dict
 webhook_operation_from_dict = WebhookOperation.from_dict(webhook_operation_dict)

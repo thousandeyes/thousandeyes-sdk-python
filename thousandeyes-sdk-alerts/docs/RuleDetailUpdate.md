@@ -40,7 +40,8 @@ rule_detail_update_instance = RuleDetailUpdate.from_json(json)
 # print the JSON string representation of the object
 print(rule_detail_update_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 rule_detail_update_dict = rule_detail_update_instance.to_dict()
 # create an instance of RuleDetailUpdate from a dict
 rule_detail_update_from_dict = RuleDetailUpdate.from_dict(rule_detail_update_dict)

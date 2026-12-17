@@ -20,7 +20,8 @@ organization_quota_instance = OrganizationQuota.from_json(json)
 # print the JSON string representation of the object
 print(organization_quota_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 organization_quota_dict = organization_quota_instance.to_dict()
 # create an instance of OrganizationQuota from a dict
 organization_quota_from_dict = OrganizationQuota.from_dict(organization_quota_dict)

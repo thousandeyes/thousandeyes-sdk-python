@@ -21,7 +21,8 @@ api_request_assertion_instance = ApiRequestAssertion.from_json(json)
 # print the JSON string representation of the object
 print(api_request_assertion_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_request_assertion_dict = api_request_assertion_instance.to_dict()
 # create an instance of ApiRequestAssertion from a dict
 api_request_assertion_from_dict = ApiRequestAssertion.from_dict(api_request_assertion_dict)

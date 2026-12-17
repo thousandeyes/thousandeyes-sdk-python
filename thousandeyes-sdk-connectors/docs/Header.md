@@ -20,7 +20,8 @@ header_instance = Header.from_json(json)
 # print the JSON string representation of the object
 print(header_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 header_dict = header_instance.to_dict()
 # create an instance of Header from a dict
 header_from_dict = Header.from_dict(header_dict)

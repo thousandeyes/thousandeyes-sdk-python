@@ -71,7 +71,7 @@ class DnsServerResponse(BaseModel):
         """Create an instance of DnsServerResponse from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -79,51 +79,57 @@ class DnsServerResponse(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "id",
-            "authoritative_answer",
-            "truncation",
-            "recursion_desired",
-            "recursion_available",
-            "zero",
-            "authentic_data",
-            "checking_disabled",
-            "dns_resolver",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "id",
+                "authoritative_answer",
+                "truncation",
+                "recursion_desired",
+                "recursion_available",
+                "zero",
+                "authentic_data",
+                "checking_disabled",
+                "dns_resolver",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each item in question (list)
         _items = []
-        if self.question:
+        if "question" not in excluded_fields and self.question:
             for _item in self.question:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['question'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in answer (list)
         _items = []
-        if self.answer:
+        if "answer" not in excluded_fields and self.answer:
             for _item in self.answer:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['answer'] = _items
         # override the default output from pydantic by calling `to_dict()` of timing
-        if self.timing:
-            _dict['timing'] = self.timing.to_dict()
+        if "timing" not in excluded_fields and self.timing:
+            _dict['timing'] = self.timing.to_dict(**_nested_kwargs)
         return _dict
 
     @classmethod

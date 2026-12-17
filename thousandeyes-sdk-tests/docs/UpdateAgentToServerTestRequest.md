@@ -47,7 +47,8 @@ update_agent_to_server_test_request_instance = UpdateAgentToServerTestRequest.fr
 # print the JSON string representation of the object
 print(update_agent_to_server_test_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 update_agent_to_server_test_request_dict = update_agent_to_server_test_request_instance.to_dict()
 # create an instance of UpdateAgentToServerTestRequest from a dict
 update_agent_to_server_test_request_from_dict = UpdateAgentToServerTestRequest.from_dict(update_agent_to_server_test_request_dict)

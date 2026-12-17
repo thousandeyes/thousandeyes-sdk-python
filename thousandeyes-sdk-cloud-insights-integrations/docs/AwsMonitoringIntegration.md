@@ -25,7 +25,8 @@ aws_monitoring_integration_instance = AwsMonitoringIntegration.from_json(json)
 # print the JSON string representation of the object
 print(aws_monitoring_integration_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 aws_monitoring_integration_dict = aws_monitoring_integration_instance.to_dict()
 # create an instance of AwsMonitoringIntegration from a dict
 aws_monitoring_integration_from_dict = AwsMonitoringIntegration.from_dict(aws_monitoring_integration_dict)

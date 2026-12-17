@@ -33,7 +33,8 @@ alert_simple_test_instance = AlertSimpleTest.from_json(json)
 # print the JSON string representation of the object
 print(alert_simple_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 alert_simple_test_dict = alert_simple_test_instance.to_dict()
 # create an instance of AlertSimpleTest from a dict
 alert_simple_test_from_dict = AlertSimpleTest.from_dict(alert_simple_test_dict)

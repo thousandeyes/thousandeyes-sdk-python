@@ -20,7 +20,8 @@ generic_connectors_instance = GenericConnectors.from_json(json)
 # print the JSON string representation of the object
 print(generic_connectors_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 generic_connectors_dict = generic_connectors_instance.to_dict()
 # create an instance of GenericConnectors from a dict
 generic_connectors_from_dict = GenericConnectors.from_dict(generic_connectors_dict)

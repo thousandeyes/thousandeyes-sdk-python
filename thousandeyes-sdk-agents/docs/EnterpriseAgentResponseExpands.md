@@ -23,7 +23,8 @@ enterprise_agent_response_expands_instance = EnterpriseAgentResponseExpands.from
 # print the JSON string representation of the object
 print(enterprise_agent_response_expands_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 enterprise_agent_response_expands_dict = enterprise_agent_response_expands_instance.to_dict()
 # create an instance of EnterpriseAgentResponseExpands from a dict
 enterprise_agent_response_expands_from_dict = EnterpriseAgentResponseExpands.from_dict(enterprise_agent_response_expands_dict)

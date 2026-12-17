@@ -29,7 +29,8 @@ dashboard_schedule_request_instance = DashboardScheduleRequest.from_json(json)
 # print the JSON string representation of the object
 print(dashboard_schedule_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dashboard_schedule_request_dict = dashboard_schedule_request_instance.to_dict()
 # create an instance of DashboardScheduleRequest from a dict
 dashboard_schedule_request_from_dict = DashboardScheduleRequest.from_dict(dashboard_schedule_request_dict)

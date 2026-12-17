@@ -19,7 +19,8 @@ quotas_unassign_instance = QuotasUnassign.from_json(json)
 # print the JSON string representation of the object
 print(quotas_unassign_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 quotas_unassign_dict = quotas_unassign_instance.to_dict()
 # create an instance of QuotasUnassign from a dict
 quotas_unassign_from_dict = QuotasUnassign.from_dict(quotas_unassign_dict)

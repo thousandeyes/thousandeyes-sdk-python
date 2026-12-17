@@ -20,7 +20,8 @@ unauthorized_error_instance = UnauthorizedError.from_json(json)
 # print the JSON string representation of the object
 print(unauthorized_error_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 unauthorized_error_dict = unauthorized_error_instance.to_dict()
 # create an instance of UnauthorizedError from a dict
 unauthorized_error_from_dict = UnauthorizedError.from_dict(unauthorized_error_dict)

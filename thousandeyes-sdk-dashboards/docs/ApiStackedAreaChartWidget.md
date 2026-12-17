@@ -40,7 +40,8 @@ api_stacked_area_chart_widget_instance = ApiStackedAreaChartWidget.from_json(jso
 # print the JSON string representation of the object
 print(api_stacked_area_chart_widget_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_stacked_area_chart_widget_dict = api_stacked_area_chart_widget_instance.to_dict()
 # create an instance of ApiStackedAreaChartWidget from a dict
 api_stacked_area_chart_widget_from_dict = ApiStackedAreaChartWidget.from_dict(api_stacked_area_chart_widget_dict)

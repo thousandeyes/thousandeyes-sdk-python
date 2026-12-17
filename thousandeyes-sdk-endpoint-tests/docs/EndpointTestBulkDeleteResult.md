@@ -19,7 +19,8 @@ endpoint_test_bulk_delete_result_instance = EndpointTestBulkDeleteResult.from_js
 # print the JSON string representation of the object
 print(endpoint_test_bulk_delete_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_test_bulk_delete_result_dict = endpoint_test_bulk_delete_result_instance.to_dict()
 # create an instance of EndpointTestBulkDeleteResult from a dict
 endpoint_test_bulk_delete_result_from_dict = EndpointTestBulkDeleteResult.from_dict(endpoint_test_bulk_delete_result_dict)

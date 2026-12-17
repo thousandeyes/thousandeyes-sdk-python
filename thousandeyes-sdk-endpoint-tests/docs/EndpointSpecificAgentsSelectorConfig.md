@@ -22,7 +22,8 @@ endpoint_specific_agents_selector_config_instance = EndpointSpecificAgentsSelect
 # print the JSON string representation of the object
 print(endpoint_specific_agents_selector_config_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_specific_agents_selector_config_dict = endpoint_specific_agents_selector_config_instance.to_dict()
 # create an instance of EndpointSpecificAgentsSelectorConfig from a dict
 endpoint_specific_agents_selector_config_from_dict = EndpointSpecificAgentsSelectorConfig.from_dict(endpoint_specific_agents_selector_config_dict)

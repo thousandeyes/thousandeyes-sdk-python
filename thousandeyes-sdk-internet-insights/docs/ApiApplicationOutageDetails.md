@@ -33,7 +33,8 @@ api_application_outage_details_instance = ApiApplicationOutageDetails.from_json(
 # print the JSON string representation of the object
 print(api_application_outage_details_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_application_outage_details_dict = api_application_outage_details_instance.to_dict()
 # create an instance of ApiApplicationOutageDetails from a dict
 api_application_outage_details_from_dict = ApiApplicationOutageDetails.from_dict(api_application_outage_details_dict)

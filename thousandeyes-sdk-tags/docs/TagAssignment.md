@@ -19,7 +19,8 @@ tag_assignment_instance = TagAssignment.from_json(json)
 # print the JSON string representation of the object
 print(tag_assignment_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 tag_assignment_dict = tag_assignment_instance.to_dict()
 # create an instance of TagAssignment from a dict
 tag_assignment_from_dict = TagAssignment.from_dict(tag_assignment_dict)

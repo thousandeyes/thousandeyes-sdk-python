@@ -20,7 +20,8 @@ dashboard_layout_details_instance = DashboardLayoutDetails.from_json(json)
 # print the JSON string representation of the object
 print(dashboard_layout_details_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dashboard_layout_details_dict = dashboard_layout_details_instance.to_dict()
 # create an instance of DashboardLayoutDetails from a dict
 dashboard_layout_details_from_dict = DashboardLayoutDetails.from_dict(dashboard_layout_details_dict)

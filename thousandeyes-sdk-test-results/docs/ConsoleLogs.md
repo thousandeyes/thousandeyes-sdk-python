@@ -22,7 +22,8 @@ console_logs_instance = ConsoleLogs.from_json(json)
 # print the JSON string representation of the object
 print(console_logs_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 console_logs_dict = console_logs_instance.to_dict()
 # create an instance of ConsoleLogs from a dict
 console_logs_from_dict = ConsoleLogs.from_dict(console_logs_dict)

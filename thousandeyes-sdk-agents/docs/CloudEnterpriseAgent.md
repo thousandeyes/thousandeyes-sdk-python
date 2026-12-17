@@ -24,7 +24,8 @@ print(type(cloud_enterprise_agent_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 cloud_enterprise_agent_wrapped = CloudEnterpriseAgent(actual_instance=cloud_enterprise_agent_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 cloud_enterprise_agent_dict = cloud_enterprise_agent_instance.to_dict()
 # create an instance of CloudEnterpriseAgent from a dict
 cloud_enterprise_agent_from_dict = CloudEnterpriseAgent.from_dict(cloud_enterprise_agent_dict)

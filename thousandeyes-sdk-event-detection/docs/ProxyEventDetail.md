@@ -34,7 +34,8 @@ proxy_event_detail_instance = ProxyEventDetail.from_json(json)
 # print the JSON string representation of the object
 print(proxy_event_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 proxy_event_detail_dict = proxy_event_detail_instance.to_dict()
 # create an instance of ProxyEventDetail from a dict
 proxy_event_detail_from_dict = ProxyEventDetail.from_dict(proxy_event_detail_dict)

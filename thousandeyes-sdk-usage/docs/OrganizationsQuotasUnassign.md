@@ -19,7 +19,8 @@ organizations_quotas_unassign_instance = OrganizationsQuotasUnassign.from_json(j
 # print the JSON string representation of the object
 print(organizations_quotas_unassign_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 organizations_quotas_unassign_dict = organizations_quotas_unassign_instance.to_dict()
 # create an instance of OrganizationsQuotasUnassign from a dict
 organizations_quotas_unassign_from_dict = OrganizationsQuotasUnassign.from_dict(organizations_quotas_unassign_dict)

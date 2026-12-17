@@ -23,7 +23,8 @@ application_metrics_instance = ApplicationMetrics.from_json(json)
 # print the JSON string representation of the object
 print(application_metrics_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 application_metrics_dict = application_metrics_instance.to_dict()
 # create an instance of ApplicationMetrics from a dict
 application_metrics_from_dict = ApplicationMetrics.from_dict(application_metrics_dict)

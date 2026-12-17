@@ -25,7 +25,8 @@ endpoint_test_bulk_delete_validation_error_instance = EndpointTestBulkDeleteVali
 # print the JSON string representation of the object
 print(endpoint_test_bulk_delete_validation_error_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_test_bulk_delete_validation_error_dict = endpoint_test_bulk_delete_validation_error_instance.to_dict()
 # create an instance of EndpointTestBulkDeleteValidationError from a dict
 endpoint_test_bulk_delete_validation_error_from_dict = EndpointTestBulkDeleteValidationError.from_dict(endpoint_test_bulk_delete_validation_error_dict)

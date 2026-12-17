@@ -36,7 +36,8 @@ tag_instance = Tag.from_json(json)
 # print the JSON string representation of the object
 print(tag_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 tag_dict = tag_instance.to_dict()
 # create an instance of Tag from a dict
 tag_from_dict = Tag.from_dict(tag_dict)

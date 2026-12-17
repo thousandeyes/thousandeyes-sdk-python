@@ -22,7 +22,8 @@ api_test_table_graphlets_data_instance = ApiTestTableGraphletsData.from_json(jso
 # print the JSON string representation of the object
 print(api_test_table_graphlets_data_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_test_table_graphlets_data_dict = api_test_table_graphlets_data_instance.to_dict()
 # create an instance of ApiTestTableGraphletsData from a dict
 api_test_table_graphlets_data_from_dict = ApiTestTableGraphletsData.from_dict(api_test_table_graphlets_data_dict)

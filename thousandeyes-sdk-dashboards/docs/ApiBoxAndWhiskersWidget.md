@@ -39,7 +39,8 @@ api_box_and_whiskers_widget_instance = ApiBoxAndWhiskersWidget.from_json(json)
 # print the JSON string representation of the object
 print(api_box_and_whiskers_widget_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_box_and_whiskers_widget_dict = api_box_and_whiskers_widget_instance.to_dict()
 # create an instance of ApiBoxAndWhiskersWidget from a dict
 api_box_and_whiskers_widget_from_dict = ApiBoxAndWhiskersWidget.from_dict(api_box_and_whiskers_widget_dict)

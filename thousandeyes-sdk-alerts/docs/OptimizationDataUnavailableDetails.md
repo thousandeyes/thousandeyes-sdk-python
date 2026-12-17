@@ -20,7 +20,8 @@ optimization_data_unavailable_details_instance = OptimizationDataUnavailableDeta
 # print the JSON string representation of the object
 print(optimization_data_unavailable_details_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 optimization_data_unavailable_details_dict = optimization_data_unavailable_details_instance.to_dict()
 # create an instance of OptimizationDataUnavailableDetails from a dict
 optimization_data_unavailable_details_from_dict = OptimizationDataUnavailableDetails.from_dict(optimization_data_unavailable_details_dict)

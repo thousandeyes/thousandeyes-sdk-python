@@ -66,7 +66,7 @@ class RealUserEndpointTestNetwork(BaseModel):
         """Create an instance of RealUserEndpointTestNetwork from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -74,43 +74,49 @@ class RealUserEndpointTestNetwork(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "connect_rtt",
-            "is_icmp_blocked",
-            "errors",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "connect_rtt",
+                "is_icmp_blocked",
+                "errors",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of network_profile
-        if self.network_profile:
-            _dict['networkProfile'] = self.network_profile.to_dict()
+        if "network_profile" not in excluded_fields and self.network_profile:
+            _dict['networkProfile'] = self.network_profile.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of system_metrics
-        if self.system_metrics:
-            _dict['systemMetrics'] = self.system_metrics.to_dict()
+        if "system_metrics" not in excluded_fields and self.system_metrics:
+            _dict['systemMetrics'] = self.system_metrics.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of gateway_ping
-        if self.gateway_ping:
-            _dict['gatewayPing'] = self.gateway_ping.to_dict()
+        if "gateway_ping" not in excluded_fields and self.gateway_ping:
+            _dict['gatewayPing'] = self.gateway_ping.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of ping
-        if self.ping:
-            _dict['ping'] = self.ping.to_dict()
+        if "ping" not in excluded_fields and self.ping:
+            _dict['ping'] = self.ping.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of traceroute
-        if self.traceroute:
-            _dict['traceroute'] = self.traceroute.to_dict()
+        if "traceroute" not in excluded_fields and self.traceroute:
+            _dict['traceroute'] = self.traceroute.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of vpn_ping
-        if self.vpn_ping:
-            _dict['vpnPing'] = self.vpn_ping.to_dict()
+        if "vpn_ping" not in excluded_fields and self.vpn_ping:
+            _dict['vpnPing'] = self.vpn_ping.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of vpn_traceroute
-        if self.vpn_traceroute:
-            _dict['vpnTraceroute'] = self.vpn_traceroute.to_dict()
+        if "vpn_traceroute" not in excluded_fields and self.vpn_traceroute:
+            _dict['vpnTraceroute'] = self.vpn_traceroute.to_dict(**_nested_kwargs)
         return _dict
 
     @classmethod

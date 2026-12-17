@@ -26,7 +26,8 @@ print(type(endpoint_test_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 endpoint_test_wrapped = EndpointTest(actual_instance=endpoint_test_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_test_dict = endpoint_test_instance.to_dict()
 # create an instance of EndpointTest from a dict
 endpoint_test_from_dict = EndpointTest.from_dict(endpoint_test_dict)

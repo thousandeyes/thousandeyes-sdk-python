@@ -19,7 +19,8 @@ dns_name_event_grouping_instance = DnsNameEventGrouping.from_json(json)
 # print the JSON string representation of the object
 print(dns_name_event_grouping_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dns_name_event_grouping_dict = dns_name_event_grouping_instance.to_dict()
 # create an instance of DnsNameEventGrouping from a dict
 dns_name_event_grouping_from_dict = DnsNameEventGrouping.from_dict(dns_name_event_grouping_dict)

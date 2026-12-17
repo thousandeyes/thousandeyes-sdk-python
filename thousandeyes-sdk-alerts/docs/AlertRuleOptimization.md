@@ -28,7 +28,8 @@ alert_rule_optimization_instance = AlertRuleOptimization.from_json(json)
 # print the JSON string representation of the object
 print(alert_rule_optimization_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 alert_rule_optimization_dict = alert_rule_optimization_instance.to_dict()
 # create an instance of AlertRuleOptimization from a dict
 alert_rule_optimization_from_dict = AlertRuleOptimization.from_dict(alert_rule_optimization_dict)

@@ -28,7 +28,8 @@ endpoint_http_test_update_instance = EndpointHttpTestUpdate.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_http_test_update_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_http_test_update_dict = endpoint_http_test_update_instance.to_dict()
 # create an instance of EndpointHttpTestUpdate from a dict
 endpoint_http_test_update_from_dict = EndpointHttpTestUpdate.from_dict(endpoint_http_test_update_dict)
