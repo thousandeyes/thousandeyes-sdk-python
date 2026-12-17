@@ -36,6 +36,7 @@ print(api_dashboard_snapshot_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_dashboard_snapshot_dict = api_dashboard_snapshot_instance.to_dict()
 # create an instance of ApiDashboardSnapshot from a dict
 api_dashboard_snapshot_from_dict = ApiDashboardSnapshot.from_dict(api_dashboard_snapshot_dict)

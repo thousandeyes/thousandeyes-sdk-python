@@ -36,6 +36,7 @@ print(target_network_event_detail_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 target_network_event_detail_dict = target_network_event_detail_instance.to_dict()
 # create an instance of TargetNetworkEventDetail from a dict
 target_network_event_detail_from_dict = TargetNetworkEventDetail.from_dict(target_network_event_detail_dict)

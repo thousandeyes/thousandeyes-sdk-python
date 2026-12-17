@@ -29,6 +29,7 @@ print(target_network_ping_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 target_network_ping_dict = target_network_ping_instance.to_dict()
 # create an instance of TargetNetworkPing from a dict
 target_network_ping_from_dict = TargetNetworkPing.from_dict(target_network_ping_dict)

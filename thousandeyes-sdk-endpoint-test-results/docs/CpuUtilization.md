@@ -26,6 +26,7 @@ print(cpu_utilization_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 cpu_utilization_dict = cpu_utilization_instance.to_dict()
 # create an instance of CpuUtilization from a dict
 cpu_utilization_from_dict = CpuUtilization.from_dict(cpu_utilization_dict)

@@ -31,6 +31,7 @@ print(cellular_profile_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 cellular_profile_dict = cellular_profile_instance.to_dict()
 # create an instance of CellularProfile from a dict
 cellular_profile_from_dict = CellularProfile.from_dict(cellular_profile_dict)

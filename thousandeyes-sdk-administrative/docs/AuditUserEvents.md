@@ -24,6 +24,7 @@ print(audit_user_events_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 audit_user_events_dict = audit_user_events_instance.to_dict()
 # create an instance of AuditUserEvents from a dict
 audit_user_events_from_dict = AuditUserEvents.from_dict(audit_user_events_dict)

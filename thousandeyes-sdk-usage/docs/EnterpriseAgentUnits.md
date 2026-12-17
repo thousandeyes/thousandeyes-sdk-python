@@ -26,6 +26,7 @@ print(enterprise_agent_units_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 enterprise_agent_units_dict = enterprise_agent_units_instance.to_dict()
 # create an instance of EnterpriseAgentUnits from a dict
 enterprise_agent_units_from_dict = EnterpriseAgentUnits.from_dict(enterprise_agent_units_dict)

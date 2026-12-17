@@ -26,6 +26,7 @@ print(endpoint_browser_extension_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 endpoint_browser_extension_dict = endpoint_browser_extension_instance.to_dict()
 # create an instance of EndpointBrowserExtension from a dict
 endpoint_browser_extension_from_dict = EndpointBrowserExtension.from_dict(endpoint_browser_extension_dict)

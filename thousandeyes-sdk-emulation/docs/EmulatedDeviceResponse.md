@@ -28,6 +28,7 @@ print(emulated_device_response_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 emulated_device_response_dict = emulated_device_response_instance.to_dict()
 # create an instance of EmulatedDeviceResponse from a dict
 emulated_device_response_from_dict = EmulatedDeviceResponse.from_dict(emulated_device_response_dict)

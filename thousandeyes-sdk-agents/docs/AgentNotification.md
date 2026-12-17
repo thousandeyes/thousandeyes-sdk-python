@@ -24,6 +24,7 @@ print(agent_notification_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 agent_notification_dict = agent_notification_instance.to_dict()
 # create an instance of AgentNotification from a dict
 agent_notification_from_dict = AgentNotification.from_dict(agent_notification_dict)

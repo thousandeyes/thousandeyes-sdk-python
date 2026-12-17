@@ -21,6 +21,7 @@ print(bulk_agent_transfer_response_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 bulk_agent_transfer_response_dict = bulk_agent_transfer_response_instance.to_dict()
 # create an instance of BulkAgentTransferResponse from a dict
 bulk_agent_transfer_response_from_dict = BulkAgentTransferResponse.from_dict(bulk_agent_transfer_response_dict)

@@ -24,6 +24,7 @@ print(base_test_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 base_test_dict = base_test_instance.to_dict()
 # create an instance of BaseTest from a dict
 base_test_from_dict = BaseTest.from_dict(base_test_dict)

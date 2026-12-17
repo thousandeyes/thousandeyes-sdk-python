@@ -24,6 +24,7 @@ print(asn_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 asn_dict = asn_instance.to_dict()
 # create an instance of Asn from a dict
 asn_from_dict = Asn.from_dict(asn_dict)

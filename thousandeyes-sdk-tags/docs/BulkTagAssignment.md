@@ -23,6 +23,7 @@ print(bulk_tag_assignment_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 bulk_tag_assignment_dict = bulk_tag_assignment_instance.to_dict()
 # create an instance of BulkTagAssignment from a dict
 bulk_tag_assignment_from_dict = BulkTagAssignment.from_dict(bulk_tag_assignment_dict)

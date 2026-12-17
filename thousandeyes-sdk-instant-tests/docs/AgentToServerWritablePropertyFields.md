@@ -35,6 +35,7 @@ print(agent_to_server_writable_property_fields_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 agent_to_server_writable_property_fields_dict = agent_to_server_writable_property_fields_instance.to_dict()
 # create an instance of AgentToServerWritablePropertyFields from a dict
 agent_to_server_writable_property_fields_from_dict = AgentToServerWritablePropertyFields.from_dict(agent_to_server_writable_property_fields_dict)

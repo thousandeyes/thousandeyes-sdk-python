@@ -21,6 +21,7 @@ print(dns_event_grouping_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 dns_event_grouping_dict = dns_event_grouping_instance.to_dict()
 # create an instance of DnsEventGrouping from a dict
 dns_event_grouping_from_dict = DnsEventGrouping.from_dict(dns_event_grouping_dict)

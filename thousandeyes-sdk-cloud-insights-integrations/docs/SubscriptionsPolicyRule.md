@@ -24,6 +24,7 @@ print(subscriptions_policy_rule_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 subscriptions_policy_rule_dict = subscriptions_policy_rule_instance.to_dict()
 # create an instance of SubscriptionsPolicyRule from a dict
 subscriptions_policy_rule_from_dict = SubscriptionsPolicyRule.from_dict(subscriptions_policy_rule_dict)

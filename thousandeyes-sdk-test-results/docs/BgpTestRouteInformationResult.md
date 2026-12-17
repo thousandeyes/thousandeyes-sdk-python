@@ -28,6 +28,7 @@ print(bgp_test_route_information_result_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 bgp_test_route_information_result_dict = bgp_test_route_information_result_instance.to_dict()
 # create an instance of BgpTestRouteInformationResult from a dict
 bgp_test_route_information_result_from_dict = BgpTestRouteInformationResult.from_dict(bgp_test_route_information_result_dict)

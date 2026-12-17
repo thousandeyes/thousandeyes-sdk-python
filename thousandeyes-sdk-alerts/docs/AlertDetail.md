@@ -35,6 +35,7 @@ print(alert_detail_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 alert_detail_dict = alert_detail_instance.to_dict()
 # create an instance of AlertDetail from a dict
 alert_detail_from_dict = AlertDetail.from_dict(alert_detail_dict)

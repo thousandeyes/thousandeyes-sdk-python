@@ -39,6 +39,7 @@ print(endpoint_test_base_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 endpoint_test_base_dict = endpoint_test_base_instance.to_dict()
 # create an instance of EndpointTestBase from a dict
 endpoint_test_base_from_dict = EndpointTestBase.from_dict(endpoint_test_base_dict)

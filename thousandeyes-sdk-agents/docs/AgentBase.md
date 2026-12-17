@@ -23,6 +23,7 @@ print(agent_base_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 agent_base_dict = agent_base_instance.to_dict()
 # create an instance of AgentBase from a dict
 agent_base_from_dict = AgentBase.from_dict(agent_base_dict)

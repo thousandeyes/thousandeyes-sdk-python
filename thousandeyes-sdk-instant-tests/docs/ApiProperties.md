@@ -41,6 +41,7 @@ print(api_properties_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_properties_dict = api_properties_instance.to_dict()
 # create an instance of ApiProperties from a dict
 api_properties_from_dict = ApiProperties.from_dict(api_properties_dict)

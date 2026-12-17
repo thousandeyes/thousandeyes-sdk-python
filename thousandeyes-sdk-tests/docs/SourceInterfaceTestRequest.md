@@ -25,6 +25,7 @@ print(source_interface_test_request_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 source_interface_test_request_dict = source_interface_test_request_instance.to_dict()
 # create an instance of SourceInterfaceTestRequest from a dict
 source_interface_test_request_from_dict = SourceInterfaceTestRequest.from_dict(source_interface_test_request_dict)

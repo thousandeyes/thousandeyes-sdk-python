@@ -21,6 +21,7 @@ print(real_user_endpoint_test_results_request_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 real_user_endpoint_test_results_request_dict = real_user_endpoint_test_results_request_instance.to_dict()
 # create an instance of RealUserEndpointTestResultsRequest from a dict
 real_user_endpoint_test_results_request_from_dict = RealUserEndpointTestResultsRequest.from_dict(real_user_endpoint_test_results_request_dict)

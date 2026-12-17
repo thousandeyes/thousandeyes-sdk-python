@@ -29,6 +29,7 @@ agent_details_wrapped = AgentDetails(actual_instance=agent_details_instance.actu
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 agent_details_dict = agent_details_instance.to_dict()
 # create an instance of AgentDetails from a dict
 agent_details_from_dict = AgentDetails.from_dict(agent_details_dict)

@@ -23,6 +23,7 @@ print(notification_third_party_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 notification_third_party_dict = notification_third_party_instance.to_dict()
 # create an instance of NotificationThirdParty from a dict
 notification_third_party_from_dict = NotificationThirdParty.from_dict(notification_third_party_dict)

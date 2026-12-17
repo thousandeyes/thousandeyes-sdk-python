@@ -43,6 +43,7 @@ event_detail_wrapped = EventDetail(actual_instance=event_detail_instance.actual_
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 event_detail_dict = event_detail_instance.to_dict()
 # create an instance of EventDetail from a dict
 event_detail_from_dict = EventDetail.from_dict(event_detail_dict)

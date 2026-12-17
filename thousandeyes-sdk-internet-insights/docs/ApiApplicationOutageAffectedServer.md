@@ -22,6 +22,7 @@ print(api_application_outage_affected_server_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_application_outage_affected_server_dict = api_application_outage_affected_server_instance.to_dict()
 # create an instance of ApiApplicationOutageAffectedServer from a dict
 api_application_outage_affected_server_from_dict = ApiApplicationOutageAffectedServer.from_dict(api_application_outage_affected_server_dict)

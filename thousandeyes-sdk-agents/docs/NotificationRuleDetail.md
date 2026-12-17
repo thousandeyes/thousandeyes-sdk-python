@@ -28,6 +28,7 @@ print(notification_rule_detail_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 notification_rule_detail_dict = notification_rule_detail_instance.to_dict()
 # create an instance of NotificationRuleDetail from a dict
 notification_rule_detail_from_dict = NotificationRuleDetail.from_dict(notification_rule_detail_dict)

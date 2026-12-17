@@ -22,6 +22,7 @@ print(account_groups_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 account_groups_dict = account_groups_instance.to_dict()
 # create an instance of AccountGroups from a dict
 account_groups_from_dict = AccountGroups.from_dict(account_groups_dict)

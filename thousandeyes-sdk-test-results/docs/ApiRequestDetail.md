@@ -37,6 +37,7 @@ print(api_request_detail_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_request_detail_dict = api_request_detail_instance.to_dict()
 # create an instance of ApiRequestDetail from a dict
 api_request_detail_from_dict = ApiRequestDetail.from_dict(api_request_detail_dict)

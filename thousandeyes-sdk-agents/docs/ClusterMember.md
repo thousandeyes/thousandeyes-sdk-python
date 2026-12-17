@@ -31,6 +31,7 @@ print(cluster_member_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 cluster_member_dict = cluster_member_instance.to_dict()
 # create an instance of ClusterMember from a dict
 cluster_member_from_dict = ClusterMember.from_dict(cluster_member_dict)

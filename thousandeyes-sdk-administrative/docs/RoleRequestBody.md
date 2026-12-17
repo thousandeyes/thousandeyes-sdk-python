@@ -22,6 +22,7 @@ print(role_request_body_instance.to_json())
 
 # convert the object into a dict; read-only fields are omitted
 # pass include_read_only=True to include read-only and null-valued fields
+# This response view may include unset nulls and read-only fields; build update requests separately.
 role_request_body_dict = role_request_body_instance.to_dict()
 # create an instance of RoleRequestBody from a dict
 role_request_body_from_dict = RoleRequestBody.from_dict(role_request_body_dict)
