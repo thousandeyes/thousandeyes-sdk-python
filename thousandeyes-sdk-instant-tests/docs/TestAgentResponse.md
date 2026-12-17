@@ -32,7 +32,8 @@ test_agent_response_instance = TestAgentResponse.from_json(json)
 # print the JSON string representation of the object
 print(test_agent_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_agent_response_dict = test_agent_response_instance.to_dict()
 # create an instance of TestAgentResponse from a dict
 test_agent_response_from_dict = TestAgentResponse.from_dict(test_agent_response_dict)

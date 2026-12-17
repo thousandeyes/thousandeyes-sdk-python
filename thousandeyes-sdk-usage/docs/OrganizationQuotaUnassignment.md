@@ -20,7 +20,8 @@ organization_quota_unassignment_instance = OrganizationQuotaUnassignment.from_js
 # print the JSON string representation of the object
 print(organization_quota_unassignment_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 organization_quota_unassignment_dict = organization_quota_unassignment_instance.to_dict()
 # create an instance of OrganizationQuotaUnassignment from a dict
 organization_quota_unassignment_from_dict = OrganizationQuotaUnassignment.from_dict(organization_quota_unassignment_dict)

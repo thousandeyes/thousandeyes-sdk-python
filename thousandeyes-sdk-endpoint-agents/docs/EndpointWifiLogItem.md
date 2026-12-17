@@ -27,7 +27,8 @@ endpoint_wifi_log_item_instance = EndpointWifiLogItem.from_json(json)
 # print the JSON string representation of the object
 print(endpoint_wifi_log_item_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_wifi_log_item_dict = endpoint_wifi_log_item_instance.to_dict()
 # create an instance of EndpointWifiLogItem from a dict
 endpoint_wifi_log_item_from_dict = EndpointWifiLogItem.from_dict(endpoint_wifi_log_item_dict)

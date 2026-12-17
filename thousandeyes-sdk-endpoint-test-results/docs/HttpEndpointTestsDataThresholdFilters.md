@@ -21,7 +21,8 @@ http_endpoint_tests_data_threshold_filters_instance = HttpEndpointTestsDataThres
 # print the JSON string representation of the object
 print(http_endpoint_tests_data_threshold_filters_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 http_endpoint_tests_data_threshold_filters_dict = http_endpoint_tests_data_threshold_filters_instance.to_dict()
 # create an instance of HttpEndpointTestsDataThresholdFilters from a dict
 http_endpoint_tests_data_threshold_filters_from_dict = HttpEndpointTestsDataThresholdFilters.from_dict(http_endpoint_tests_data_threshold_filters_dict)

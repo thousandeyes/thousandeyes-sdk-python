@@ -21,7 +21,8 @@ filter_instance = Filter.from_json(json)
 # print the JSON string representation of the object
 print(filter_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 filter_dict = filter_instance.to_dict()
 # create an instance of Filter from a dict
 filter_from_dict = Filter.from_dict(filter_dict)

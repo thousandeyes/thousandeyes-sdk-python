@@ -58,7 +58,7 @@ class EnterpriseAgentResponseExpands(BaseModel):
         """Create an instance of EnterpriseAgentResponseExpands from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -66,49 +66,55 @@ class EnterpriseAgentResponseExpands(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "test_ids",
-            "labels",
-            "tags",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "test_ids",
+                "labels",
+                "tags",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each item in tests (list)
         _items = []
-        if self.tests:
+        if "tests" not in excluded_fields and self.tests:
             for _item in self.tests:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['tests'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in notification_rules (list)
         _items = []
-        if self.notification_rules:
+        if "notification_rules" not in excluded_fields and self.notification_rules:
             for _item in self.notification_rules:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['notificationRules'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in labels (list)
         _items = []
-        if self.labels:
+        if "labels" not in excluded_fields and self.labels:
             for _item in self.labels:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['labels'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
-        if self.tags:
+        if "tags" not in excluded_fields and self.tags:
             for _item in self.tags:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['tags'] = _items
         return _dict
 

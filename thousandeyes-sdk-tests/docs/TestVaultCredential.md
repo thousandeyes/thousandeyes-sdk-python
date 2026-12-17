@@ -20,7 +20,8 @@ test_vault_credential_instance = TestVaultCredential.from_json(json)
 # print the JSON string representation of the object
 print(test_vault_credential_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_vault_credential_dict = test_vault_credential_instance.to_dict()
 # create an instance of TestVaultCredential from a dict
 test_vault_credential_from_dict = TestVaultCredential.from_dict(test_vault_credential_dict)

@@ -23,7 +23,8 @@ user_instance = User.from_json(json)
 # print the JSON string representation of the object
 print(user_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 user_dict = user_instance.to_dict()
 # create an instance of User from a dict
 user_from_dict = User.from_dict(user_dict)

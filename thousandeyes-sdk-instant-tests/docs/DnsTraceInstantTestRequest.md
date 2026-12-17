@@ -37,7 +37,8 @@ dns_trace_instant_test_request_instance = DnsTraceInstantTestRequest.from_json(j
 # print the JSON string representation of the object
 print(dns_trace_instant_test_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dns_trace_instant_test_request_dict = dns_trace_instant_test_request_instance.to_dict()
 # create an instance of DnsTraceInstantTestRequest from a dict
 dns_trace_instant_test_request_from_dict = DnsTraceInstantTestRequest.from_dict(dns_trace_instant_test_request_dict)

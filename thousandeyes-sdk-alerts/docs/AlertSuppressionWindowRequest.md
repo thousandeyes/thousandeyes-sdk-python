@@ -27,7 +27,8 @@ alert_suppression_window_request_instance = AlertSuppressionWindowRequest.from_j
 # print the JSON string representation of the object
 print(alert_suppression_window_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 alert_suppression_window_request_dict = alert_suppression_window_request_instance.to_dict()
 # create an instance of AlertSuppressionWindowRequest from a dict
 alert_suppression_window_request_from_dict = AlertSuppressionWindowRequest.from_dict(alert_suppression_window_request_dict)

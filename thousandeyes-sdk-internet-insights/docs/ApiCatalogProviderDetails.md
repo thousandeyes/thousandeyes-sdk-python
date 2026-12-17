@@ -26,7 +26,8 @@ api_catalog_provider_details_instance = ApiCatalogProviderDetails.from_json(json
 # print the JSON string representation of the object
 print(api_catalog_provider_details_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_catalog_provider_details_dict = api_catalog_provider_details_instance.to_dict()
 # create an instance of ApiCatalogProviderDetails from a dict
 api_catalog_provider_details_from_dict = ApiCatalogProviderDetails.from_dict(api_catalog_provider_details_dict)

@@ -23,7 +23,8 @@ endpoint_test_selector_update_instance = EndpointTestSelectorUpdate.from_json(js
 # print the JSON string representation of the object
 print(endpoint_test_selector_update_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_test_selector_update_dict = endpoint_test_selector_update_instance.to_dict()
 # create an instance of EndpointTestSelectorUpdate from a dict
 endpoint_test_selector_update_from_dict = EndpointTestSelectorUpdate.from_dict(endpoint_test_selector_update_dict)

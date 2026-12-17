@@ -26,7 +26,8 @@ test_self_link_instance = TestSelfLink.from_json(json)
 # print the JSON string representation of the object
 print(test_self_link_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_self_link_dict = test_self_link_instance.to_dict()
 # create an instance of TestSelfLink from a dict
 test_self_link_from_dict = TestSelfLink.from_dict(test_self_link_dict)

@@ -20,7 +20,8 @@ dashboard_schedule_after_end_condition_instance = DashboardScheduleAfterEndCondi
 # print the JSON string representation of the object
 print(dashboard_schedule_after_end_condition_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dashboard_schedule_after_end_condition_dict = dashboard_schedule_after_end_condition_instance.to_dict()
 # create an instance of DashboardScheduleAfterEndCondition from a dict
 dashboard_schedule_after_end_condition_from_dict = DashboardScheduleAfterEndCondition.from_dict(dashboard_schedule_after_end_condition_dict)

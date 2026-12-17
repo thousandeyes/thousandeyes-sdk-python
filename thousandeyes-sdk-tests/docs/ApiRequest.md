@@ -37,7 +37,8 @@ api_request_instance = ApiRequest.from_json(json)
 # print the JSON string representation of the object
 print(api_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_request_dict = api_request_instance.to_dict()
 # create an instance of ApiRequest from a dict
 api_request_from_dict = ApiRequest.from_dict(api_request_dict)

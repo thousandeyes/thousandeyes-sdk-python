@@ -23,7 +23,8 @@ interface_profile_instance = InterfaceProfile.from_json(json)
 # print the JSON string representation of the object
 print(interface_profile_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 interface_profile_dict = interface_profile_instance.to_dict()
 # create an instance of InterfaceProfile from a dict
 interface_profile_from_dict = InterfaceProfile.from_dict(interface_profile_dict)

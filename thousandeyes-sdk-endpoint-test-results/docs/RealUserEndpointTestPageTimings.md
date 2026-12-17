@@ -20,7 +20,8 @@ real_user_endpoint_test_page_timings_instance = RealUserEndpointTestPageTimings.
 # print the JSON string representation of the object
 print(real_user_endpoint_test_page_timings_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 real_user_endpoint_test_page_timings_dict = real_user_endpoint_test_page_timings_instance.to_dict()
 # create an instance of RealUserEndpointTestPageTimings from a dict
 real_user_endpoint_test_page_timings_from_dict = RealUserEndpointTestPageTimings.from_dict(real_user_endpoint_test_page_timings_dict)

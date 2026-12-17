@@ -20,7 +20,8 @@ agent_to_agent_tests_instance = AgentToAgentTests.from_json(json)
 # print the JSON string representation of the object
 print(agent_to_agent_tests_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 agent_to_agent_tests_dict = agent_to_agent_tests_instance.to_dict()
 # create an instance of AgentToAgentTests from a dict
 agent_to_agent_tests_from_dict = AgentToAgentTests.from_dict(agent_to_agent_tests_dict)

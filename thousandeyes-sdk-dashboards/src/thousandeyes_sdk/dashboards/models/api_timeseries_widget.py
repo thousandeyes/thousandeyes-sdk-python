@@ -90,7 +90,7 @@ class ApiTimeseriesWidget(BaseModel):
         """Create an instance of ApiTimeseriesWidget from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -98,31 +98,37 @@ class ApiTimeseriesWidget(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "id",
-            "embed_url",
-            "api_link",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "id",
+                "embed_url",
+                "api_link",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of measure
-        if self.measure:
-            _dict['measure'] = self.measure.to_dict()
+        if "measure" not in excluded_fields and self.measure:
+            _dict['measure'] = self.measure.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of fixed_timespan
-        if self.fixed_timespan:
-            _dict['fixedTimespan'] = self.fixed_timespan.to_dict()
+        if "fixed_timespan" not in excluded_fields and self.fixed_timespan:
+            _dict['fixedTimespan'] = self.fixed_timespan.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(**_nested_kwargs)
         return _dict
 
     @classmethod

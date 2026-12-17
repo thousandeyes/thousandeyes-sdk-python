@@ -74,7 +74,8 @@ unexpanded_http_server_test_instance = UnexpandedHttpServerTest.from_json(json)
 # print the JSON string representation of the object
 print(unexpanded_http_server_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 unexpanded_http_server_test_dict = unexpanded_http_server_test_instance.to_dict()
 # create an instance of UnexpandedHttpServerTest from a dict
 unexpanded_http_server_test_from_dict = UnexpandedHttpServerTest.from_dict(unexpanded_http_server_test_dict)

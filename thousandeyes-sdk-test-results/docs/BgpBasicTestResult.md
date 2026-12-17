@@ -24,7 +24,8 @@ bgp_basic_test_result_instance = BgpBasicTestResult.from_json(json)
 # print the JSON string representation of the object
 print(bgp_basic_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 bgp_basic_test_result_dict = bgp_basic_test_result_instance.to_dict()
 # create an instance of BgpBasicTestResult from a dict
 bgp_basic_test_result_from_dict = BgpBasicTestResult.from_dict(bgp_basic_test_result_dict)

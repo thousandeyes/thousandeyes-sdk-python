@@ -34,7 +34,8 @@ dns_server_properties_instance = DnsServerProperties.from_json(json)
 # print the JSON string representation of the object
 print(dns_server_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dns_server_properties_dict = dns_server_properties_instance.to_dict()
 # create an instance of DnsServerProperties from a dict
 dns_server_properties_from_dict = DnsServerProperties.from_dict(dns_server_properties_dict)

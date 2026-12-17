@@ -31,7 +31,8 @@ event_instance = Event.from_json(json)
 # print the JSON string representation of the object
 print(event_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 event_dict = event_instance.to_dict()
 # create an instance of Event from a dict
 event_from_dict = Event.from_dict(event_dict)

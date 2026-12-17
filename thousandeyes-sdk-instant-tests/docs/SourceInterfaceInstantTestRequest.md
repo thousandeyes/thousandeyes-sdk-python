@@ -22,7 +22,8 @@ source_interface_instant_test_request_instance = SourceInterfaceInstantTestReque
 # print the JSON string representation of the object
 print(source_interface_instant_test_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 source_interface_instant_test_request_dict = source_interface_instant_test_request_instance.to_dict()
 # create an instance of SourceInterfaceInstantTestRequest from a dict
 source_interface_instant_test_request_from_dict = SourceInterfaceInstantTestRequest.from_dict(source_interface_instant_test_request_dict)

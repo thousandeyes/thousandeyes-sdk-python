@@ -20,7 +20,8 @@ snapshot_links_instance = SnapshotLinks.from_json(json)
 # print the JSON string representation of the object
 print(snapshot_links_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 snapshot_links_dict = snapshot_links_instance.to_dict()
 # create an instance of SnapshotLinks from a dict
 snapshot_links_from_dict = SnapshotLinks.from_dict(snapshot_links_dict)

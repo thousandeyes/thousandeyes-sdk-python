@@ -21,7 +21,8 @@ test_custom_headers_instance = TestCustomHeaders.from_json(json)
 # print the JSON string representation of the object
 print(test_custom_headers_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_custom_headers_dict = test_custom_headers_instance.to_dict()
 # create an instance of TestCustomHeaders from a dict
 test_custom_headers_from_dict = TestCustomHeaders.from_dict(test_custom_headers_dict)

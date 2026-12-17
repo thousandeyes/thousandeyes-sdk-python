@@ -21,7 +21,8 @@ dashboard_schedule_custom_repeat_instance = DashboardScheduleCustomRepeat.from_j
 # print the JSON string representation of the object
 print(dashboard_schedule_custom_repeat_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dashboard_schedule_custom_repeat_dict = dashboard_schedule_custom_repeat_instance.to_dict()
 # create an instance of DashboardScheduleCustomRepeat from a dict
 dashboard_schedule_custom_repeat_from_dict = DashboardScheduleCustomRepeat.from_dict(dashboard_schedule_custom_repeat_dict)

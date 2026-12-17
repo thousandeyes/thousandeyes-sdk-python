@@ -27,7 +27,8 @@ api_multi_metric_column_instance = ApiMultiMetricColumn.from_json(json)
 # print the JSON string representation of the object
 print(api_multi_metric_column_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_multi_metric_column_dict = api_multi_metric_column_instance.to_dict()
 # create an instance of ApiMultiMetricColumn from a dict
 api_multi_metric_column_from_dict = ApiMultiMetricColumn.from_dict(api_multi_metric_column_dict)

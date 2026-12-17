@@ -21,7 +21,8 @@ test_result_monitor_instance = TestResultMonitor.from_json(json)
 # print the JSON string representation of the object
 print(test_result_monitor_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_result_monitor_dict = test_result_monitor_instance.to_dict()
 # create an instance of TestResultMonitor from a dict
 test_result_monitor_from_dict = TestResultMonitor.from_dict(test_result_monitor_dict)

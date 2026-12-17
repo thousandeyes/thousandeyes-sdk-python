@@ -42,7 +42,8 @@ path_vis_detail_dynamic_endpoint_test_result_instance = PathVisDetailDynamicEndp
 # print the JSON string representation of the object
 print(path_vis_detail_dynamic_endpoint_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 path_vis_detail_dynamic_endpoint_test_result_dict = path_vis_detail_dynamic_endpoint_test_result_instance.to_dict()
 # create an instance of PathVisDetailDynamicEndpointTestResult from a dict
 path_vis_detail_dynamic_endpoint_test_result_from_dict = PathVisDetailDynamicEndpointTestResult.from_dict(path_vis_detail_dynamic_endpoint_test_result_dict)

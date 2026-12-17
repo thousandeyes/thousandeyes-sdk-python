@@ -21,7 +21,8 @@ test_links_instance = TestLinks.from_json(json)
 # print the JSON string representation of the object
 print(test_links_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_links_dict = test_links_instance.to_dict()
 # create an instance of TestLinks from a dict
 test_links_from_dict = TestLinks.from_dict(test_links_dict)

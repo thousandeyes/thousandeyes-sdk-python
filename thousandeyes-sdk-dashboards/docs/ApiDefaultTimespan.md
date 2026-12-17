@@ -21,7 +21,8 @@ api_default_timespan_instance = ApiDefaultTimespan.from_json(json)
 # print the JSON string representation of the object
 print(api_default_timespan_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_default_timespan_dict = api_default_timespan_instance.to_dict()
 # create an instance of ApiDefaultTimespan from a dict
 api_default_timespan_from_dict = ApiDefaultTimespan.from_dict(api_default_timespan_dict)

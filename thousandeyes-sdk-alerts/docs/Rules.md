@@ -20,7 +20,8 @@ rules_instance = Rules.from_json(json)
 # print the JSON string representation of the object
 print(rules_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 rules_dict = rules_instance.to_dict()
 # create an instance of Rules from a dict
 rules_from_dict = Rules.from_dict(rules_dict)

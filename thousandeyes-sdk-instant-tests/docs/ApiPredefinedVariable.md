@@ -20,7 +20,8 @@ api_predefined_variable_instance = ApiPredefinedVariable.from_json(json)
 # print the JSON string representation of the object
 print(api_predefined_variable_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_predefined_variable_dict = api_predefined_variable_instance.to_dict()
 # create an instance of ApiPredefinedVariable from a dict
 api_predefined_variable_from_dict = ApiPredefinedVariable.from_dict(api_predefined_variable_dict)

@@ -20,7 +20,8 @@ endpoint_http_data_point_score_instance = EndpointHttpDataPointScore.from_json(j
 # print the JSON string representation of the object
 print(endpoint_http_data_point_score_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_http_data_point_score_dict = endpoint_http_data_point_score_instance.to_dict()
 # create an instance of EndpointHttpDataPointScore from a dict
 endpoint_http_data_point_score_from_dict = EndpointHttpDataPointScore.from_dict(endpoint_http_data_point_score_dict)

@@ -21,7 +21,8 @@ api_duration_instance = ApiDuration.from_json(json)
 # print the JSON string representation of the object
 print(api_duration_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_duration_dict = api_duration_instance.to_dict()
 # create an instance of ApiDuration from a dict
 api_duration_from_dict = ApiDuration.from_dict(api_duration_dict)

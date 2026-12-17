@@ -65,7 +65,7 @@ class AgentResponse(BaseModel):
         """Create an instance of AgentResponse from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -73,38 +73,44 @@ class AgentResponse(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "ip_addresses",
-            "public_ip_addresses",
-            "network",
-            "agent_id",
-            "location",
-            "country_id",
-            "verify_ssl_certificates",
-            "prefix",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "ip_addresses",
+                "public_ip_addresses",
+                "network",
+                "agent_id",
+                "location",
+                "country_id",
+                "verify_ssl_certificates",
+                "prefix",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of coordinates
-        if self.coordinates:
-            _dict['coordinates'] = self.coordinates.to_dict()
+        if "coordinates" not in excluded_fields and self.coordinates:
+            _dict['coordinates'] = self.coordinates.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of network_provider_info
-        if self.network_provider_info:
-            _dict['networkProviderInfo'] = self.network_provider_info.to_dict()
+        if "network_provider_info" not in excluded_fields and self.network_provider_info:
+            _dict['networkProviderInfo'] = self.network_provider_info.to_dict(**_nested_kwargs)
         return _dict
 
     @classmethod

@@ -22,7 +22,8 @@ subscriptions_policy_rule_instance = SubscriptionsPolicyRule.from_json(json)
 # print the JSON string representation of the object
 print(subscriptions_policy_rule_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 subscriptions_policy_rule_dict = subscriptions_policy_rule_instance.to_dict()
 # create an instance of SubscriptionsPolicyRule from a dict
 subscriptions_policy_rule_from_dict = SubscriptionsPolicyRule.from_dict(subscriptions_policy_rule_dict)

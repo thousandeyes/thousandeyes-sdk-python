@@ -20,7 +20,8 @@ path_vis_route_instance = PathVisRoute.from_json(json)
 # print the JSON string representation of the object
 print(path_vis_route_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 path_vis_route_dict = path_vis_route_instance.to_dict()
 # create an instance of PathVisRoute from a dict
 path_vis_route_from_dict = PathVisRoute.from_dict(path_vis_route_dict)

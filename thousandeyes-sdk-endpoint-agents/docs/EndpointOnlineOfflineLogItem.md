@@ -19,7 +19,8 @@ endpoint_online_offline_log_item_instance = EndpointOnlineOfflineLogItem.from_js
 # print the JSON string representation of the object
 print(endpoint_online_offline_log_item_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 endpoint_online_offline_log_item_dict = endpoint_online_offline_log_item_instance.to_dict()
 # create an instance of EndpointOnlineOfflineLogItem from a dict
 endpoint_online_offline_log_item_from_dict = EndpointOnlineOfflineLogItem.from_dict(endpoint_online_offline_log_item_dict)

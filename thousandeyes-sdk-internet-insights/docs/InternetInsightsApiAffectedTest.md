@@ -20,7 +20,8 @@ internet_insights_api_affected_test_instance = InternetInsightsApiAffectedTest.f
 # print the JSON string representation of the object
 print(internet_insights_api_affected_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 internet_insights_api_affected_test_dict = internet_insights_api_affected_test_instance.to_dict()
 # create an instance of InternetInsightsApiAffectedTest from a dict
 internet_insights_api_affected_test_from_dict = InternetInsightsApiAffectedTest.from_dict(internet_insights_api_affected_test_dict)

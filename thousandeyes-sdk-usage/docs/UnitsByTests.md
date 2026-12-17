@@ -28,7 +28,8 @@ units_by_tests_instance = UnitsByTests.from_json(json)
 # print the JSON string representation of the object
 print(units_by_tests_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 units_by_tests_dict = units_by_tests_instance.to_dict()
 # create an instance of UnitsByTests from a dict
 units_by_tests_from_dict = UnitsByTests.from_dict(units_by_tests_dict)

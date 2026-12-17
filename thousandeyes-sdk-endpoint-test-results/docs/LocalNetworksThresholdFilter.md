@@ -22,7 +22,8 @@ local_networks_threshold_filter_instance = LocalNetworksThresholdFilter.from_jso
 # print the JSON string representation of the object
 print(local_networks_threshold_filter_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 local_networks_threshold_filter_dict = local_networks_threshold_filter_instance.to_dict()
 # create an instance of LocalNetworksThresholdFilter from a dict
 local_networks_threshold_filter_from_dict = LocalNetworksThresholdFilter.from_dict(local_networks_threshold_filter_dict)

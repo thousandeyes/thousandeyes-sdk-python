@@ -19,7 +19,8 @@ quotas_assign_request_instance = QuotasAssignRequest.from_json(json)
 # print the JSON string representation of the object
 print(quotas_assign_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 quotas_assign_request_dict = quotas_assign_request_instance.to_dict()
 # create an instance of QuotasAssignRequest from a dict
 quotas_assign_request_from_dict = QuotasAssignRequest.from_dict(quotas_assign_request_dict)

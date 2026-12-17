@@ -20,7 +20,8 @@ monitors_instance = Monitors.from_json(json)
 # print the JSON string representation of the object
 print(monitors_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 monitors_dict = monitors_instance.to_dict()
 # create an instance of Monitors from a dict
 monitors_from_dict = Monitors.from_dict(monitors_dict)

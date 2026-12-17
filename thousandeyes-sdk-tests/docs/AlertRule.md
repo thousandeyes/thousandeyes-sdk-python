@@ -31,7 +31,8 @@ alert_rule_instance = AlertRule.from_json(json)
 # print the JSON string representation of the object
 print(alert_rule_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 alert_rule_dict = alert_rule_instance.to_dict()
 # create an instance of AlertRule from a dict
 alert_rule_from_dict = AlertRule.from_dict(alert_rule_dict)

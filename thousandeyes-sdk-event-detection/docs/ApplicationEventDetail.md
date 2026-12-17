@@ -34,7 +34,8 @@ application_event_detail_instance = ApplicationEventDetail.from_json(json)
 # print the JSON string representation of the object
 print(application_event_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 application_event_detail_dict = application_event_detail_instance.to_dict()
 # create an instance of ApplicationEventDetail from a dict
 application_event_detail_from_dict = ApplicationEventDetail.from_dict(application_event_detail_dict)

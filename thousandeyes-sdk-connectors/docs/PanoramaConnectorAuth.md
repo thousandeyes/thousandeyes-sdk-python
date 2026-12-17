@@ -27,7 +27,8 @@ print(type(panorama_connector_auth_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 panorama_connector_auth_wrapped = PanoramaConnectorAuth(actual_instance=panorama_connector_auth_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 panorama_connector_auth_dict = panorama_connector_auth_instance.to_dict()
 # create an instance of PanoramaConnectorAuth from a dict
 panorama_connector_auth_from_dict = PanoramaConnectorAuth.from_dict(panorama_connector_auth_dict)

@@ -20,7 +20,8 @@ other_token_authentication_instance = OtherTokenAuthentication.from_json(json)
 # print the JSON string representation of the object
 print(other_token_authentication_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 other_token_authentication_dict = other_token_authentication_instance.to_dict()
 # create an instance of OtherTokenAuthentication from a dict
 other_token_authentication_from_dict = OtherTokenAuthentication.from_dict(other_token_authentication_dict)

@@ -20,7 +20,8 @@ account_group_quota_instance = AccountGroupQuota.from_json(json)
 # print the JSON string representation of the object
 print(account_group_quota_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 account_group_quota_dict = account_group_quota_instance.to_dict()
 # create an instance of AccountGroupQuota from a dict
 account_group_quota_from_dict = AccountGroupQuota.from_dict(account_group_quota_dict)

@@ -30,7 +30,8 @@ web_transaction_detail_test_result_instance = WebTransactionDetailTestResult.fro
 # print the JSON string representation of the object
 print(web_transaction_detail_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 web_transaction_detail_test_result_dict = web_transaction_detail_test_result_instance.to_dict()
 # create an instance of WebTransactionDetailTestResult from a dict
 web_transaction_detail_test_result_from_dict = WebTransactionDetailTestResult.from_dict(web_transaction_detail_test_result_dict)

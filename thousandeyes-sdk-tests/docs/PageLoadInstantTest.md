@@ -81,7 +81,8 @@ page_load_instant_test_instance = PageLoadInstantTest.from_json(json)
 # print the JSON string representation of the object
 print(page_load_instant_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 page_load_instant_test_dict = page_load_instant_test_instance.to_dict()
 # create an instance of PageLoadInstantTest from a dict
 page_load_instant_test_from_dict = PageLoadInstantTest.from_dict(page_load_instant_test_dict)

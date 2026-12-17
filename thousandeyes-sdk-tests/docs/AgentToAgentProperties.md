@@ -34,7 +34,8 @@ agent_to_agent_properties_instance = AgentToAgentProperties.from_json(json)
 # print the JSON string representation of the object
 print(agent_to_agent_properties_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 agent_to_agent_properties_dict = agent_to_agent_properties_instance.to_dict()
 # create an instance of AgentToAgentProperties from a dict
 agent_to_agent_properties_from_dict = AgentToAgentProperties.from_dict(agent_to_agent_properties_dict)

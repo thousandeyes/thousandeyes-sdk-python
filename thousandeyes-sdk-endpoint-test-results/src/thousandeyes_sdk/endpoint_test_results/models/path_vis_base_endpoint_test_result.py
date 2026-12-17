@@ -75,7 +75,7 @@ class PathVisBaseEndpointTestResult(BaseModel):
         """Create an instance of PathVisBaseEndpointTestResult from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -83,54 +83,60 @@ class PathVisBaseEndpointTestResult(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "test_id",
-            "agent_id",
-            "round_id",
-            "server_ip",
-            "server",
-            "source_ip",
-            "source_prefix",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "test_id",
+                "agent_id",
+                "round_id",
+                "server_ip",
+                "server",
+                "source_ip",
+                "source_prefix",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of network_profile
-        if self.network_profile:
-            _dict['networkProfile'] = self.network_profile.to_dict()
+        if "network_profile" not in excluded_fields and self.network_profile:
+            _dict['networkProfile'] = self.network_profile.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of system_metrics
-        if self.system_metrics:
-            _dict['systemMetrics'] = self.system_metrics.to_dict()
+        if "system_metrics" not in excluded_fields and self.system_metrics:
+            _dict['systemMetrics'] = self.system_metrics.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of original_target_profile
-        if self.original_target_profile:
-            _dict['originalTargetProfile'] = self.original_target_profile.to_dict()
+        if "original_target_profile" not in excluded_fields and self.original_target_profile:
+            _dict['originalTargetProfile'] = self.original_target_profile.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of user_profile
-        if self.user_profile:
-            _dict['userProfile'] = self.user_profile.to_dict()
+        if "user_profile" not in excluded_fields and self.user_profile:
+            _dict['userProfile'] = self.user_profile.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of vpn_profile
-        if self.vpn_profile:
-            _dict['vpnProfile'] = self.vpn_profile.to_dict()
+        if "vpn_profile" not in excluded_fields and self.vpn_profile:
+            _dict['vpnProfile'] = self.vpn_profile.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of battery_metrics
-        if self.battery_metrics:
-            _dict['batteryMetrics'] = self.battery_metrics.to_dict()
+        if "battery_metrics" not in excluded_fields and self.battery_metrics:
+            _dict['batteryMetrics'] = self.battery_metrics.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of cellular_profile
-        if self.cellular_profile:
-            _dict['cellularProfile'] = self.cellular_profile.to_dict()
+        if "cellular_profile" not in excluded_fields and self.cellular_profile:
+            _dict['cellularProfile'] = self.cellular_profile.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of asn_details
-        if self.asn_details:
-            _dict['asnDetails'] = self.asn_details.to_dict()
+        if "asn_details" not in excluded_fields and self.asn_details:
+            _dict['asnDetails'] = self.asn_details.to_dict(**_nested_kwargs)
         return _dict
 
     @classmethod

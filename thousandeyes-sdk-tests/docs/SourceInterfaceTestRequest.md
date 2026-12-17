@@ -23,7 +23,8 @@ source_interface_test_request_instance = SourceInterfaceTestRequest.from_json(js
 # print the JSON string representation of the object
 print(source_interface_test_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 source_interface_test_request_dict = source_interface_test_request_instance.to_dict()
 # create an instance of SourceInterfaceTestRequest from a dict
 source_interface_test_request_from_dict = SourceInterfaceTestRequest.from_dict(source_interface_test_request_dict)

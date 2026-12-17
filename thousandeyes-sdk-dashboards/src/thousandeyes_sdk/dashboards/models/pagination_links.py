@@ -53,7 +53,7 @@ class PaginationLinks(BaseModel):
         """Create an instance of PaginationLinks from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -61,25 +61,31 @@ class PaginationLinks(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of previous
-        if self.previous:
-            _dict['previous'] = self.previous.to_dict()
+        if "previous" not in excluded_fields and self.previous:
+            _dict['previous'] = self.previous.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of next
-        if self.next:
-            _dict['next'] = self.next.to_dict()
+        if "next" not in excluded_fields and self.next:
+            _dict['next'] = self.next.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of var_self
-        if self.var_self:
-            _dict['self'] = self.var_self.to_dict()
+        if "var_self" not in excluded_fields and self.var_self:
+            _dict['self'] = self.var_self.to_dict(**_nested_kwargs)
         return _dict
 
     @classmethod

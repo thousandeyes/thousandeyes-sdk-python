@@ -24,7 +24,8 @@ network_dynamic_endpoint_test_results_instance = NetworkDynamicEndpointTestResul
 # print the JSON string representation of the object
 print(network_dynamic_endpoint_test_results_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 network_dynamic_endpoint_test_results_dict = network_dynamic_endpoint_test_results_instance.to_dict()
 # create an instance of NetworkDynamicEndpointTestResults from a dict
 network_dynamic_endpoint_test_results_from_dict = NetworkDynamicEndpointTestResults.from_dict(network_dynamic_endpoint_test_results_dict)

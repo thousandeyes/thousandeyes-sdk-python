@@ -33,7 +33,8 @@ simple_test_instance = SimpleTest.from_json(json)
 # print the JSON string representation of the object
 print(simple_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 simple_test_dict = simple_test_instance.to_dict()
 # create an instance of SimpleTest from a dict
 simple_test_from_dict = SimpleTest.from_dict(simple_test_dict)

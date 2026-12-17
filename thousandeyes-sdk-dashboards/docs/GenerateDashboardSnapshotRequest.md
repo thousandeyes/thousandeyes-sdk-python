@@ -26,7 +26,8 @@ generate_dashboard_snapshot_request_instance = GenerateDashboardSnapshotRequest.
 # print the JSON string representation of the object
 print(generate_dashboard_snapshot_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 generate_dashboard_snapshot_request_dict = generate_dashboard_snapshot_request_instance.to_dict()
 # create an instance of GenerateDashboardSnapshotRequest from a dict
 generate_dashboard_snapshot_request_from_dict = GenerateDashboardSnapshotRequest.from_dict(generate_dashboard_snapshot_request_dict)

@@ -40,7 +40,8 @@ print(type(api_widget_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 api_widget_wrapped = ApiWidget(actual_instance=api_widget_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_widget_dict = api_widget_instance.to_dict()
 # create an instance of ApiWidget from a dict
 api_widget_from_dict = ApiWidget.from_dict(api_widget_dict)

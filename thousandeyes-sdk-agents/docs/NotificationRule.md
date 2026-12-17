@@ -23,7 +23,8 @@ notification_rule_instance = NotificationRule.from_json(json)
 # print the JSON string representation of the object
 print(notification_rule_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 notification_rule_dict = notification_rule_instance.to_dict()
 # create an instance of NotificationRule from a dict
 notification_rule_from_dict = NotificationRule.from_dict(notification_rule_dict)

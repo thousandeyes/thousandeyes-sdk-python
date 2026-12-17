@@ -50,7 +50,8 @@ voice_test_response_instance = VoiceTestResponse.from_json(json)
 # print the JSON string representation of the object
 print(voice_test_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 voice_test_response_dict = voice_test_response_instance.to_dict()
 # create an instance of VoiceTestResponse from a dict
 voice_test_response_from_dict = VoiceTestResponse.from_dict(voice_test_response_dict)

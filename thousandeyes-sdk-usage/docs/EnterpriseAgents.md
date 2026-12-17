@@ -21,7 +21,8 @@ enterprise_agents_instance = EnterpriseAgents.from_json(json)
 # print the JSON string representation of the object
 print(enterprise_agents_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 enterprise_agents_dict = enterprise_agents_instance.to_dict()
 # create an instance of EnterpriseAgents from a dict
 enterprise_agents_from_dict = EnterpriseAgents.from_dict(enterprise_agents_dict)

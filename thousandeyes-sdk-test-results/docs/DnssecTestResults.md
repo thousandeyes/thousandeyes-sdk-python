@@ -23,7 +23,8 @@ dnssec_test_results_instance = DnssecTestResults.from_json(json)
 # print the JSON string representation of the object
 print(dnssec_test_results_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dnssec_test_results_dict = dnssec_test_results_instance.to_dict()
 # create an instance of DnssecTestResults from a dict
 dnssec_test_results_from_dict = DnssecTestResults.from_dict(dnssec_test_results_dict)

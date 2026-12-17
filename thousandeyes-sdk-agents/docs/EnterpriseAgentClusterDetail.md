@@ -51,7 +51,8 @@ enterprise_agent_cluster_detail_instance = EnterpriseAgentClusterDetail.from_jso
 # print the JSON string representation of the object
 print(enterprise_agent_cluster_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 enterprise_agent_cluster_detail_dict = enterprise_agent_cluster_detail_instance.to_dict()
 # create an instance of EnterpriseAgentClusterDetail from a dict
 enterprise_agent_cluster_detail_from_dict = EnterpriseAgentClusterDetail.from_dict(enterprise_agent_cluster_detail_dict)

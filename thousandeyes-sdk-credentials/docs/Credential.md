@@ -22,7 +22,8 @@ credential_instance = Credential.from_json(json)
 # print the JSON string representation of the object
 print(credential_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 credential_dict = credential_instance.to_dict()
 # create an instance of Credential from a dict
 credential_from_dict = Credential.from_dict(credential_dict)

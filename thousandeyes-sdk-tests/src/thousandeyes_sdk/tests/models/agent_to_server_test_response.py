@@ -101,7 +101,7 @@ class AgentToServerTestResponse(BaseModel):
         """Create an instance of AgentToServerTestResponse from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -109,86 +109,92 @@ class AgentToServerTestResponse(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         """
         excluded_fields: Set[str] = set([
-            "created_by",
-            "created_date",
-            "live_share",
-            "modified_by",
-            "modified_date",
-            "saved_event",
-            "test_id",
-            "type",
-            "labels",
-            "tags",
-            "shared_with_accounts",
-            "dscp",
-            "monitors",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "created_by",
+                "created_date",
+                "live_share",
+                "modified_by",
+                "modified_date",
+                "saved_event",
+                "test_id",
+                "type",
+                "labels",
+                "tags",
+                "shared_with_accounts",
+                "dscp",
+                "monitors",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each item in alert_rules (list)
         _items = []
-        if self.alert_rules:
+        if "alert_rules" not in excluded_fields and self.alert_rules:
             for _item in self.alert_rules:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['alertRules'] = _items
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of each item in labels (list)
         _items = []
-        if self.labels:
+        if "labels" not in excluded_fields and self.labels:
             for _item in self.labels:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['labels'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
-        if self.tags:
+        if "tags" not in excluded_fields and self.tags:
             for _item in self.tags:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['tags'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in shared_with_accounts (list)
         _items = []
-        if self.shared_with_accounts:
+        if "shared_with_accounts" not in excluded_fields and self.shared_with_accounts:
             for _item in self.shared_with_accounts:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['sharedWithAccounts'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in monitors (list)
         _items = []
-        if self.monitors:
+        if "monitors" not in excluded_fields and self.monitors:
             for _item in self.monitors:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['monitors'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in agents (list)
         _items = []
-        if self.agents:
+        if "agents" not in excluded_fields and self.agents:
             for _item in self.agents:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['agents'] = _items
         # set to None if ping_payload_size (nullable) is None
         # and model_fields_set contains the field

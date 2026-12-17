@@ -20,7 +20,8 @@ dashboard_schedule_data_source_instance = DashboardScheduleDataSource.from_json(
 # print the JSON string representation of the object
 print(dashboard_schedule_data_source_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 dashboard_schedule_data_source_dict = dashboard_schedule_data_source_instance.to_dict()
 # create an instance of DashboardScheduleDataSource from a dict
 dashboard_schedule_data_source_from_dict = DashboardScheduleDataSource.from_dict(dashboard_schedule_data_source_dict)

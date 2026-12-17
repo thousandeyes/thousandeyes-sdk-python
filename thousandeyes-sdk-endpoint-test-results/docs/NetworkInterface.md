@@ -27,7 +27,8 @@ network_interface_instance = NetworkInterface.from_json(json)
 # print the JSON string representation of the object
 print(network_interface_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 network_interface_dict = network_interface_instance.to_dict()
 # create an instance of NetworkInterface from a dict
 network_interface_from_dict = NetworkInterface.from_dict(network_interface_dict)

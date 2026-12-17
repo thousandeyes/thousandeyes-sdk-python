@@ -23,7 +23,8 @@ error_instance = Error.from_json(json)
 # print the JSON string representation of the object
 print(error_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 error_dict = error_instance.to_dict()
 # create an instance of Error from a dict
 error_from_dict = Error.from_dict(error_dict)

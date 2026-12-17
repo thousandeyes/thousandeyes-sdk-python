@@ -24,7 +24,8 @@ physical_memory_used_bytes_instance = PhysicalMemoryUsedBytes.from_json(json)
 # print the JSON string representation of the object
 print(physical_memory_used_bytes_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 physical_memory_used_bytes_dict = physical_memory_used_bytes_instance.to_dict()
 # create an instance of PhysicalMemoryUsedBytes from a dict
 physical_memory_used_bytes_from_dict = PhysicalMemoryUsedBytes.from_dict(physical_memory_used_bytes_dict)

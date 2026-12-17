@@ -46,7 +46,8 @@ api_dashboard_instance = ApiDashboard.from_json(json)
 # print the JSON string representation of the object
 print(api_dashboard_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_dashboard_dict = api_dashboard_instance.to_dict()
 # create an instance of ApiDashboard from a dict
 api_dashboard_from_dict = ApiDashboard.from_dict(api_dashboard_dict)

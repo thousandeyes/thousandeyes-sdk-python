@@ -21,7 +21,8 @@ azure_monitoring_integrations_instance = AzureMonitoringIntegrations.from_json(j
 # print the JSON string representation of the object
 print(azure_monitoring_integrations_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 azure_monitoring_integrations_dict = azure_monitoring_integrations_instance.to_dict()
 # create an instance of AzureMonitoringIntegrations from a dict
 azure_monitoring_integrations_from_dict = AzureMonitoringIntegrations.from_dict(azure_monitoring_integrations_dict)

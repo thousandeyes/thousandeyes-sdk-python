@@ -26,7 +26,8 @@ print(type(api_list_widget_row_value_instance.actual_instance).__name__)
 # wrap an instance of one of the types listed above
 api_list_widget_row_value_wrapped = ApiListWidgetRowValue(actual_instance=api_list_widget_row_value_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 api_list_widget_row_value_dict = api_list_widget_row_value_instance.to_dict()
 # create an instance of ApiListWidgetRowValue from a dict
 api_list_widget_row_value_from_dict = ApiListWidgetRowValue.from_dict(api_list_widget_row_value_dict)

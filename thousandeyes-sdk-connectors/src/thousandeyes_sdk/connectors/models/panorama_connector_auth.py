@@ -19,7 +19,8 @@ from typing import Any, List, Optional
 from thousandeyes_sdk.connectors.models.panorama_key_gen_authentication import PanoramaKeyGenAuthentication
 from thousandeyes_sdk.connectors.models.panorama_token_authentication import PanoramaTokenAuthentication
 from pydantic import StrictStr, Field, model_serializer
-from typing import Union, List, Set, Optional, Dict
+from pydantic_core import to_jsonable_python
+from typing import Union, Any, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 PANORAMACONNECTORAUTH_ONE_OF_SCHEMAS = ["PanoramaKeyGenAuthentication", "PanoramaTokenAuthentication"]
@@ -123,18 +124,28 @@ class PanoramaConnectorAuth(BaseModel):
         if hasattr(self.actual_instance, "to_json") and callable(self.actual_instance.to_json):
             return self.actual_instance.to_json()
         else:
-            return json.dumps(self.actual_instance)
+            return json.dumps(to_jsonable_python(self.actual_instance))
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], PanoramaKeyGenAuthentication, PanoramaTokenAuthentication]]:
+    def to_dict(self, *, include_read_only: bool = False) -> Optional[Union[Dict[str, Any], PanoramaKeyGenAuthentication, PanoramaTokenAuthentication]]:
         """Returns the dict representation of the actual instance"""
-        if self.actual_instance is None:
-            return None
+        return self._to_dict_value(self.actual_instance, include_read_only)
 
-        if hasattr(self.actual_instance, "to_dict") and callable(self.actual_instance.to_dict):
-            return self.actual_instance.to_dict()
-        else:
-            # primitive type
-            return self.actual_instance
+    @classmethod
+    def _to_dict_value(cls, value: Any, include_read_only: bool) -> Any:
+        """Convert models inside lists and maps; other values are returned as they are.
+
+        The keyword is only passed when it is opted in, so a model overriding to_dict() without it keeps working.
+        """
+        if hasattr(value, "to_dict") and callable(value.to_dict):
+            return value.to_dict(include_read_only=True) if include_read_only else value.to_dict()
+        if isinstance(value, list):
+            return [cls._to_dict_value(item, include_read_only) for item in value]
+        if isinstance(value, tuple):
+            return tuple(cls._to_dict_value(item, include_read_only) for item in value)
+        if isinstance(value, dict):
+            return {key: cls._to_dict_value(item, include_read_only) for key, item in value.items()}
+        return value
+
 
     def to_str(self) -> str:
         """Returns the string representation of the actual instance"""

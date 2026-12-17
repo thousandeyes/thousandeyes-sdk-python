@@ -24,7 +24,8 @@ test_sip_credentials_instance = TestSipCredentials.from_json(json)
 # print the JSON string representation of the object
 print(test_sip_credentials_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 test_sip_credentials_dict = test_sip_credentials_instance.to_dict()
 # create an instance of TestSipCredentials from a dict
 test_sip_credentials_from_dict = TestSipCredentials.from_dict(test_sip_credentials_dict)

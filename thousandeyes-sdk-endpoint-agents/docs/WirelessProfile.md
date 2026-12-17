@@ -23,7 +23,8 @@ wireless_profile_instance = WirelessProfile.from_json(json)
 # print the JSON string representation of the object
 print(wireless_profile_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 wireless_profile_dict = wireless_profile_instance.to_dict()
 # create an instance of WirelessProfile from a dict
 wireless_profile_from_dict = WirelessProfile.from_dict(wireless_profile_dict)

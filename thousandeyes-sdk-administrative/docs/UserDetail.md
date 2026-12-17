@@ -27,7 +27,8 @@ user_detail_instance = UserDetail.from_json(json)
 # print the JSON string representation of the object
 print(user_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
 user_detail_dict = user_detail_instance.to_dict()
 # create an instance of UserDetail from a dict
 user_detail_from_dict = UserDetail.from_dict(user_detail_dict)
