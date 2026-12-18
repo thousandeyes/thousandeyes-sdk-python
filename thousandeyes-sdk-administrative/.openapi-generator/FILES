@@ -63,6 +63,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/administrative/__init__.py
+src/thousandeyes_sdk/administrative/_enum_values.py
 src/thousandeyes_sdk/administrative/api/__init__.py
 src/thousandeyes_sdk/administrative/api/account_groups_api.py
 src/thousandeyes_sdk/administrative/api/permissions_api.py

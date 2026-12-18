@@ -12,6 +12,7 @@ docs/UnauthorizedError.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/bgp_monitors/__init__.py
+src/thousandeyes_sdk/bgp_monitors/_enum_values.py
 src/thousandeyes_sdk/bgp_monitors/api/__init__.py
 src/thousandeyes_sdk/bgp_monitors/api/bgp_monitors_api.py
 src/thousandeyes_sdk/bgp_monitors/models/__init__.py

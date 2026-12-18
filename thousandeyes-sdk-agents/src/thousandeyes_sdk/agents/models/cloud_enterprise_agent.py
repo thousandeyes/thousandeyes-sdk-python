@@ -24,6 +24,7 @@ from typing import Union, Any, List, Set, TYPE_CHECKING, Optional, Dict
 from typing_extensions import Literal, Self
 from pydantic import Field, model_serializer
 from pydantic_core import to_jsonable_python
+from thousandeyes_sdk.agents._enum_values import enum_values
 
 CLOUDENTERPRISEAGENT_ANY_OF_SCHEMAS = ["AgentResponse", "EnterpriseAgent"]
 
@@ -121,9 +122,10 @@ class CloudEnterpriseAgent(BaseModel):
         else:
             return json.dumps(to_jsonable_python(self.actual_instance))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Optional[Union[Dict[str, Any], AgentResponse, EnterpriseAgent]]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Optional[Union[Dict[str, Any], AgentResponse, EnterpriseAgent]]:
         """Returns the dict representation of the actual instance"""
-        return self._to_dict_value(self.actual_instance, include_read_only)
+        _value = self._to_dict_value(self.actual_instance, include_read_only)
+        return enum_values(_value) if use_enum_values else _value
 
     @classmethod
     def _to_dict_value(cls, value: Any, include_read_only: bool) -> Any:

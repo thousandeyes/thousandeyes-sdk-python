@@ -21,6 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from thousandeyes_sdk.dashboards.models.api_test_table_graphlets_data import ApiTestTableGraphletsData
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.dashboards._enum_values import enum_values
 
 class ApiTestTableData(BaseModel):
     """
@@ -57,7 +58,7 @@ class ApiTestTableData(BaseModel):
         """Create an instance of ApiTestTableData from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -67,6 +68,10 @@ class ApiTestTableData(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored. With `include_read_only=True`, all fields with value
           `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
@@ -88,6 +93,8 @@ class ApiTestTableData(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(**_nested_kwargs))
             _dict['graphlets'] = _items
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

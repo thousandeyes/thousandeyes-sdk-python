@@ -65,6 +65,7 @@ docs/WirelessEventGrouping.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/event_detection/__init__.py
+src/thousandeyes_sdk/event_detection/_enum_values.py
 src/thousandeyes_sdk/event_detection/api/__init__.py
 src/thousandeyes_sdk/event_detection/api/events_api.py
 src/thousandeyes_sdk/event_detection/models/__init__.py

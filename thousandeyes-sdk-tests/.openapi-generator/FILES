@@ -201,6 +201,7 @@ docs/WebTransactionTestsApi.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/tests/__init__.py
+src/thousandeyes_sdk/tests/_enum_values.py
 src/thousandeyes_sdk/tests/api/__init__.py
 src/thousandeyes_sdk/tests/api/agent_to_agent_tests_api.py
 src/thousandeyes_sdk/tests/api/agent_to_server_tests_api.py

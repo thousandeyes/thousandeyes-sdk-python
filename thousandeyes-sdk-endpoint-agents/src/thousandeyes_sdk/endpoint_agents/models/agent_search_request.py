@@ -23,6 +23,7 @@ from thousandeyes_sdk.endpoint_agents.models.agent_search_sort import AgentSearc
 from thousandeyes_sdk.endpoint_agents.models.agent_threshold_filters import AgentThresholdFilters
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.endpoint_agents._enum_values import enum_values
 
 class AgentSearchRequest(BaseModel):
     """
@@ -55,7 +56,7 @@ class AgentSearchRequest(BaseModel):
         """Create an instance of AgentSearchRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -65,6 +66,10 @@ class AgentSearchRequest(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored. With `include_read_only=True`, all fields with value
           `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
@@ -92,6 +97,8 @@ class AgentSearchRequest(BaseModel):
                 if _item:
                     _items.append(_item.to_dict(**_nested_kwargs))
             _dict['searchSort'] = _items
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod
