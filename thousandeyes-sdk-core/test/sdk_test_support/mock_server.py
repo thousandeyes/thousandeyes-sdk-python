@@ -85,7 +85,12 @@ class MockApiServer:
         manifest = self._manifest
         handler = _build_handler(manifest)
         self._server = ThreadingHTTPServer((self._host, self._port), handler)
-        self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
+        # shutdown() waits for the server loop's next poll. Most tests start and stop their own server.
+        self._thread = threading.Thread(
+            target=self._server.serve_forever,
+            kwargs={"poll_interval": 0.01},
+            daemon=True,
+        )
         self._thread.start()
 
     def stop(self) -> None:
