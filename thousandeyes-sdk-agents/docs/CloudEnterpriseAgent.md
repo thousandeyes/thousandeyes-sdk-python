@@ -12,6 +12,7 @@
 
 ```python
 from thousandeyes_sdk.agents.models.cloud_enterprise_agent import CloudEnterpriseAgent
+from thousandeyes_sdk.agents.models.agent_response import AgentResponse
 
 # Replace with a JSON object for CloudEnterpriseAgent that includes all required properties
 json = "{}"
@@ -21,6 +22,9 @@ cloud_enterprise_agent_instance = CloudEnterpriseAgent.from_json(json)
 print(cloud_enterprise_agent_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(cloud_enterprise_agent_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(cloud_enterprise_agent_instance.actual_instance, AgentResponse):
+    print(cloud_enterprise_agent_instance.actual_instance.ip_addresses)
 # wrap an instance of one of the types listed above
 cloud_enterprise_agent_wrapped = CloudEnterpriseAgent(actual_instance=cloud_enterprise_agent_instance.actual_instance)
 

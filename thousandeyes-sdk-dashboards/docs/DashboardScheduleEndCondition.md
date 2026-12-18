@@ -16,6 +16,7 @@ The `endConditionType` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.dashboards.models.dashboard_schedule_end_condition import DashboardScheduleEndCondition
+from thousandeyes_sdk.dashboards.models.dashboard_schedule_never_end_condition import DashboardScheduleNeverEndCondition
 
 # Replace with a JSON object for DashboardScheduleEndCondition that includes all required properties
 json = "{}"
@@ -25,6 +26,9 @@ dashboard_schedule_end_condition_instance = DashboardScheduleEndCondition.from_j
 print(dashboard_schedule_end_condition_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(dashboard_schedule_end_condition_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(dashboard_schedule_end_condition_instance.actual_instance, DashboardScheduleNeverEndCondition):
+    print(dashboard_schedule_end_condition_instance.actual_instance.end_condition_type)
 # wrap an instance of one of the types listed above
 dashboard_schedule_end_condition_wrapped = DashboardScheduleEndCondition(actual_instance=dashboard_schedule_end_condition_instance.actual_instance)
 
