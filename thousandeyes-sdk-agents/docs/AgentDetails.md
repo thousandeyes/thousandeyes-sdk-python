@@ -15,6 +15,7 @@ The `agentType` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.agents.models.agent_details import AgentDetails
+from thousandeyes_sdk.agents.models.cloud_agent_detail import CloudAgentDetail
 
 # Replace with a JSON object for AgentDetails that includes all required properties
 json = "{}"
@@ -24,6 +25,9 @@ agent_details_instance = AgentDetails.from_json(json)
 print(agent_details_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(agent_details_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(agent_details_instance.actual_instance, CloudAgentDetail):
+    print(agent_details_instance.actual_instance.ip_addresses)
 # wrap an instance of one of the types listed above
 agent_details_wrapped = AgentDetails(actual_instance=agent_details_instance.actual_instance)
 

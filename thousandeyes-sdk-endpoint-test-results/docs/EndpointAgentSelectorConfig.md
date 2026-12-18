@@ -17,6 +17,7 @@ The `agentSelectorType` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.endpoint_test_results.models.endpoint_agent_selector_config import EndpointAgentSelectorConfig
+from thousandeyes_sdk.endpoint_test_results.models.endpoint_all_agents_selector_config import EndpointAllAgentsSelectorConfig
 
 # Replace with a JSON object for EndpointAgentSelectorConfig that includes all required properties
 json = "{}"
@@ -26,6 +27,9 @@ endpoint_agent_selector_config_instance = EndpointAgentSelectorConfig.from_json(
 print(endpoint_agent_selector_config_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(endpoint_agent_selector_config_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(endpoint_agent_selector_config_instance.actual_instance, EndpointAllAgentsSelectorConfig):
+    print(endpoint_agent_selector_config_instance.actual_instance.agent_selector_type)
 # wrap an instance of one of the types listed above
 endpoint_agent_selector_config_wrapped = EndpointAgentSelectorConfig(actual_instance=endpoint_agent_selector_config_instance.actual_instance)
 

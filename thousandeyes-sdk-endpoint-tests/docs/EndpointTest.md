@@ -14,6 +14,7 @@ The `type` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.endpoint_tests.models.endpoint_test import EndpointTest
+from thousandeyes_sdk.endpoint_tests.models.endpoint_agent_to_server_test import EndpointAgentToServerTest
 
 # Replace with a JSON object for EndpointTest that includes all required properties
 json = "{}"
@@ -23,6 +24,9 @@ endpoint_test_instance = EndpointTest.from_json(json)
 print(endpoint_test_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(endpoint_test_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(endpoint_test_instance.actual_instance, EndpointAgentToServerTest):
+    print(endpoint_test_instance.actual_instance.aid)
 # wrap an instance of one of the types listed above
 endpoint_test_wrapped = EndpointTest(actual_instance=endpoint_test_instance.actual_instance)
 
