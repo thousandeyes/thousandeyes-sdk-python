@@ -21,6 +21,7 @@ from typing import Any, ClassVar, Dict, List
 from thousandeyes_sdk.endpoint_tests.models.endpoint_monitoring_settings import EndpointMonitoringSettings
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.endpoint_tests._enum_values import enum_values
 
 class EndpointRealUserTest(BaseModel):
     """
@@ -56,7 +57,7 @@ class EndpointRealUserTest(BaseModel):
         """Create an instance of EndpointRealUserTest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -68,6 +69,10 @@ class EndpointRealUserTest(BaseModel):
           `None` are included.
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
@@ -87,6 +92,8 @@ class EndpointRealUserTest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of monitoring_settings
         if "monitoring_settings" not in excluded_fields and self.monitoring_settings:
             _dict['monitoringSettings'] = self.monitoring_settings.to_dict(**_nested_kwargs)
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

@@ -24,6 +24,7 @@ from thousandeyes_sdk.endpoint_agents.models.interface_hardware_type import Inte
 from thousandeyes_sdk.endpoint_agents.models.wireless_profile import WirelessProfile
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.endpoint_agents._enum_values import enum_values
 
 class InterfaceProfile(BaseModel):
     """
@@ -58,7 +59,7 @@ class InterfaceProfile(BaseModel):
         """Create an instance of InterfaceProfile from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -68,6 +69,10 @@ class InterfaceProfile(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored. With `include_read_only=True`, all fields with value
           `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
@@ -95,6 +100,8 @@ class InterfaceProfile(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of wireless_profile
         if "wireless_profile" not in excluded_fields and self.wireless_profile:
             _dict['wirelessProfile'] = self.wireless_profile.to_dict(**_nested_kwargs)
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

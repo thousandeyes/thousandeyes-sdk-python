@@ -83,7 +83,7 @@ class CloudAndEnterpriseAgentNotificationRulesApi:
     ) -> NotificationRuleDetail:
         """Retrieve agent notification rule
 
-        Returns details of an agent notification rule, including agents it is assigned to. 
+        Returns details of an agent notification rule, including agents it is assigned to.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`). 
 
         :param notification_rule_id: Unique ID for the agent notification rule. (required)
         :type notification_rule_id: str
@@ -161,7 +161,7 @@ class CloudAndEnterpriseAgentNotificationRulesApi:
     ) -> ApiResponse[NotificationRuleDetail]:
         """Retrieve agent notification rule
 
-        Returns details of an agent notification rule, including agents it is assigned to. 
+        Returns details of an agent notification rule, including agents it is assigned to.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`). 
 
         :param notification_rule_id: Unique ID for the agent notification rule. (required)
         :type notification_rule_id: str
@@ -239,7 +239,7 @@ class CloudAndEnterpriseAgentNotificationRulesApi:
     ) -> RESTResponseType:
         """Retrieve agent notification rule
 
-        Returns details of an agent notification rule, including agents it is assigned to. 
+        Returns details of an agent notification rule, including agents it is assigned to.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`). 
 
         :param notification_rule_id: Unique ID for the agent notification rule. (required)
         :type notification_rule_id: str
@@ -379,7 +379,7 @@ class CloudAndEnterpriseAgentNotificationRulesApi:
     ) -> ListNotificationRulesResponse:
         """List agent notification rules
 
-        Returns a list of all agent notification rules configured under the account.
+        Returns a list of all agent notification rules configured under the account.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`). 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -453,7 +453,7 @@ class CloudAndEnterpriseAgentNotificationRulesApi:
     ) -> ApiResponse[ListNotificationRulesResponse]:
         """List agent notification rules
 
-        Returns a list of all agent notification rules configured under the account.
+        Returns a list of all agent notification rules configured under the account.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`). 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -527,7 +527,7 @@ class CloudAndEnterpriseAgentNotificationRulesApi:
     ) -> RESTResponseType:
         """List agent notification rules
 
-        Returns a list of all agent notification rules configured under the account.
+        Returns a list of all agent notification rules configured under the account.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agent notifications* permission (`SETTINGS_AGENT_ALERT_RULES_READ`). 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str

@@ -81,7 +81,7 @@ class AgentProxiesApi:
     ) -> AgentProxies:
         """List Enterprise Agent Proxies
 
-        List all enterprise agent proxies available under the account group. 
+        List all enterprise agent proxies available under the account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`). 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -155,7 +155,7 @@ class AgentProxiesApi:
     ) -> ApiResponse[AgentProxies]:
         """List Enterprise Agent Proxies
 
-        List all enterprise agent proxies available under the account group. 
+        List all enterprise agent proxies available under the account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`). 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -229,7 +229,7 @@ class AgentProxiesApi:
     ) -> RESTResponseType:
         """List Enterprise Agent Proxies
 
-        List all enterprise agent proxies available under the account group. 
+        List all enterprise agent proxies available under the account group.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View agents in account group* permission (`SETTINGS_AGENTS_READ`). 
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str

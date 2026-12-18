@@ -84,7 +84,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> AgentDetails:
         """Assign tests to an agent
 
-        Assign tests to a specific Agent. Existing assigned tests are not removed.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any provided test ID is invalid, the entire operation is canceled.    * Already assigned tests are ignored; other valid tests will be assigned.    * This operation does not overwrite existing assignments.
+        Assign tests to a specific Agent. Existing assigned tests are not removed.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any provided test ID is invalid, the entire operation is canceled.    * Already assigned tests are ignored; other valid tests will be assigned.    * This operation does not overwrite existing assignments. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -167,7 +167,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> ApiResponse[AgentDetails]:
         """Assign tests to an agent
 
-        Assign tests to a specific Agent. Existing assigned tests are not removed.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any provided test ID is invalid, the entire operation is canceled.    * Already assigned tests are ignored; other valid tests will be assigned.    * This operation does not overwrite existing assignments.
+        Assign tests to a specific Agent. Existing assigned tests are not removed.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any provided test ID is invalid, the entire operation is canceled.    * Already assigned tests are ignored; other valid tests will be assigned.    * This operation does not overwrite existing assignments. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -250,7 +250,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> RESTResponseType:
         """Assign tests to an agent
 
-        Assign tests to a specific Agent. Existing assigned tests are not removed.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any provided test ID is invalid, the entire operation is canceled.    * Already assigned tests are ignored; other valid tests will be assigned.    * This operation does not overwrite existing assignments.
+        Assign tests to a specific Agent. Existing assigned tests are not removed.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any provided test ID is invalid, the entire operation is canceled.    * Already assigned tests are ignored; other valid tests will be assigned.    * This operation does not overwrite existing assignments. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -412,7 +412,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> AgentDetails:
         """Overwrite tests assigned to an agent
 
-        Replaces all tests assigned to a specific agent with the new set of test IDs provided.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.    * Already assigned tests that are also in the request are ignored.    * Previously assigned tests not included in the request will be removed.
+        Replaces all tests assigned to a specific agent with the new set of test IDs provided.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.    * Already assigned tests that are also in the request are ignored.    * Previously assigned tests not included in the request will be removed. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -495,7 +495,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> ApiResponse[AgentDetails]:
         """Overwrite tests assigned to an agent
 
-        Replaces all tests assigned to a specific agent with the new set of test IDs provided.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.    * Already assigned tests that are also in the request are ignored.    * Previously assigned tests not included in the request will be removed.
+        Replaces all tests assigned to a specific agent with the new set of test IDs provided.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.    * Already assigned tests that are also in the request are ignored.    * Previously assigned tests not included in the request will be removed. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -578,7 +578,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> RESTResponseType:
         """Overwrite tests assigned to an agent
 
-        Replaces all tests assigned to a specific agent with the new set of test IDs provided.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.    * Already assigned tests that are also in the request are ignored.    * Previously assigned tests not included in the request will be removed.
+        Replaces all tests assigned to a specific agent with the new set of test IDs provided.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.    * Already assigned tests that are also in the request are ignored.    * Previously assigned tests not included in the request will be removed. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -740,7 +740,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> AgentDetails:
         """Unassign tests from an agent
 
-        Unassigns the specified tests from a specific agent.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.
+        Unassigns the specified tests from a specific agent.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -823,7 +823,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> ApiResponse[AgentDetails]:
         """Unassign tests from an agent
 
-        Unassigns the specified tests from a specific agent.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.
+        Unassigns the specified tests from a specific agent.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str
@@ -906,7 +906,7 @@ class TestsAssignmentOnAgentsApi:
     ) -> RESTResponseType:
         """Unassign tests from an agent
 
-        Unassigns the specified tests from a specific agent.  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made.
+        Unassigns the specified tests from a specific agent.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit tests* permission (`SETTINGS_TESTS_UPDATE`).  **Important notes:**    * The operation fails if the specified agent does not exist.    * If any test ID is invalid, the operation is canceled and no changes are made. 
 
         :param agent_id: Unique ID for the Enterprise Agent cluster to add new agents to. (required)
         :type agent_id: str

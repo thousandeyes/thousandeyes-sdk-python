@@ -340,6 +340,82 @@ class TestTagsApiIntegration(IntegrationTestBase):
         assert_constructed_model_matches_example_json(context.exception.data, expected_error)
 
 
+    def test_create_tag_error_409(self) -> None:
+        """Integration test for create_tag error path (HTTP 409)"""
+        request_body_json = """
+        
+                {
+                  "assignments" : [ {
+                    "id" : "123",
+                    "type" : "test"
+                  }, {
+                    "id" : "123",
+                    "type" : "test"
+                  } ],
+                  "color" : "#FF0000",
+                  "matchType" : "and",
+                  "builtIn" : true,
+                  "icon" : "icon",
+                  "description" : "To tag assets in San Francisco",
+                  "filters" : [ {
+                    "mode" : "in",
+                    "values" : [ "10.1.1.0/24", "192.168.1.0/24" ],
+                    "scope" : "custom",
+                    "key" : "vpn-client-network"
+                  }, {
+                    "mode" : "in",
+                    "values" : [ "10.1.1.0/24", "192.168.1.0/24" ],
+                    "scope" : "custom",
+                    "key" : "vpn-client-network"
+                  } ],
+                  "type" : "static",
+                  "objectType" : "test",
+                  "accessType" : "all",
+                  "modifiedDate" : "2022-03-01T23:31:11Z",
+                  "legacyId" : 0.8008281904610115,
+                  "id" : "5aeab5d5-0d34-4d44-a7ac-fb440185295c",
+                  "aid" : 1234,
+                  "value" : "sfo",
+                  "key" : "branch",
+                  "createDate" : "2022-03-01T23:31:11Z"
+                }
+        
+                """
+        tag_info = thousandeyes_sdk.tags.models.TagInfo.from_json(request_body_json)
+        aid = '1234'
+        error_body_json = """
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "errors" : [ {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  }, {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  } ],
+                  "status" : 0
+                }
+                """
+        expected_error = json.loads(error_body_json)
+        with self.assertRaises(
+            ApiException.exception_class_for_http_status(409)
+        ) as context:
+            self.api.create_tag(
+
+                aid=aid,
+
+                tag_info=tag_info,
+
+                _headers=self.te_headers("create_tag", error_status="409"),
+            )
+        assert_constructed_model_matches_example_json(context.exception.data, expected_error)
+
+
     def test_create_tag_error_500(self) -> None:
         """Integration test for create_tag error path (HTTP 500)"""
         request_body_json = """
@@ -464,6 +540,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -504,6 +587,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -657,6 +747,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -697,6 +794,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -862,6 +966,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -902,6 +1013,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -1091,6 +1209,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -1131,6 +1256,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -1308,6 +1440,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -1348,6 +1487,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -1528,6 +1674,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -1568,6 +1721,13 @@ class TestTagsApiIntegration(IntegrationTestBase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {

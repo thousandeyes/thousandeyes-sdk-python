@@ -29,6 +29,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/internet_insights/__init__.py
+src/thousandeyes_sdk/internet_insights/_enum_values.py
 src/thousandeyes_sdk/internet_insights/api/__init__.py
 src/thousandeyes_sdk/internet_insights/api/internet_insights_catalog_providers_api.py
 src/thousandeyes_sdk/internet_insights/api/internet_insights_outages_api.py

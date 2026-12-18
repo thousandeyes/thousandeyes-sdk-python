@@ -182,6 +182,7 @@ docs/UnexpandedVoiceTest.md
 docs/UnexpandedWebTransactionTest.md
 docs/UpdateAgentToServerTestRequest.md
 docs/UpdateBgpTestRequest.md
+docs/UpdateFtpServerTestRequest.md
 docs/ValidationError.md
 docs/ValidationErrorItem.md
 docs/VoiceInstantTest.md
@@ -201,6 +202,7 @@ docs/WebTransactionTestsApi.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/tests/__init__.py
+src/thousandeyes_sdk/tests/_enum_values.py
 src/thousandeyes_sdk/tests/api/__init__.py
 src/thousandeyes_sdk/tests/api/agent_to_agent_tests_api.py
 src/thousandeyes_sdk/tests/api/agent_to_server_tests_api.py
@@ -386,6 +388,7 @@ src/thousandeyes_sdk/tests/models/unexpanded_voice_test.py
 src/thousandeyes_sdk/tests/models/unexpanded_web_transaction_test.py
 src/thousandeyes_sdk/tests/models/update_agent_to_server_test_request.py
 src/thousandeyes_sdk/tests/models/update_bgp_test_request.py
+src/thousandeyes_sdk/tests/models/update_ftp_server_test_request.py
 src/thousandeyes_sdk/tests/models/validation_error.py
 src/thousandeyes_sdk/tests/models/validation_error_item.py
 src/thousandeyes_sdk/tests/models/voice_instant_test.py

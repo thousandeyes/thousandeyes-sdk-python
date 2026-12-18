@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from enum import Enum
 from typing import Any
 
 from pydantic import BaseModel
@@ -64,6 +65,31 @@ def _assert_dict_keeps_explicit_nulls(response_value: Any, dict_value: Any, path
                 _assert_dict_keeps_explicit_nulls(value, dict_value[index], "%s[%d]" % (path, index))
 
 
+def _assert_enum_values_only_replace_enums(default_value: Any, plain_value: Any, path: str) -> None:
+    """`use_enum_values=True` replaces enum members by their values and changes nothing else."""
+    test_case = unittest.TestCase()
+    if isinstance(default_value, Enum):
+        test_case.assertNotIsInstance(plain_value, Enum, path)
+        test_case.assertEqual(default_value.value, plain_value, path)
+    elif isinstance(default_value, dict):
+        test_case.assertIsInstance(plain_value, dict, path)
+        test_case.assertEqual(
+            [_plain_enum_key(key) for key in default_value], list(plain_value), "%s: keys differ" % path)
+        for key, value in default_value.items():
+            _assert_enum_values_only_replace_enums(value, plain_value[_plain_enum_key(key)], "%s.%s" % (path, key))
+    elif isinstance(default_value, (list, tuple)):
+        test_case.assertIsInstance(plain_value, type(default_value), path)
+        test_case.assertEqual(len(default_value), len(plain_value), path)
+        for index, value in enumerate(default_value):
+            _assert_enum_values_only_replace_enums(value, plain_value[index], "%s[%d]" % (path, index))
+    else:
+        test_case.assertEqual(default_value, plain_value, path)
+
+
+def _plain_enum_key(key: Any) -> Any:
+    return key.value if isinstance(key, Enum) else key
+
+
 def assert_constructed_model_matches_example_json(model: BaseModel, loaded_json: dict):
     test_case = unittest.TestCase()
     test_case.maxDiff = None
@@ -77,3 +103,6 @@ def assert_constructed_model_matches_example_json(model: BaseModel, loaded_json:
         response_dict = model.to_dict(include_read_only=True)
         _assert_dict_keeps_json_keys(constructed_json, response_dict, "$")
         _assert_dict_keeps_explicit_nulls(loaded_json, response_dict, "$")
+        _assert_enum_values_only_replace_enums(
+            response_dict, model.to_dict(include_read_only=True, use_enum_values=True), "$")
+        _assert_enum_values_only_replace_enums(model.to_dict(), model.to_dict(use_enum_values=True), "$")

@@ -26,6 +26,7 @@ class ConnectorType(str, Enum):
     allowed enum values
     """
     GENERIC = 'generic'
+    CONJUR = 'conjur'
     UNKNOWN = 'unknown'
 
     @classmethod
