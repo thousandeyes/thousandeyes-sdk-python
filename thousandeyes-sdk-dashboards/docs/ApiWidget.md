@@ -28,6 +28,7 @@ The `type` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.dashboards.models.api_widget import ApiWidget
+from thousandeyes_sdk.dashboards.models.api_agent_status_widget import ApiAgentStatusWidget
 
 # Replace with a JSON object for ApiWidget that includes all required properties
 json = "{}"
@@ -37,6 +38,9 @@ api_widget_instance = ApiWidget.from_json(json)
 print(api_widget_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(api_widget_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(api_widget_instance.actual_instance, ApiAgentStatusWidget):
+    print(api_widget_instance.actual_instance.id)
 # wrap an instance of one of the types listed above
 api_widget_wrapped = ApiWidget(actual_instance=api_widget_instance.actual_instance)
 

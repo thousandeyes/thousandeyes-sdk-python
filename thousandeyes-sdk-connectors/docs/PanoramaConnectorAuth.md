@@ -15,6 +15,7 @@ The `type` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.connectors.models.panorama_connector_auth import PanoramaConnectorAuth
+from thousandeyes_sdk.connectors.models.panorama_token_authentication import PanoramaTokenAuthentication
 
 # Replace with a JSON object for PanoramaConnectorAuth that includes all required properties
 json = "{}"
@@ -24,6 +25,9 @@ panorama_connector_auth_instance = PanoramaConnectorAuth.from_json(json)
 print(panorama_connector_auth_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(panorama_connector_auth_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(panorama_connector_auth_instance.actual_instance, PanoramaTokenAuthentication):
+    print(panorama_connector_auth_instance.actual_instance.token)
 # wrap an instance of one of the types listed above
 panorama_connector_auth_wrapped = PanoramaConnectorAuth(actual_instance=panorama_connector_auth_instance.actual_instance)
 
