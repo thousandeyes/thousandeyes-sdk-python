@@ -170,6 +170,7 @@ docs/WirelessOnboarding.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/endpoint_test_results/__init__.py
+src/thousandeyes_sdk/endpoint_test_results/_enum_values.py
 src/thousandeyes_sdk/endpoint_test_results/api/__init__.py
 src/thousandeyes_sdk/endpoint_test_results/api/http_server_endpoint_scheduled_test_results_api.py
 src/thousandeyes_sdk/endpoint_test_results/api/local_network_endpoint_test_results_api.py

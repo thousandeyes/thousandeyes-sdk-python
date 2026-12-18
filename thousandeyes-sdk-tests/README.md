@@ -359,6 +359,7 @@ Class | Method | HTTP request | Description
  - [UnexpandedWebTransactionTest](https://github.com/thousandeyes/thousandeyes-sdk-python/tree/main/thousandeyes-sdk-tests/docs/UnexpandedWebTransactionTest.md)
  - [UpdateAgentToServerTestRequest](https://github.com/thousandeyes/thousandeyes-sdk-python/tree/main/thousandeyes-sdk-tests/docs/UpdateAgentToServerTestRequest.md)
  - [UpdateBgpTestRequest](https://github.com/thousandeyes/thousandeyes-sdk-python/tree/main/thousandeyes-sdk-tests/docs/UpdateBgpTestRequest.md)
+ - [UpdateFtpServerTestRequest](https://github.com/thousandeyes/thousandeyes-sdk-python/tree/main/thousandeyes-sdk-tests/docs/UpdateFtpServerTestRequest.md)
  - [ValidationError](https://github.com/thousandeyes/thousandeyes-sdk-python/tree/main/thousandeyes-sdk-tests/docs/ValidationError.md)
  - [ValidationErrorItem](https://github.com/thousandeyes/thousandeyes-sdk-python/tree/main/thousandeyes-sdk-tests/docs/ValidationErrorItem.md)
  - [VoiceInstantTest](https://github.com/thousandeyes/thousandeyes-sdk-python/tree/main/thousandeyes-sdk-tests/docs/VoiceInstantTest.md)

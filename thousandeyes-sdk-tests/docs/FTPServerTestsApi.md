@@ -373,7 +373,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_ftp_server_test**
-> FtpServerTestResponse update_ftp_server_test(test_id, ftp_server_test_request, aid=aid, expand=expand)
+> FtpServerTestResponse update_ftp_server_test(test_id, update_ftp_server_test_request, aid=aid, expand=expand)
 
 Update FTP Server test
 
@@ -388,8 +388,8 @@ import os
 import thousandeyes_sdk.core
 import thousandeyes_sdk.tests
 from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
-from thousandeyes_sdk.tests.models.ftp_server_test_request import FtpServerTestRequest
 from thousandeyes_sdk.tests.models.ftp_server_test_response import FtpServerTestResponse
+from thousandeyes_sdk.tests.models.update_ftp_server_test_request import UpdateFtpServerTestRequest
 from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
@@ -412,23 +412,22 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = thousandeyes_sdk.tests.FTPServerTestsApi(api_client)
     test_id = '202701' # str | Test ID
-    # Example with only the required properties of FtpServerTestRequest; replace the values, including any <placeholders>, with your own
-    ftp_server_test_request = thousandeyes_sdk.tests.FtpServerTestRequest.from_json(r'''{
+    # Example with only the required properties of UpdateFtpServerTestRequest; replace the values, including any <placeholders>, with your own
+    update_ftp_server_test_request = thousandeyes_sdk.tests.UpdateFtpServerTestRequest.from_json(r'''{
   "interval" : 60,
-  "password" : "password",
   "requestType" : "download",
   "url" : "www.thousandeyes.com",
   "username" : "username",
   "agents" : [ {
     "agentId" : "<agentId>"
   } ]
-}''') # FtpServerTestRequest | 
+}''') # UpdateFtpServerTestRequest | 
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
     expand = ["agent","monitor"] # List[ExpandTestOptions] | Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query. (optional)
 
     try:
         # Update FTP Server test
-        api_response = api_instance.update_ftp_server_test(test_id, ftp_server_test_request, aid=aid, expand=expand)
+        api_response = api_instance.update_ftp_server_test(test_id, update_ftp_server_test_request, aid=aid, expand=expand)
         print("The response of FTPServerTestsApi->update_ftp_server_test:\n")
         pprint(api_response)
     except ApiException as e:
@@ -443,7 +442,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **test_id** | **str**| Test ID | 
- **ftp_server_test_request** | [**FtpServerTestRequest**](FtpServerTestRequest.md)|  | 
+ **update_ftp_server_test_request** | [**UpdateFtpServerTestRequest**](UpdateFtpServerTestRequest.md)|  | 
  **aid** | **str**| A unique identifier associated with your account group. You can retrieve your &#x60;AccountGroupId&#x60; from the &#x60;/account-groups&#x60; endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. | [optional] 
  **expand** | [**List[ExpandTestOptions]**](ExpandTestOptions.md)| Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the &#x60;agents&#x60; sub-resource, they need to pass the &#x60;?expand&#x3D;agent&#x60; query. | [optional] 
 

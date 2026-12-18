@@ -28,6 +28,7 @@ from thousandeyes_sdk.instant_tests.models.test_probe_mode import TestProbeMode
 from thousandeyes_sdk.instant_tests.models.test_sip_credentials import TestSipCredentials
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.instant_tests._enum_values import enum_values
 
 class SipServerInstantTestRequest(BaseModel):
     """
@@ -85,7 +86,7 @@ class SipServerInstantTestRequest(BaseModel):
         """Create an instance of SipServerInstantTestRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -103,6 +104,10 @@ class SipServerInstantTestRequest(BaseModel):
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
@@ -138,6 +143,8 @@ class SipServerInstantTestRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of target_sip_credentials
         if "target_sip_credentials" not in excluded_fields and self.target_sip_credentials:
             _dict['targetSipCredentials'] = self.target_sip_credentials.to_dict(**_nested_kwargs)
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

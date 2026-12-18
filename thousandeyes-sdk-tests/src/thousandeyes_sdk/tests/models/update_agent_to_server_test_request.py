@@ -28,6 +28,7 @@ from thousandeyes_sdk.tests.models.test_probe_mode import TestProbeMode
 from thousandeyes_sdk.tests.models.test_protocol import TestProtocol
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.tests._enum_values import enum_values
 
 class UpdateAgentToServerTestRequest(BaseModel):
     """
@@ -86,7 +87,7 @@ class UpdateAgentToServerTestRequest(BaseModel):
         """Create an instance of UpdateAgentToServerTestRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -97,6 +98,10 @@ class UpdateAgentToServerTestRequest(BaseModel):
           are ignored. With `include_read_only=True`, all fields with value
           `None` are included.
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
@@ -124,6 +129,8 @@ class UpdateAgentToServerTestRequest(BaseModel):
         if self.ping_payload_size is None and "ping_payload_size" in self.model_fields_set:
             _dict['pingPayloadSize'] = None
 
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

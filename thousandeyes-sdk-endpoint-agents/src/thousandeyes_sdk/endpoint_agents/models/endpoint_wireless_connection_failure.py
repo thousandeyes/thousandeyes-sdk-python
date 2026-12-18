@@ -21,6 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from thousandeyes_sdk.endpoint_agents.models.endpoint_wireless_connection_failure_type import EndpointWirelessConnectionFailureType
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.endpoint_agents._enum_values import enum_values
 
 class EndpointWirelessConnectionFailure(BaseModel):
     """
@@ -53,7 +54,7 @@ class EndpointWirelessConnectionFailure(BaseModel):
         """Create an instance of EndpointWirelessConnectionFailure from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -65,6 +66,10 @@ class EndpointWirelessConnectionFailure(BaseModel):
           `None` are included.
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
         * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
@@ -91,6 +96,8 @@ class EndpointWirelessConnectionFailure(BaseModel):
         if self.code is None and "code" in self.model_fields_set:
             _dict['code'] = None
 
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

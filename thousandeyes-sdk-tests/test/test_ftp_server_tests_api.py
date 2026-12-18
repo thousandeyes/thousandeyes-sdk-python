@@ -655,7 +655,7 @@ class TestFTPServerTestsApi(unittest.TestCase):
                 """
 
         request_loaded_json = json.loads(request_body_json)
-        request_from_json = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        request_from_json = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         assert_constructed_model_matches_example_json(request_from_json, request_loaded_json)
 
         

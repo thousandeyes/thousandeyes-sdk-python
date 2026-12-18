@@ -86,7 +86,7 @@ class TagsApi:
     ) -> Tag:
         """Create tag
 
-        Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+        Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.   If a tag with the same key, value, and object type already exists in the account group, the request returns `409 Conflict`. The `errors` array includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -128,7 +128,7 @@ class TagsApi:
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
-            '409': None,
+            '409': "ValidationError",
             '500': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -163,7 +163,7 @@ class TagsApi:
     ) -> ApiResponse[Tag]:
         """Create tag
 
-        Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+        Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.   If a tag with the same key, value, and object type already exists in the account group, the request returns `409 Conflict`. The `errors` array includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -205,7 +205,7 @@ class TagsApi:
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
-            '409': None,
+            '409': "ValidationError",
             '500': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -240,7 +240,7 @@ class TagsApi:
     ) -> RESTResponseType:
         """Create tag
 
-        Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+        Creates a new tag. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. Requests missing any of these permissions return `403`.   If a tag with the same key, value, and object type already exists in the account group, the request returns `409 Conflict`. The `errors` array includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`.    For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -282,7 +282,7 @@ class TagsApi:
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
-            '409': None,
+            '409': "ValidationError",
             '500': "ApiError",
         }
         response_data = self.api_client.call_api(
@@ -393,7 +393,7 @@ class TagsApi:
     ) -> BulkTagResponse:
         """Create multiple tags
 
-        Creates multiple tags. Note the response includes a `statuses` array. This array provides status information for each tag object, indexed 1:1 with the `tags` array. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item `403` in the `errors` array, while the top-level status remains `207`. If the caller does not have permission to create tags, the request returns a top-level `403`. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+        Creates multiple tags. The `207` response lists successfully created tags in `tags` and failed items in `errors`. If a tag with the same key, value, and object type already exists in the account group, that item returns a `409` status. Its `errors` array includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`. Other items continue to be processed. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item `403` in the `errors` array, while the top-level status remains `207`. If the caller does not have permission to create tags, the request returns a top-level `403`. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -469,7 +469,7 @@ class TagsApi:
     ) -> ApiResponse[BulkTagResponse]:
         """Create multiple tags
 
-        Creates multiple tags. Note the response includes a `statuses` array. This array provides status information for each tag object, indexed 1:1 with the `tags` array. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item `403` in the `errors` array, while the top-level status remains `207`. If the caller does not have permission to create tags, the request returns a top-level `403`. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+        Creates multiple tags. The `207` response lists successfully created tags in `tags` and failed items in `errors`. If a tag with the same key, value, and object type already exists in the account group, that item returns a `409` status. Its `errors` array includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`. Other items continue to be processed. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item `403` in the `errors` array, while the top-level status remains `207`. If the caller does not have permission to create tags, the request returns a top-level `403`. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -545,7 +545,7 @@ class TagsApi:
     ) -> RESTResponseType:
         """Create multiple tags
 
-        Creates multiple tags. Note the response includes a `statuses` array. This array provides status information for each tag object, indexed 1:1 with the `tags` array. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item `403` in the `errors` array, while the top-level status remains `207`. If the caller does not have permission to create tags, the request returns a top-level `403`. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
+        Creates multiple tags. The `207` response lists successfully created tags in `tags` and failed items in `errors`. If a tag with the same key, value, and object type already exists in the account group, that item returns a `409` status. Its `errors` array includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`. Other items continue to be processed. Creating a dynamic endpoint-agent tag (`objectType: endpoint-agent`, `type: dynamic`) requires all Endpoint Agent PII view permissions. A tag that fails this permission check is reported as a per-item `403` in the `errors` array, while the top-level status remains `207`. If the caller does not have permission to create tags, the request returns a top-level `403`. For more information, see [Endpoint Agent permissions](https://docs.thousandeyes.com/product-documentation/global-vantage-points/endpoint-agents#endpoint-agent-permissions).
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str

@@ -182,6 +182,13 @@ class TestTagsApi(unittest.TestCase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -222,6 +229,13 @@ class TestTagsApi(unittest.TestCase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -378,6 +392,13 @@ class TestTagsApi(unittest.TestCase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -418,6 +439,13 @@ class TestTagsApi(unittest.TestCase):
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {

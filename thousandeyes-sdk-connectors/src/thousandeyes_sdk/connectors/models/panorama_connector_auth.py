@@ -22,6 +22,7 @@ from pydantic import StrictStr, Field, model_serializer
 from pydantic_core import to_jsonable_python
 from typing import Union, Any, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
+from thousandeyes_sdk.connectors._enum_values import enum_values
 
 PANORAMACONNECTORAUTH_ONE_OF_SCHEMAS = ["PanoramaKeyGenAuthentication", "PanoramaTokenAuthentication"]
 
@@ -126,9 +127,10 @@ class PanoramaConnectorAuth(BaseModel):
         else:
             return json.dumps(to_jsonable_python(self.actual_instance))
 
-    def to_dict(self, *, include_read_only: bool = False) -> Optional[Union[Dict[str, Any], PanoramaKeyGenAuthentication, PanoramaTokenAuthentication]]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Optional[Union[Dict[str, Any], PanoramaKeyGenAuthentication, PanoramaTokenAuthentication]]:
         """Returns the dict representation of the actual instance"""
-        return self._to_dict_value(self.actual_instance, include_read_only)
+        _value = self._to_dict_value(self.actual_instance, include_read_only)
+        return enum_values(_value) if use_enum_values else _value
 
     @classmethod
     def _to_dict_value(cls, value: Any, include_read_only: bool) -> Any:

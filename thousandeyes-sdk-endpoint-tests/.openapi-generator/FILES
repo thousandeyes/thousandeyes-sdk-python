@@ -62,6 +62,7 @@ docs/ValidationErrorItem.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/endpoint_tests/__init__.py
+src/thousandeyes_sdk/endpoint_tests/_enum_values.py
 src/thousandeyes_sdk/endpoint_tests/api/__init__.py
 src/thousandeyes_sdk/endpoint_tests/api/agent_to_server_endpoint_dynamic_tests_api.py
 src/thousandeyes_sdk/endpoint_tests/api/agent_to_server_endpoint_scheduled_tests_api.py
