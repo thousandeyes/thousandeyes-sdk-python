@@ -7,7 +7,7 @@ Method | HTTP request | Description
 [**create_conjur_connector**](CyberArkConjurConnectorsApi.md#create_conjur_connector) | **POST** /connectors/conjur | Create Conjur connector
 [**delete_conjur_connector**](CyberArkConjurConnectorsApi.md#delete_conjur_connector) | **DELETE** /connectors/conjur/{id} | Delete a Conjur connector
 [**get_conjur_connector**](CyberArkConjurConnectorsApi.md#get_conjur_connector) | **GET** /connectors/conjur/{id} | Retrieve a Conjur connector
-[**get_conjur_connector_operations**](CyberArkConjurConnectorsApi.md#get_conjur_connector_operations) | **GET** /connectors/conjur/{id}/operations | List operation IDs for a Conjur connector
+[**get_conjur_connector_operations**](CyberArkConjurConnectorsApi.md#get_conjur_connector_operations) | **GET** /connectors/conjur/{id}/operations | List assigned operations
 [**get_conjur_connectors**](CyberArkConjurConnectorsApi.md#get_conjur_connectors) | **GET** /connectors/conjur | List Conjur connectors
 [**set_conjur_connector_operations**](CyberArkConjurConnectorsApi.md#set_conjur_connector_operations) | **PUT** /connectors/conjur/{id}/operations | Assign operations to a Conjur connector
 [**update_conjur_connector**](CyberArkConjurConnectorsApi.md#update_conjur_connector) | **PUT** /connectors/conjur/{id} | Update a Conjur connector
@@ -279,11 +279,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_conjur_connector_operations**
-> Assignments get_conjur_connector_operations(id, aid=aid)
+> OperationAssignments get_conjur_connector_operations(id, aid=aid)
 
-List operation IDs for a Conjur connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a CyberArk Conjur connector.
+Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -293,7 +293,7 @@ Returns a list of operation IDs assigned to a CyberArk Conjur connector.
 import os
 import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
@@ -319,7 +319,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
-        # List operation IDs for a Conjur connector
+        # List assigned operations
         api_response = api_instance.get_conjur_connector_operations(id, aid=aid)
         print("The response of CyberArkConjurConnectorsApi->get_conjur_connector_operations:\n")
         pprint(api_response)
@@ -339,7 +339,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 
@@ -354,7 +354,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | A list of assigned operation IDs. |  -  |
+**200** | The operation assignments for the connector. |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |
@@ -447,7 +447,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_conjur_connector_operations**
-> Assignments set_conjur_connector_operations(id, confirm_disabled_objects, request_body, aid=aid)
+> OperationAssignments set_conjur_connector_operations(id, confirm_disabled_objects, request_body, aid=aid)
 
 Assign operations to a Conjur connector
 
@@ -461,7 +461,7 @@ Assigns operations to a CyberArk Conjur connector. This replaces any existing as
 import os
 import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
@@ -511,7 +511,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**OperationAssignments**](OperationAssignments.md)
 
 ### Authorization
 

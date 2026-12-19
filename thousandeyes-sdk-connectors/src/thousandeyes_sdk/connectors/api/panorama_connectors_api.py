@@ -21,7 +21,7 @@ import thousandeyes_sdk.connectors.models
 from pydantic import Field, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.operation_assignments import OperationAssignments
 from thousandeyes_sdk.connectors.models.panorama_connector import PanoramaConnector
 from thousandeyes_sdk.connectors.models.panorama_connectors import PanoramaConnectors
 
@@ -975,10 +975,10 @@ class PanoramaConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
-        """List operation IDs for Panorama connector
+    ) -> OperationAssignments:
+        """List assigned operations
 
-        Returns a list of operation IDs assigned to a Panorama connector.
+        Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1016,7 +1016,7 @@ class PanoramaConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1052,10 +1052,10 @@ class PanoramaConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
-        """List operation IDs for Panorama connector
+    ) -> ApiResponse[OperationAssignments]:
+        """List assigned operations
 
-        Returns a list of operation IDs assigned to a Panorama connector.
+        Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1093,7 +1093,7 @@ class PanoramaConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1130,9 +1130,9 @@ class PanoramaConnectorsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List operation IDs for Panorama connector
+        """List assigned operations
 
-        Returns a list of operation IDs assigned to a Panorama connector.
+        Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1170,7 +1170,7 @@ class PanoramaConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1549,7 +1549,7 @@ class PanoramaConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
+    ) -> OperationAssignments:
         """Assign operations to Panorama connector
 
         Assigns operations to a Panorama connector. This replaces any existing assignments. Passing an empty array removes all operation assignments from the connector.
@@ -1593,7 +1593,7 @@ class PanoramaConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1630,7 +1630,7 @@ class PanoramaConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
+    ) -> ApiResponse[OperationAssignments]:
         """Assign operations to Panorama connector
 
         Assigns operations to a Panorama connector. This replaces any existing assignments. Passing an empty array removes all operation assignments from the connector.
@@ -1674,7 +1674,7 @@ class PanoramaConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -1755,7 +1755,7 @@ class PanoramaConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "OperationAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",

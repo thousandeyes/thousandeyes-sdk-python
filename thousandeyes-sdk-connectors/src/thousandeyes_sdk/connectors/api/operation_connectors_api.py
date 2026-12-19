@@ -21,7 +21,7 @@ import thousandeyes_sdk.connectors.models
 from pydantic import Field, StrictBool, StrictStr
 from typing import List, Optional
 from typing_extensions import Annotated
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.connector_assignments import ConnectorAssignments
 
 from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
@@ -80,7 +80,7 @@ class OperationConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
+    ) -> ConnectorAssignments:
         """Retrieve connectors assigned to an operation
 
         Returns a list of connectors assigned to a specific operation.
@@ -124,7 +124,7 @@ class OperationConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "ConnectorAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -161,7 +161,7 @@ class OperationConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
+    ) -> ApiResponse[ConnectorAssignments]:
         """Retrieve connectors assigned to an operation
 
         Returns a list of connectors assigned to a specific operation.
@@ -205,7 +205,7 @@ class OperationConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "ConnectorAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -286,7 +286,7 @@ class OperationConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "ConnectorAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -391,10 +391,10 @@ class OperationConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Assignments:
+    ) -> ConnectorAssignments:
         """Assign connectors to an operation
 
-        Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+        Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For OpenTelemetry operations, assignments leave enabled unchanged. Unassigned OpenTelemetry operations do not export data.
 
         :param type: The operation type. (required)
         :type type: str
@@ -441,7 +441,7 @@ class OperationConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "ConnectorAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -480,10 +480,10 @@ class OperationConnectorsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Assignments]:
+    ) -> ApiResponse[ConnectorAssignments]:
         """Assign connectors to an operation
 
-        Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+        Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For OpenTelemetry operations, assignments leave enabled unchanged. Unassigned OpenTelemetry operations do not export data.
 
         :param type: The operation type. (required)
         :type type: str
@@ -530,7 +530,7 @@ class OperationConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "ConnectorAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",
@@ -572,7 +572,7 @@ class OperationConnectorsApi:
     ) -> RESTResponseType:
         """Assign connectors to an operation
 
-        Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+        Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For OpenTelemetry operations, assignments leave enabled unchanged. Unassigned OpenTelemetry operations do not export data.
 
         :param type: The operation type. (required)
         :type type: str
@@ -619,7 +619,7 @@ class OperationConnectorsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Assignments",
+            '200': "ConnectorAssignments",
             '400': "ValidationError",
             '401': "UnauthorizedError",
             '403': "Error",

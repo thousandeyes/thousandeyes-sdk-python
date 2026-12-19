@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 
 # **get_operation_connectors**
-> Assignments get_operation_connectors(type, id, aid=aid)
+> ConnectorAssignments get_operation_connectors(type, id, aid=aid)
 
 Retrieve connectors assigned to an operation
 
@@ -23,7 +23,7 @@ Returns a list of connectors assigned to a specific operation.
 import os
 import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.connector_assignments import ConnectorAssignments
 from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 ### Authorization
 
@@ -96,11 +96,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **set_operation_connectors**
-> Assignments set_operation_connectors(type, id, request_body, confirm_disabled_objects=confirm_disabled_objects, aid=aid)
+> ConnectorAssignments set_operation_connectors(type, id, request_body, confirm_disabled_objects=confirm_disabled_objects, aid=aid)
 
 Assign connectors to an operation
 
-Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed.
+Assigns one or more connectors to an operation. This replaces any existing assignments. Note: This operation may disable affected objects (such as tests) if connectors are changed. For OpenTelemetry operations, assignments leave enabled unchanged. Unassigned OpenTelemetry operations do not export data.
 
 ### Example
 
@@ -110,7 +110,7 @@ Assigns one or more connectors to an operation. This replaces any existing assig
 import os
 import thousandeyes_sdk.core
 import thousandeyes_sdk.connectors
-from thousandeyes_sdk.connectors.models.assignments import Assignments
+from thousandeyes_sdk.connectors.models.connector_assignments import ConnectorAssignments
 from thousandeyes_sdk.core.exceptions import ApiException
 from pprint import pprint
 
@@ -162,7 +162,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Assignments**](Assignments.md)
+[**ConnectorAssignments**](ConnectorAssignments.md)
 
 ### Authorization
 

@@ -1,0 +1,48 @@
+# V2TraceAttributeFilterName
+
+
+## Enum
+
+* `CLOUD_DOT_AVAILABILITY_ZONE` (value: `'cloud.availability_zone'`)
+* `CLOUD_DOT_PLATFORM` (value: `'cloud.platform'`)
+* `CLOUD_DOT_PROVIDER` (value: `'cloud.provider'`)
+* `CLOUD_DOT_REGION` (value: `'cloud.region'`)
+* `CLOUD_DOT_SERVICE` (value: `'cloud.service'`)
+* `ERROR_DOT_TYPE` (value: `'error.type'`)
+* `GEO_DOT_GEONAME_DOT_ID` (value: `'geo.geoname.id'`)
+* `HTTP_DOT_REQUEST_DOT_METHOD` (value: `'http.request.method'`)
+* `HTTP_DOT_RESPONSE_DOT_CODE` (value: `'http.response.code'`)
+* `NETWORK_DOT_LOCAL_DOT_ADDRESS` (value: `'network.local.address'`)
+* `NETWORK_DOT_LOCAL_DOT_HOSTNAME` (value: `'network.local.hostname'`)
+* `NETWORK_DOT_LOCAL_DOT_PREFIX` (value: `'network.local.prefix'`)
+* `NETWORK_DOT_PATH_DOT_HOP_DOT_INDEX` (value: `'network.path.hop.index'`)
+* `NETWORK_DOT_PATH_DOT_HOP_DOT_RTT` (value: `'network.path.hop.rtt'`)
+* `NETWORK_DOT_PEER_DOT_ADDRESS` (value: `'network.peer.address'`)
+* `NETWORK_DOT_PEER_DOT_AS_DOT_NUMBER` (value: `'network.peer.as.number'`)
+* `NETWORK_DOT_PEER_DOT_HOSTNAME` (value: `'network.peer.hostname'`)
+* `NETWORK_DOT_PEER_DOT_PREFIX` (value: `'network.peer.prefix'`)
+* `NETWORK_DOT_TRANSPORT` (value: `'network.transport'`)
+* `OTEL_DOT_SCOPE_DOT_NAME` (value: `'otel.scope.name'`)
+* `SERVER_DOT_ADDRESS` (value: `'server.address'`)
+* `SERVER_DOT_PORT` (value: `'server.port'`)
+* `SERVICE_DOT_NAME` (value: `'service.name'`)
+* `STEP` (value: `'step'`)
+* `THOUSANDEYES_DOT_PERMALINK` (value: `'thousandeyes.permalink'`)
+* `THOUSANDEYES_DOT_SOURCE_DOT_AGENT_DOT_GEO_DOT_COUNTRY_DOT_ISO_CODE` (value: `'thousandeyes.source.agent.geo.country.iso_code'`)
+* `THOUSANDEYES_DOT_SOURCE_DOT_AGENT_DOT_GEO_DOT_REGION_DOT_ISO_CODE` (value: `'thousandeyes.source.agent.geo.region.iso_code'`)
+* `THOUSANDEYES_DOT_SOURCE_DOT_AGENT_DOT_GEONAME_DOT_ID` (value: `'thousandeyes.source.agent.geoname.id'`)
+* `THOUSANDEYES_DOT_SOURCE_DOT_AGENT_DOT_ID` (value: `'thousandeyes.source.agent.id'`)
+* `THOUSANDEYES_DOT_SOURCE_DOT_AGENT_DOT_LOCATION` (value: `'thousandeyes.source.agent.location'`)
+* `THOUSANDEYES_DOT_SOURCE_DOT_AGENT_DOT_NAME` (value: `'thousandeyes.source.agent.name'`)
+* `THOUSANDEYES_DOT_SOURCE_DOT_AGENT_DOT_NETWORK_DOT_ADDRESS` (value: `'thousandeyes.source.agent.network.address'`)
+* `THOUSANDEYES_DOT_STREAM_DOT_NAME` (value: `'thousandeyes.stream.name'`)
+* `THOUSANDEYES_DOT_TEST_DOT_DOMAIN` (value: `'thousandeyes.test.domain'`)
+* `THOUSANDEYES_DOT_TEST_DOT_ID` (value: `'thousandeyes.test.id'`)
+* `THOUSANDEYES_DOT_TEST_DOT_NAME` (value: `'thousandeyes.test.name'`)
+* `THOUSANDEYES_DOT_TEST_DOT_TYPE` (value: `'thousandeyes.test.type'`)
+* `URL_DOT_FULL` (value: `'url.full'`)
+* `UNKNOWN` (value: `'unknown'`)
+
+`UNKNOWN` is returned when the API sends a value that this SDK version does not recognize.
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
