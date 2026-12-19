@@ -29,7 +29,7 @@ OPENTELEMETRYCONNECTORAUTHENTICATION_ONE_OF_SCHEMAS = ["BasicAuthentication", "B
 
 class OpenTelemetryConnectorAuthentication(BaseModel):
     """
-    The authentication settings. Masked values retain the corresponding secret when the authentication method is unchanged.
+    The authentication settings.
     """
     # data type: BasicAuthentication
     oneof_schema_1_validator: Optional[BasicAuthentication] = None

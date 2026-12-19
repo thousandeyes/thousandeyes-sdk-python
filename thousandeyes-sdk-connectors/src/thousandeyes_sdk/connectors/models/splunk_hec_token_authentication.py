@@ -27,7 +27,7 @@ class SplunkHecTokenAuthentication(BaseModel):
     SplunkHecTokenAuthentication
     """ # noqa: E501
     type: StrictStr
-    token: StrictStr = Field(description="The HEC token. Returned as *****. Use ***** to retain the current token when updating.")
+    token: StrictStr = Field(description="The HEC token. Returned as *****.")
     __properties: ClassVar[List[str]] = ["type", "token"]
 
     @field_validator('type')

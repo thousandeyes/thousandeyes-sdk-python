@@ -1,6 +1,6 @@
 # OpenTelemetryConnectorAuthentication
 
-The authentication settings. Masked values retain the corresponding secret when the authentication method is unchanged.
+The authentication settings.
 
 ## Composed model
 

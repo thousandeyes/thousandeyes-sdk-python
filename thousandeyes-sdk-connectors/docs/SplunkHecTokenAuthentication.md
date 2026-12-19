@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** |  |
-**token** | **str** | The HEC token. Returned as *****. Use ***** to retain the current token when updating. |
+**token** | **str** | The HEC token. Returned as *****. |
 
 ## Example
 
