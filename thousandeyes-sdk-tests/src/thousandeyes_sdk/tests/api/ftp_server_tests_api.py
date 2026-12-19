@@ -25,11 +25,31 @@ from thousandeyes_sdk.tests.models.expand_test_options import ExpandTestOptions
 from thousandeyes_sdk.tests.models.ftp_server_test_request import FtpServerTestRequest
 from thousandeyes_sdk.tests.models.ftp_server_test_response import FtpServerTestResponse
 from thousandeyes_sdk.tests.models.ftp_server_tests import FtpServerTests
+from thousandeyes_sdk.tests.models.update_ftp_server_test_request import UpdateFtpServerTestRequest
 
 from thousandeyes_sdk.core.api_client import ApiClient, RequestSerialized
 from thousandeyes_sdk.core.api_response import ApiResponse
 
 from thousandeyes_sdk.core.rest import RESTResponseType
+
+_DEFAULT_DATETIME_FORMAT = "%Y-%m-%dT%H:%M:%S.%f%z"
+
+
+def _unwrap_union_body(value: Any) -> Any:
+    """Replace oneOf/anyOf wrappers, also inside lists and maps, by their to_dict() value.
+
+    Core calls to_dict() on a model body and iterates the result, which fails for a wrapper
+    that holds a scalar, a list or None. Other values are returned as they are.
+    """
+    if hasattr(value, "actual_instance"):
+        return value.to_dict()
+    if isinstance(value, list):
+        return [_unwrap_union_body(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_unwrap_union_body(item) for item in value)
+    if isinstance(value, dict):
+        return {key: _unwrap_union_body(item) for key, item in value.items()}
+    return value
 
 
 class FTPServerTestsApi:
@@ -328,7 +348,7 @@ class FTPServerTestsApi:
         # process the form parameters
         # process the body parameter
         if ftp_server_test_request is not None:
-            _body_params = ftp_server_test_request
+            _body_params = _unwrap_union_body(ftp_server_test_request)
 
 
         # set the HTTP header `Accept`
@@ -1288,7 +1308,7 @@ class FTPServerTestsApi:
     def update_ftp_server_test(
         self,
         test_id: Annotated[StrictStr, Field(description="Test ID")],
-        ftp_server_test_request: FtpServerTestRequest,
+        update_ftp_server_test_request: UpdateFtpServerTestRequest,
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         expand: Annotated[Optional[List[ExpandTestOptions]], Field(description="Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.")] = None,
         _request_timeout: Union[
@@ -1310,8 +1330,8 @@ class FTPServerTestsApi:
 
         :param test_id: Test ID (required)
         :type test_id: str
-        :param ftp_server_test_request: (required)
-        :type ftp_server_test_request: FtpServerTestRequest
+        :param update_ftp_server_test_request: (required)
+        :type update_ftp_server_test_request: UpdateFtpServerTestRequest
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
         :param expand: Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.
@@ -1340,7 +1360,7 @@ class FTPServerTestsApi:
 
         _param = self._update_ftp_server_test_serialize(
             test_id=test_id,
-            ftp_server_test_request=ftp_server_test_request,
+            update_ftp_server_test_request=update_ftp_server_test_request,
             aid=aid,
             expand=expand,
             _request_auth=_request_auth,
@@ -1375,7 +1395,7 @@ class FTPServerTestsApi:
     def update_ftp_server_test_with_http_info(
         self,
         test_id: Annotated[StrictStr, Field(description="Test ID")],
-        ftp_server_test_request: FtpServerTestRequest,
+        update_ftp_server_test_request: UpdateFtpServerTestRequest,
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         expand: Annotated[Optional[List[ExpandTestOptions]], Field(description="Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.")] = None,
         _request_timeout: Union[
@@ -1397,8 +1417,8 @@ class FTPServerTestsApi:
 
         :param test_id: Test ID (required)
         :type test_id: str
-        :param ftp_server_test_request: (required)
-        :type ftp_server_test_request: FtpServerTestRequest
+        :param update_ftp_server_test_request: (required)
+        :type update_ftp_server_test_request: UpdateFtpServerTestRequest
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
         :param expand: Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.
@@ -1427,7 +1447,7 @@ class FTPServerTestsApi:
 
         _param = self._update_ftp_server_test_serialize(
             test_id=test_id,
-            ftp_server_test_request=ftp_server_test_request,
+            update_ftp_server_test_request=update_ftp_server_test_request,
             aid=aid,
             expand=expand,
             _request_auth=_request_auth,
@@ -1462,7 +1482,7 @@ class FTPServerTestsApi:
     def update_ftp_server_test_without_preload_content(
         self,
         test_id: Annotated[StrictStr, Field(description="Test ID")],
-        ftp_server_test_request: FtpServerTestRequest,
+        update_ftp_server_test_request: UpdateFtpServerTestRequest,
         aid: Annotated[Optional[StrictStr], Field(description="A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.")] = None,
         expand: Annotated[Optional[List[ExpandTestOptions]], Field(description="Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.")] = None,
         _request_timeout: Union[
@@ -1484,8 +1504,8 @@ class FTPServerTestsApi:
 
         :param test_id: Test ID (required)
         :type test_id: str
-        :param ftp_server_test_request: (required)
-        :type ftp_server_test_request: FtpServerTestRequest
+        :param update_ftp_server_test_request: (required)
+        :type update_ftp_server_test_request: UpdateFtpServerTestRequest
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
         :param expand: Optional parameter on whether or not to expand the test sub-resources. By default no expansion is going to take place if the query parameter is not present. If the user wishes to expand the `agents` sub-resource, they need to pass the `?expand=agent` query.
@@ -1514,7 +1534,7 @@ class FTPServerTestsApi:
 
         _param = self._update_ftp_server_test_serialize(
             test_id=test_id,
-            ftp_server_test_request=ftp_server_test_request,
+            update_ftp_server_test_request=update_ftp_server_test_request,
             aid=aid,
             expand=expand,
             _request_auth=_request_auth,
@@ -1543,7 +1563,7 @@ class FTPServerTestsApi:
     def _update_ftp_server_test_serialize(
         self,
         test_id,
-        ftp_server_test_request,
+        update_ftp_server_test_request,
         aid,
         expand,
         _request_auth,
@@ -1580,8 +1600,8 @@ class FTPServerTestsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if ftp_server_test_request is not None:
-            _body_params = ftp_server_test_request
+        if update_ftp_server_test_request is not None:
+            _body_params = _unwrap_union_body(update_ftp_server_test_request)
 
 
         # set the HTTP header `Accept`

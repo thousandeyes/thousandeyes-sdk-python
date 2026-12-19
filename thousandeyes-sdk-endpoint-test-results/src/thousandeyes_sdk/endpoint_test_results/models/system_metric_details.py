@@ -21,6 +21,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from thousandeyes_sdk.endpoint_test_results.models.application_metrics import ApplicationMetrics
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.endpoint_test_results._enum_values import enum_values
 
 class SystemMetricDetails(BaseModel):
     """
@@ -52,7 +53,7 @@ class SystemMetricDetails(BaseModel):
         """Create an instance of SystemMetricDetails from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -60,34 +61,46 @@ class SystemMetricDetails(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
-            "top_cpu_applications",
-            "top_memory_applications",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "top_cpu_applications",
+                "top_memory_applications",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each item in top_cpu_applications (list)
         _items = []
-        if self.top_cpu_applications:
+        if "top_cpu_applications" not in excluded_fields and self.top_cpu_applications:
             for _item in self.top_cpu_applications:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['topCpuApplications'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in top_memory_applications (list)
         _items = []
-        if self.top_memory_applications:
+        if "top_memory_applications" not in excluded_fields and self.top_memory_applications:
             for _item in self.top_memory_applications:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['topMemoryApplications'] = _items
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

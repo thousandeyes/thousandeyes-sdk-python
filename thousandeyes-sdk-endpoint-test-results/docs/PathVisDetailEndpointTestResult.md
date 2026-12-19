@@ -37,7 +37,10 @@ path_vis_detail_endpoint_test_result_instance = PathVisDetailEndpointTestResult.
 # print the JSON string representation of the object
 print(path_vis_detail_endpoint_test_result_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 path_vis_detail_endpoint_test_result_dict = path_vis_detail_endpoint_test_result_instance.to_dict()
 # create an instance of PathVisDetailEndpointTestResult from a dict
 path_vis_detail_endpoint_test_result_from_dict = PathVisDetailEndpointTestResult.from_dict(path_vis_detail_endpoint_test_result_dict)

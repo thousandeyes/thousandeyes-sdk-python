@@ -105,6 +105,7 @@ docs/WebhookOperationsApi.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/connectors/__init__.py
+src/thousandeyes_sdk/connectors/_enum_values.py
 src/thousandeyes_sdk/connectors/api/__init__.py
 src/thousandeyes_sdk/connectors/api/credential_vault_operations_api.py
 src/thousandeyes_sdk/connectors/api/cyber_ark_conjur_connectors_api.py

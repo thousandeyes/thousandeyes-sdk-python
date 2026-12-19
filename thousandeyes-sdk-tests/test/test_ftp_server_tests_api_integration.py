@@ -1870,7 +1870,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2048,7 +2048,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
             test_id=test_id,
 
-            ftp_server_test_request=ftp_server_test_request,
+            update_ftp_server_test_request=update_ftp_server_test_request,
 
             aid=aid,
 
@@ -2127,7 +2127,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2157,7 +2157,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
                 test_id=test_id,
 
-                ftp_server_test_request=ftp_server_test_request,
+                update_ftp_server_test_request=update_ftp_server_test_request,
 
                 aid=aid,
 
@@ -2236,7 +2236,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2254,7 +2254,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
                 test_id=test_id,
 
-                ftp_server_test_request=ftp_server_test_request,
+                update_ftp_server_test_request=update_ftp_server_test_request,
 
                 aid=aid,
 
@@ -2333,7 +2333,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2354,7 +2354,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
                 test_id=test_id,
 
-                ftp_server_test_request=ftp_server_test_request,
+                update_ftp_server_test_request=update_ftp_server_test_request,
 
                 aid=aid,
 
@@ -2433,7 +2433,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2454,7 +2454,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
                 test_id=test_id,
 
-                ftp_server_test_request=ftp_server_test_request,
+                update_ftp_server_test_request=update_ftp_server_test_request,
 
                 aid=aid,
 
@@ -2533,7 +2533,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2554,7 +2554,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
                 test_id=test_id,
 
-                ftp_server_test_request=ftp_server_test_request,
+                update_ftp_server_test_request=update_ftp_server_test_request,
 
                 aid=aid,
 
@@ -2633,7 +2633,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2654,7 +2654,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
                 test_id=test_id,
 
-                ftp_server_test_request=ftp_server_test_request,
+                update_ftp_server_test_request=update_ftp_server_test_request,
 
                 aid=aid,
 
@@ -2733,7 +2733,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
                 }
         
                 """
-        ftp_server_test_request = thousandeyes_sdk.tests.models.FtpServerTestRequest.from_json(request_body_json)
+        update_ftp_server_test_request = thousandeyes_sdk.tests.models.UpdateFtpServerTestRequest.from_json(request_body_json)
         test_id = '202701'
         aid = '1234'
         expand = ["agent","monitor"]
@@ -2754,7 +2754,7 @@ class TestFTPServerTestsApiIntegration(IntegrationTestBase):
 
                 test_id=test_id,
 
-                ftp_server_test_request=ftp_server_test_request,
+                update_ftp_server_test_request=update_ftp_server_test_request,
 
                 aid=aid,
 

@@ -23,6 +23,7 @@ from thousandeyes_sdk.administrative.models.self_links import SelfLinks
 from thousandeyes_sdk.administrative.models.user_account_group import UserAccountGroup
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.administrative._enum_values import enum_values
 
 class AccountGroupDetail(BaseModel):
     """
@@ -62,7 +63,7 @@ class AccountGroupDetail(BaseModel):
         """Create an instance of AccountGroupDetail from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -70,33 +71,45 @@ class AccountGroupDetail(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each item in users (list)
         _items = []
-        if self.users:
+        if "users" not in excluded_fields and self.users:
             for _item in self.users:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['users'] = _items
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of each item in agents (list)
         _items = []
-        if self.agents:
+        if "agents" not in excluded_fields and self.agents:
             for _item in self.agents:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['agents'] = _items
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

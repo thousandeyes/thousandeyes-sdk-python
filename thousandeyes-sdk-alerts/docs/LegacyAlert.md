@@ -26,7 +26,10 @@ legacy_alert_instance = LegacyAlert.from_json(json)
 # print the JSON string representation of the object
 print(legacy_alert_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 legacy_alert_dict = legacy_alert_instance.to_dict()
 # create an instance of LegacyAlert from a dict
 legacy_alert_from_dict = LegacyAlert.from_dict(legacy_alert_dict)

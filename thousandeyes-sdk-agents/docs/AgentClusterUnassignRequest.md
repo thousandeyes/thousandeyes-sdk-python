@@ -19,7 +19,10 @@ agent_cluster_unassign_request_instance = AgentClusterUnassignRequest.from_json(
 # print the JSON string representation of the object
 print(agent_cluster_unassign_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 agent_cluster_unassign_request_dict = agent_cluster_unassign_request_instance.to_dict()
 # create an instance of AgentClusterUnassignRequest from a dict
 agent_cluster_unassign_request_from_dict = AgentClusterUnassignRequest.from_dict(agent_cluster_unassign_request_dict)

@@ -26,6 +26,7 @@ class ConnectorType(str, Enum):
     allowed enum values
     """
     GENERIC = 'generic'
+    CONJUR = 'conjur'
     UNKNOWN = 'unknown'
 
     @classmethod
@@ -36,5 +37,5 @@ class ConnectorType(str, Enum):
     @classmethod
     def _missing_(cls, value):
         """Handle unknown values"""
-        return cls.UNKNOWN
+        return cls('unknown')
 

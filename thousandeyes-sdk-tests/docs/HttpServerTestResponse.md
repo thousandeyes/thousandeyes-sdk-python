@@ -80,7 +80,10 @@ http_server_test_response_instance = HttpServerTestResponse.from_json(json)
 # print the JSON string representation of the object
 print(http_server_test_response_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 http_server_test_response_dict = http_server_test_response_instance.to_dict()
 # create an instance of HttpServerTestResponse from a dict
 http_server_test_response_from_dict = HttpServerTestResponse.from_dict(http_server_test_response_dict)

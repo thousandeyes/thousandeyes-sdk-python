@@ -20,7 +20,10 @@ endpoint_agent_ethernet_profile_instance = EndpointAgentEthernetProfile.from_jso
 # print the JSON string representation of the object
 print(endpoint_agent_ethernet_profile_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 endpoint_agent_ethernet_profile_dict = endpoint_agent_ethernet_profile_instance.to_dict()
 # create an instance of EndpointAgentEthernetProfile from a dict
 endpoint_agent_ethernet_profile_from_dict = EndpointAgentEthernetProfile.from_dict(endpoint_agent_ethernet_profile_dict)

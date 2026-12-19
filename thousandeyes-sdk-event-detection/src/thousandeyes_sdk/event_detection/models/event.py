@@ -27,6 +27,7 @@ from thousandeyes_sdk.event_detection.models.event_type import EventType
 from thousandeyes_sdk.event_detection.models.self_links import SelfLinks
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.event_detection._enum_values import enum_values
 
 class Event(BaseModel):
     """
@@ -69,7 +70,7 @@ class Event(BaseModel):
         """Create an instance of Event from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -77,43 +78,55 @@ class Event(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
-            "id",
-            "type_name",
-            "start_date",
-            "end_date",
-            "title",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "id",
+                "type_name",
+                "start_date",
+                "end_date",
+                "title",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of affected_tests
-        if self.affected_tests:
-            _dict['affectedTests'] = self.affected_tests.to_dict()
+        if "affected_tests" not in excluded_fields and self.affected_tests:
+            _dict['affectedTests'] = self.affected_tests.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of affected_targets
-        if self.affected_targets:
-            _dict['affectedTargets'] = self.affected_targets.to_dict()
+        if "affected_targets" not in excluded_fields and self.affected_targets:
+            _dict['affectedTargets'] = self.affected_targets.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of affected_agents
-        if self.affected_agents:
-            _dict['affectedAgents'] = self.affected_agents.to_dict()
+        if "affected_agents" not in excluded_fields and self.affected_agents:
+            _dict['affectedAgents'] = self.affected_agents.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(**_nested_kwargs)
         # set to None if end_date (nullable) is None
         # and model_fields_set contains the field
         if self.end_date is None and "end_date" in self.model_fields_set:
             _dict['endDate'] = None
 
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

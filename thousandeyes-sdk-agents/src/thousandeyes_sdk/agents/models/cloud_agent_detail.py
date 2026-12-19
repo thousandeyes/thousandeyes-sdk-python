@@ -27,6 +27,7 @@ from thousandeyes_sdk.agents.models.simple_agent_all_of_network_provider_info im
 from thousandeyes_sdk.agents.models.simple_test import SimpleTest
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.agents._enum_values import enum_values
 
 class CloudAgentDetail(BaseModel):
     """
@@ -80,7 +81,7 @@ class CloudAgentDetail(BaseModel):
         """Create an instance of CloudAgentDetail from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -88,66 +89,78 @@ class CloudAgentDetail(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
-            "ip_addresses",
-            "public_ip_addresses",
-            "network",
-            "agent_id",
-            "location",
-            "country_id",
-            "verify_ssl_certificates",
-            "prefix",
-            "labels",
-            "tags",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "ip_addresses",
+                "public_ip_addresses",
+                "network",
+                "agent_id",
+                "location",
+                "country_id",
+                "verify_ssl_certificates",
+                "prefix",
+                "labels",
+                "tags",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of coordinates
-        if self.coordinates:
-            _dict['coordinates'] = self.coordinates.to_dict()
+        if "coordinates" not in excluded_fields and self.coordinates:
+            _dict['coordinates'] = self.coordinates.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of network_provider_info
-        if self.network_provider_info:
-            _dict['networkProviderInfo'] = self.network_provider_info.to_dict()
+        if "network_provider_info" not in excluded_fields and self.network_provider_info:
+            _dict['networkProviderInfo'] = self.network_provider_info.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of each item in tests (list)
         _items = []
-        if self.tests:
+        if "tests" not in excluded_fields and self.tests:
             for _item in self.tests:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['tests'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in labels (list)
         _items = []
-        if self.labels:
+        if "labels" not in excluded_fields and self.labels:
             for _item in self.labels:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['labels'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tags (list)
         _items = []
-        if self.tags:
+        if "tags" not in excluded_fields and self.tags:
             for _item in self.tags:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['tags'] = _items
         # override the default output from pydantic by calling `to_dict()` of links
-        if self.links:
-            _dict['_links'] = self.links.to_dict()
+        if "links" not in excluded_fields and self.links:
+            _dict['_links'] = self.links.to_dict(**_nested_kwargs)
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

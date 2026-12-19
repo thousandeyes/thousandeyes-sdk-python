@@ -4,6 +4,7 @@
 ## Enum
 
 * `GENERIC` (value: `'generic'`)
+* `CONJUR` (value: `'conjur'`)
 * `UNKNOWN` (value: `'unknown'`)
 
 `UNKNOWN` is returned when the API sends a value that this SDK version does not recognize.

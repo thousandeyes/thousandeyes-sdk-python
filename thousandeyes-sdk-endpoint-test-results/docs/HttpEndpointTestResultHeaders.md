@@ -21,7 +21,10 @@ http_endpoint_test_result_headers_instance = HttpEndpointTestResultHeaders.from_
 # print the JSON string representation of the object
 print(http_endpoint_test_result_headers_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 http_endpoint_test_result_headers_dict = http_endpoint_test_result_headers_instance.to_dict()
 # create an instance of HttpEndpointTestResultHeaders from a dict
 http_endpoint_test_result_headers_from_dict = HttpEndpointTestResultHeaders.from_dict(http_endpoint_test_result_headers_dict)

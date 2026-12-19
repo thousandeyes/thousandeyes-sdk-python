@@ -39,7 +39,10 @@ dns_sec_test_instance = DnsSecTest.from_json(json)
 # print the JSON string representation of the object
 print(dns_sec_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 dns_sec_test_dict = dns_sec_test_instance.to_dict()
 # create an instance of DnsSecTest from a dict
 dns_sec_test_from_dict = DnsSecTest.from_dict(dns_sec_test_dict)

@@ -19,8 +19,10 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from thousandeyes_sdk.tags.models.tag_info import TagInfo
+from thousandeyes_sdk.tags.models.validation_error_item import ValidationErrorItem
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.tags._enum_values import enum_values
 
 class TagBulkCreateError(BaseModel):
     """
@@ -29,7 +31,8 @@ class TagBulkCreateError(BaseModel):
     tag: Optional[Dict[str, TagInfo]] = None
     response_code: Optional[StrictInt] = Field(default=None, description="HTTP response code.", alias="responseCode")
     message: Optional[StrictStr] = Field(default=None, description="Status or error message.")
-    __properties: ClassVar[List[str]] = ["tag", "responseCode", "message"]
+    errors: Optional[List[ValidationErrorItem]] = Field(default=None, description="Structured error details for this item. For duplicate tags, includes one entry for each distinct matching tag ID, with `field` set to `tagId` and the ID returned in `message`. Omitted for failures that do not include structured error details.")
+    __properties: ClassVar[List[str]] = ["tag", "responseCode", "message", "errors"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -53,7 +56,7 @@ class TagBulkCreateError(BaseModel):
         """Create an instance of TagBulkCreateError from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -61,23 +64,44 @@ class TagBulkCreateError(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "errors",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each value in tag (dict)
         _field_dict = {}
-        if self.tag:
+        if "tag" not in excluded_fields and self.tag:
             for _key in self.tag:
                 if self.tag[_key]:
-                    _field_dict[_key] = self.tag[_key].to_dict()
+                    _field_dict[_key] = self.tag[_key].to_dict(**_nested_kwargs)
             _dict['tag'] = _field_dict
+        # override the default output from pydantic by calling `to_dict()` of each item in errors (list)
+        _items = []
+        if "errors" not in excluded_fields and self.errors:
+            for _item in self.errors:
+                if _item:
+                    _items.append(_item.to_dict(**_nested_kwargs))
+            _dict['errors'] = _items
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod
@@ -98,7 +122,8 @@ class TagBulkCreateError(BaseModel):
             if obj.get("tag") is not None
             else None,
             "responseCode": obj.get("responseCode"),
-            "message": obj.get("message")
+            "message": obj.get("message"),
+            "errors": [ValidationErrorItem.from_dict(_item) for _item in obj["errors"]] if obj.get("errors") is not None else None
         })
         return _obj
 

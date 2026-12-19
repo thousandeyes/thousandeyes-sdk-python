@@ -39,7 +39,10 @@ usage_details_instance = UsageDetails.from_json(json)
 # print the JSON string representation of the object
 print(usage_details_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 usage_details_dict = usage_details_instance.to_dict()
 # create an instance of UsageDetails from a dict
 usage_details_from_dict = UsageDetails.from_dict(usage_details_dict)

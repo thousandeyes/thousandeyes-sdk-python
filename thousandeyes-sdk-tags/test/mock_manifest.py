@@ -765,6 +765,28 @@ OPERATION_MANIFEST = {
                 content_type="application/json",
             ),
 
+            "409": ErrorResponseExpectation(
+                status=409,
+                body=json.loads("""
+                {
+                  "instance" : "instance",
+                  "detail" : "detail",
+                  "type" : "type",
+                  "title" : "title",
+                  "errors" : [ {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  }, {
+                    "code" : "code",
+                    "field" : "field",
+                    "message" : "message"
+                  } ],
+                  "status" : 0
+                }"""),
+                content_type="application/json",
+            ),
+
             "500": ErrorResponseExpectation(
                 status=500,
                 body=json.loads("""
@@ -841,6 +863,13 @@ OPERATION_MANIFEST = {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -881,6 +910,13 @@ OPERATION_MANIFEST = {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {
@@ -1036,6 +1072,13 @@ OPERATION_MANIFEST = {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   }, {
                     "tag" : {
@@ -1076,6 +1119,13 @@ OPERATION_MANIFEST = {
                       }
                     },
                     "message" : "Duplicate tags are not allowed. You must change at least one of the following: key, value, or object type.",
+                    "errors" : [ {
+                      "field" : "tagId",
+                      "message" : "5c83c23e-64fb-4c97-95a6-c8ab84a1dc1f"
+                    }, {
+                      "field" : "tagId",
+                      "message" : "2d9bc49a-2acf-4f74-b0b4-cdd8e71da561"
+                    } ],
                     "responseCode" : 409
                   } ],
                   "tags" : [ {

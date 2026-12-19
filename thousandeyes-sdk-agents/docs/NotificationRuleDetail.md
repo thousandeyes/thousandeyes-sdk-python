@@ -26,7 +26,10 @@ notification_rule_detail_instance = NotificationRuleDetail.from_json(json)
 # print the JSON string representation of the object
 print(notification_rule_detail_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 notification_rule_detail_dict = notification_rule_detail_instance.to_dict()
 # create an instance of NotificationRuleDetail from a dict
 notification_rule_detail_from_dict = NotificationRuleDetail.from_dict(notification_rule_detail_dict)

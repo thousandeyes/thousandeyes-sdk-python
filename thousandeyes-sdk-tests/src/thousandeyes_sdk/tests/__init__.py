@@ -200,6 +200,7 @@ from thousandeyes_sdk.tests.models.unexpanded_voice_test import UnexpandedVoiceT
 from thousandeyes_sdk.tests.models.unexpanded_web_transaction_test import UnexpandedWebTransactionTest
 from thousandeyes_sdk.tests.models.update_agent_to_server_test_request import UpdateAgentToServerTestRequest
 from thousandeyes_sdk.tests.models.update_bgp_test_request import UpdateBgpTestRequest
+from thousandeyes_sdk.tests.models.update_ftp_server_test_request import UpdateFtpServerTestRequest
 from thousandeyes_sdk.tests.models.validation_error import ValidationError
 from thousandeyes_sdk.tests.models.validation_error_item import ValidationErrorItem
 from thousandeyes_sdk.tests.models.voice_instant_test import VoiceInstantTest

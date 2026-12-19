@@ -22,7 +22,10 @@ local_problem_agent_instance = LocalProblemAgent.from_json(json)
 # print the JSON string representation of the object
 print(local_problem_agent_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 local_problem_agent_dict = local_problem_agent_instance.to_dict()
 # create an instance of LocalProblemAgent from a dict
 local_problem_agent_from_dict = LocalProblemAgent.from_dict(local_problem_agent_dict)

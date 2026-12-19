@@ -16,6 +16,7 @@ docs/UserAgents.md
 pyproject.toml
 setup.cfg
 src/thousandeyes_sdk/emulation/__init__.py
+src/thousandeyes_sdk/emulation/_enum_values.py
 src/thousandeyes_sdk/emulation/api/__init__.py
 src/thousandeyes_sdk/emulation/api/emulation_api.py
 src/thousandeyes_sdk/emulation/models/__init__.py

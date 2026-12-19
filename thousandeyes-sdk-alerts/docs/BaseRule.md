@@ -38,7 +38,10 @@ base_rule_instance = BaseRule.from_json(json)
 # print the JSON string representation of the object
 print(base_rule_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 base_rule_dict = base_rule_instance.to_dict()
 # create an instance of BaseRule from a dict
 base_rule_from_dict = BaseRule.from_dict(base_rule_dict)

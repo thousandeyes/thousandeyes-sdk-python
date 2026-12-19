@@ -54,7 +54,10 @@ api_instant_test_instance = ApiInstantTest.from_json(json)
 # print the JSON string representation of the object
 print(api_instant_test_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 api_instant_test_dict = api_instant_test_instance.to_dict()
 # create an instance of ApiInstantTest from a dict
 api_instant_test_from_dict = ApiInstantTest.from_dict(api_instant_test_dict)

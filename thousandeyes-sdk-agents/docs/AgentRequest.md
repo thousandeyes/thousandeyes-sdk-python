@@ -26,7 +26,10 @@ agent_request_instance = AgentRequest.from_json(json)
 # print the JSON string representation of the object
 print(agent_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 agent_request_dict = agent_request_instance.to_dict()
 # create an instance of AgentRequest from a dict
 agent_request_from_dict = AgentRequest.from_dict(agent_request_dict)

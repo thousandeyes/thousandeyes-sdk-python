@@ -26,6 +26,7 @@ from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_netwo
 from thousandeyes_sdk.endpoint_test_results.models.real_user_endpoint_test_page import RealUserEndpointTestPage
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.endpoint_test_results._enum_values import enum_values
 
 class RealUserEndpointTestDetail(BaseModel):
     """
@@ -71,7 +72,7 @@ class RealUserEndpointTestDetail(BaseModel):
         """Create an instance of RealUserEndpointTestDetail from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -79,56 +80,68 @@ class RealUserEndpointTestDetail(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
-            "agent_id",
-            "committed",
-            "var_date",
-            "experience_score",
-            "number_of_pages",
-            "organization_name",
-            "port",
-            "protocol",
-            "round_id",
-            "source_address",
-            "id",
-            "visited_site",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "agent_id",
+                "committed",
+                "var_date",
+                "experience_score",
+                "number_of_pages",
+                "organization_name",
+                "port",
+                "protocol",
+                "round_id",
+                "source_address",
+                "id",
+                "visited_site",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of browser
-        if self.browser:
-            _dict['browser'] = self.browser.to_dict()
+        if "browser" not in excluded_fields and self.browser:
+            _dict['browser'] = self.browser.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of coordinates
-        if self.coordinates:
-            _dict['coordinates'] = self.coordinates.to_dict()
+        if "coordinates" not in excluded_fields and self.coordinates:
+            _dict['coordinates'] = self.coordinates.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of each item in pages (list)
         _items = []
-        if self.pages:
+        if "pages" not in excluded_fields and self.pages:
             for _item in self.pages:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['pages'] = _items
         # override the default output from pydantic by calling `to_dict()` of network
-        if self.network:
-            _dict['network'] = self.network.to_dict()
+        if "network" not in excluded_fields and self.network:
+            _dict['network'] = self.network.to_dict(**_nested_kwargs)
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

@@ -28,6 +28,7 @@ from thousandeyes_sdk.administrative.models.interface_ip_mapping import Interfac
 from thousandeyes_sdk.administrative.models.simple_test import SimpleTest
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.administrative._enum_values import enum_values
 
 class EnterpriseAgentData(BaseModel):
     """
@@ -73,7 +74,7 @@ class EnterpriseAgentData(BaseModel):
         """Create an instance of EnterpriseAgentData from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -81,69 +82,81 @@ class EnterpriseAgentData(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
-        * OpenAPI `readOnly` fields are excluded.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+        * OpenAPI `readOnly` fields are excluded unless `include_read_only=True`.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
-            "test_ids",
-            "cluster_members",
-            "utilization",
-            "error_details",
-            "hostname",
-            "last_seen",
-            "created_date",
-            "serial_number",
-            "interface_ip_mapping",
         ])
+        if not include_read_only:
+            excluded_fields.update([
+                "test_ids",
+                "cluster_members",
+                "utilization",
+                "error_details",
+                "hostname",
+                "last_seen",
+                "created_date",
+                "serial_number",
+                "interface_ip_mapping",
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of each item in tests (list)
         _items = []
-        if self.tests:
+        if "tests" not in excluded_fields and self.tests:
             for _item in self.tests:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['tests'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in cluster_members (list)
         _items = []
-        if self.cluster_members:
+        if "cluster_members" not in excluded_fields and self.cluster_members:
             for _item in self.cluster_members:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['clusterMembers'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in account_groups (list)
         _items = []
-        if self.account_groups:
+        if "account_groups" not in excluded_fields and self.account_groups:
             for _item in self.account_groups:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['accountGroups'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in error_details (list)
         _items = []
-        if self.error_details:
+        if "error_details" not in excluded_fields and self.error_details:
             for _item in self.error_details:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['errorDetails'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in interface_ip_mapping (list)
         _items = []
-        if self.interface_ip_mapping:
+        if "interface_ip_mapping" not in excluded_fields and self.interface_ip_mapping:
             for _item in self.interface_ip_mapping:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['interfaceIpMapping'] = _items
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

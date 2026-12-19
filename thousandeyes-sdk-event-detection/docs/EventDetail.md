@@ -29,6 +29,7 @@ The `type` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.event_detection.models.event_detail import EventDetail
+from thousandeyes_sdk.event_detection.models.target_event_detail import TargetEventDetail
 
 # Replace with a JSON object for EventDetail that includes all required properties
 json = "{}"
@@ -38,10 +39,16 @@ event_detail_instance = EventDetail.from_json(json)
 print(event_detail_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(event_detail_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(event_detail_instance.actual_instance, TargetEventDetail):
+    print(event_detail_instance.actual_instance.id)
 # wrap an instance of one of the types listed above
 event_detail_wrapped = EventDetail(actual_instance=event_detail_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 event_detail_dict = event_detail_instance.to_dict()
 # create an instance of EventDetail from a dict
 event_detail_from_dict = EventDetail.from_dict(event_detail_dict)

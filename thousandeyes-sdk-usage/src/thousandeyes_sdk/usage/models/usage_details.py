@@ -28,6 +28,7 @@ from thousandeyes_sdk.usage.models.unit_allocation_summary import UnitAllocation
 from thousandeyes_sdk.usage.models.usage_quota import UsageQuota
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.usage._enum_values import enum_values
 
 class UsageDetails(BaseModel):
     """
@@ -78,7 +79,7 @@ class UsageDetails(BaseModel):
         """Create an instance of UsageDetails from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -86,64 +87,76 @@ class UsageDetails(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of quota
-        if self.quota:
-            _dict['quota'] = self.quota.to_dict()
+        if "quota" not in excluded_fields and self.quota:
+            _dict['quota'] = self.quota.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of each item in enterprise_agent_units (list)
         _items = []
-        if self.enterprise_agent_units:
+        if "enterprise_agent_units" not in excluded_fields and self.enterprise_agent_units:
             for _item in self.enterprise_agent_units:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['enterpriseAgentUnits'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in tests (list)
         _items = []
-        if self.tests:
+        if "tests" not in excluded_fields and self.tests:
             for _item in self.tests:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['tests'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in endpoint_agents (list)
         _items = []
-        if self.endpoint_agents:
+        if "endpoint_agents" not in excluded_fields and self.endpoint_agents:
             for _item in self.endpoint_agents:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['endpointAgents'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in endpoint_agents_essentials (list)
         _items = []
-        if self.endpoint_agents_essentials:
+        if "endpoint_agents_essentials" not in excluded_fields and self.endpoint_agents_essentials:
             for _item in self.endpoint_agents_essentials:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['endpointAgentsEssentials'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in endpoint_agents_embedded (list)
         _items = []
-        if self.endpoint_agents_embedded:
+        if "endpoint_agents_embedded" not in excluded_fields and self.endpoint_agents_embedded:
             for _item in self.endpoint_agents_embedded:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['endpointAgentsEmbedded'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in enterprise_agents (list)
         _items = []
-        if self.enterprise_agents:
+        if "enterprise_agents" not in excluded_fields and self.enterprise_agents:
             for _item in self.enterprise_agents:
                 if _item:
-                    _items.append(_item.to_dict())
+                    _items.append(_item.to_dict(**_nested_kwargs))
             _dict['enterpriseAgents'] = _items
         # override the default output from pydantic by calling `to_dict()` of allocations
-        if self.allocations:
-            _dict['allocations'] = self.allocations.to_dict()
+        if "allocations" not in excluded_fields and self.allocations:
+            _dict['allocations'] = self.allocations.to_dict(**_nested_kwargs)
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

@@ -32,7 +32,10 @@ clone_dashboard_request_instance = CloneDashboardRequest.from_json(json)
 # print the JSON string representation of the object
 print(clone_dashboard_request_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 clone_dashboard_request_dict = clone_dashboard_request_instance.to_dict()
 # create an instance of CloneDashboardRequest from a dict
 clone_dashboard_request_from_dict = CloneDashboardRequest.from_dict(clone_dashboard_request_dict)
