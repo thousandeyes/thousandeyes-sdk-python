@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**delete_generic_connector**](GenericConnectorsApi.md#delete_generic_connector) | **DELETE** /connectors/generic/{id} | Delete connector
 [**get_generic_connector**](GenericConnectorsApi.md#get_generic_connector) | **GET** /connectors/generic/{id} | Retrieve connector
 [**get_generic_connectors**](GenericConnectorsApi.md#get_generic_connectors) | **GET** /connectors/generic | List connectors
-[**list_generic_connector_operations**](GenericConnectorsApi.md#list_generic_connector_operations) | **GET** /connectors/generic/{id}/operations | List operation IDs for a connector
+[**list_generic_connector_operations**](GenericConnectorsApi.md#list_generic_connector_operations) | **GET** /connectors/generic/{id}/operations | List assigned operations
 [**set_generic_connector_operations**](GenericConnectorsApi.md#set_generic_connector_operations) | **PUT** /connectors/generic/{id}/operations | Assign operations to a connector
 [**update_generic_connector**](GenericConnectorsApi.md#update_generic_connector) | **PUT** /connectors/generic/{id} | Update connector
 
@@ -356,9 +356,9 @@ Name | Type | Description  | Notes
 # **list_generic_connector_operations**
 > OperationAssignments list_generic_connector_operations(id, aid=aid)
 
-List operation IDs for a connector
+List assigned operations
 
-Returns a list of operation IDs assigned to a connector.
+Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -394,7 +394,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
-        # List operation IDs for a connector
+        # List assigned operations
         api_response = api_instance.list_generic_connector_operations(id, aid=aid)
         print("The response of GenericConnectorsApi->list_generic_connector_operations:\n")
         pprint(api_response)
@@ -429,7 +429,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | A list of assigned operation IDs. |  -  |
+**200** | The operation assignments for the connector. |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |

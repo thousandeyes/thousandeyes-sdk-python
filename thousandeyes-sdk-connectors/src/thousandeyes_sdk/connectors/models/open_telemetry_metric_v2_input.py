@@ -28,7 +28,7 @@ class OpenTelemetryMetricV2Input(BaseModel):
     """
     The sources and selectors for the operation.
     """ # noqa: E501
-    sources: List[OpenTelemetryMetricV2Source] = Field(description="The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value.")
+    sources: List[OpenTelemetryMetricV2Source] = Field(description="The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value. Each selected source must meet these requirements, including in mixed-source requests; otherwise, the request returns `400 Bad Request`.")
     selectors: Optional[OpenTelemetryMetricV2Selectors] = None
     __properties: ClassVar[List[str]] = ["sources", "selectors"]
 

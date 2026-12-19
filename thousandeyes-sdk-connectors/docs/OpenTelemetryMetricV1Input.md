@@ -6,7 +6,7 @@ The sources and selectors for the operation.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources** | [**List[OpenTelemetryMetricV1Source]**](OpenTelemetryMetricV1Source.md) | The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group. |
+**sources** | [**List[OpenTelemetryMetricV1Source]**](OpenTelemetryMetricV1Source.md) | The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group. Requests without that selection return &#x60;400 Bad Request&#x60;. |
 **selectors** | [**OpenTelemetryMetricV1Selectors**](OpenTelemetryMetricV1Selectors.md) |  | [optional]
 
 ## Example

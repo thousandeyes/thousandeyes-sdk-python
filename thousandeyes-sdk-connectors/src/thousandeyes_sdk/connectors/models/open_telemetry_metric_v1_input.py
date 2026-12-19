@@ -28,7 +28,7 @@ class OpenTelemetryMetricV1Input(BaseModel):
     """
     The sources and selectors for the operation.
     """ # noqa: E501
-    sources: List[OpenTelemetryMetricV1Source] = Field(description="The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group.")
+    sources: List[OpenTelemetryMetricV1Source] = Field(description="The sources to export. An empty list exports no data. test-result requires at least one test ID or tag ID in either test selector group. Requests without that selection return `400 Bad Request`.")
     selectors: Optional[OpenTelemetryMetricV1Selectors] = None
     __properties: ClassVar[List[str]] = ["sources", "selectors"]
 

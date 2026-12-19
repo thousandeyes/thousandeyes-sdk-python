@@ -993,9 +993,9 @@ class CyberArkConjurConnectorsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OperationAssignments:
-        """List operation IDs for a Conjur connector
+        """List assigned operations
 
-        Returns a list of operation IDs assigned to a CyberArk Conjur connector.
+        Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1070,9 +1070,9 @@ class CyberArkConjurConnectorsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OperationAssignments]:
-        """List operation IDs for a Conjur connector
+        """List assigned operations
 
-        Returns a list of operation IDs assigned to a CyberArk Conjur connector.
+        Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1147,9 +1147,9 @@ class CyberArkConjurConnectorsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List operation IDs for a Conjur connector
+        """List assigned operations
 
-        Returns a list of operation IDs assigned to a CyberArk Conjur connector.
+        Returns the operations assigned to the connector. Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str

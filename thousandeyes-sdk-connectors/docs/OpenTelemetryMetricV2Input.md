@@ -6,7 +6,7 @@ The sources and selectors for the operation.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value. |
+**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value. Each selected source must meet these requirements, including in mixed-source requests; otherwise, the request returns &#x60;400 Bad Request&#x60;. |
 **selectors** | [**OpenTelemetryMetricV2Selectors**](OpenTelemetryMetricV2Selectors.md) |  | [optional]
 
 ## Example

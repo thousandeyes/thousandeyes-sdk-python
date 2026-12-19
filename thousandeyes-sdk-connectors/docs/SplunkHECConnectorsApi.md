@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**delete_splunk_hec_connector**](SplunkHECConnectorsApi.md#delete_splunk_hec_connector) | **DELETE** /connectors/splunk-hec/{id} | Delete Splunk HEC Connector
 [**get_splunk_hec_connector**](SplunkHECConnectorsApi.md#get_splunk_hec_connector) | **GET** /connectors/splunk-hec/{id} | Retrieve Splunk HEC Connector
 [**get_splunk_hec_connectors**](SplunkHECConnectorsApi.md#get_splunk_hec_connectors) | **GET** /connectors/splunk-hec | List Splunk HEC Connectors
-[**list_splunk_hec_connector_operations**](SplunkHECConnectorsApi.md#list_splunk_hec_connector_operations) | **GET** /connectors/splunk-hec/{id}/operations | List assigned Operation IDs
+[**list_splunk_hec_connector_operations**](SplunkHECConnectorsApi.md#list_splunk_hec_connector_operations) | **GET** /connectors/splunk-hec/{id}/operations | Retrieve the assigned operation
 [**set_splunk_hec_connector_operations**](SplunkHECConnectorsApi.md#set_splunk_hec_connector_operations) | **PUT** /connectors/splunk-hec/{id}/operations | Replace assigned Operation
 [**update_splunk_hec_connector**](SplunkHECConnectorsApi.md#update_splunk_hec_connector) | **PUT** /connectors/splunk-hec/{id} | Update Splunk HEC Connector
 
@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create Splunk HEC Connector
 
-Creates a Splunk HEC connector.
+Creates a Splunk HEC connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -112,7 +112,7 @@ Name | Type | Description  | Notes
 
 Delete Splunk HEC Connector
 
-Deletes the Splunk HEC connector specified by ID. The associated operation is retained.
+Deletes the Splunk HEC connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  The associated operation is retained.
 
 ### Example
 
@@ -194,7 +194,7 @@ void (empty response body)
 
 Retrieve Splunk HEC Connector
 
-Returns the Splunk HEC connector specified by ID.
+Returns the Splunk HEC connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -279,7 +279,7 @@ Name | Type | Description  | Notes
 
 List Splunk HEC Connectors
 
-Returns a list of Splunk HEC connectors.
+Returns a list of Splunk HEC connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -360,9 +360,9 @@ Name | Type | Description  | Notes
 # **list_splunk_hec_connector_operations**
 > OperationAssignments list_splunk_hec_connector_operations(id, aid=aid)
 
-List assigned Operation IDs
+Retrieve the assigned operation
 
-Returns the IDs of operations assigned to the connector.
+Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.  Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -398,7 +398,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
-        # List assigned Operation IDs
+        # Retrieve the assigned operation
         api_response = api_instance.list_splunk_hec_connector_operations(id, aid=aid)
         print("The response of SplunkHECConnectorsApi->list_splunk_hec_connector_operations:\n")
         pprint(api_response)
@@ -433,7 +433,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | A list of assigned operation IDs. |  -  |
+**200** | The operation assignment for the connector. |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |
@@ -447,7 +447,7 @@ Name | Type | Description  | Notes
 
 Replace assigned Operation
 
-Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 ### Example
 
@@ -534,7 +534,7 @@ Name | Type | Description  | Notes
 
 Update Splunk HEC Connector
 
-Updates the Splunk HEC connector specified by ID.
+Updates the Splunk HEC connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 

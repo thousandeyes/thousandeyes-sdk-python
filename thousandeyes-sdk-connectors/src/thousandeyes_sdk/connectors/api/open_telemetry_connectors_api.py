@@ -84,7 +84,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnector:
         """Create OpenTelemetry Connector
 
-        Creates a OpenTelemetry connector.
+        Creates an OpenTelemetry connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param open_telemetry_connector: (required)
         :type open_telemetry_connector: OpenTelemetryConnector
@@ -162,7 +162,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnector]:
         """Create OpenTelemetry Connector
 
-        Creates a OpenTelemetry connector.
+        Creates an OpenTelemetry connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param open_telemetry_connector: (required)
         :type open_telemetry_connector: OpenTelemetryConnector
@@ -240,7 +240,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Create OpenTelemetry Connector
 
-        Creates a OpenTelemetry connector.
+        Creates an OpenTelemetry connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param open_telemetry_connector: (required)
         :type open_telemetry_connector: OpenTelemetryConnector
@@ -394,7 +394,7 @@ class OpenTelemetryConnectorsApi:
     ) -> None:
         """Delete OpenTelemetry Connector
 
-        Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
+        Deletes the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  The associated operation is retained.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -471,7 +471,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[None]:
         """Delete OpenTelemetry Connector
 
-        Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
+        Deletes the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  The associated operation is retained.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -548,7 +548,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Delete OpenTelemetry Connector
 
-        Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
+        Deletes the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  The associated operation is retained.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -687,7 +687,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnector:
         """Retrieve OpenTelemetry Connector
 
-        Returns the OpenTelemetry connector specified by ID.
+        Returns the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -764,7 +764,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnector]:
         """Retrieve OpenTelemetry Connector
 
-        Returns the OpenTelemetry connector specified by ID.
+        Returns the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -841,7 +841,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Retrieve OpenTelemetry Connector
 
-        Returns the OpenTelemetry connector specified by ID.
+        Returns the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -980,7 +980,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnectors:
         """List OpenTelemetry Connectors
 
-        Returns a list of OpenTelemetry connectors.
+        Returns a list of OpenTelemetry connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1053,7 +1053,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnectors]:
         """List OpenTelemetry Connectors
 
-        Returns a list of OpenTelemetry connectors.
+        Returns a list of OpenTelemetry connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1126,7 +1126,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """List OpenTelemetry Connectors
 
-        Returns a list of OpenTelemetry connectors.
+        Returns a list of OpenTelemetry connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param aid: A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response.
         :type aid: str
@@ -1258,9 +1258,9 @@ class OpenTelemetryConnectorsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OperationAssignments:
-        """List assigned Operation IDs
+        """Retrieve the assigned operation
 
-        Returns the IDs of operations assigned to the connector.
+        Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.  Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1335,9 +1335,9 @@ class OpenTelemetryConnectorsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OperationAssignments]:
-        """List assigned Operation IDs
+        """Retrieve the assigned operation
 
-        Returns the IDs of operations assigned to the connector.
+        Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.  Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1412,9 +1412,9 @@ class OpenTelemetryConnectorsApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """List assigned Operation IDs
+        """Retrieve the assigned operation
 
-        Returns the IDs of operations assigned to the connector.
+        Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.  Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1555,7 +1555,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OperationAssignments:
         """Replace assigned Operation
 
-        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+        Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1636,7 +1636,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OperationAssignments]:
         """Replace assigned Operation
 
-        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+        Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1717,7 +1717,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Replace assigned Operation
 
-        Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+        Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1878,7 +1878,7 @@ class OpenTelemetryConnectorsApi:
     ) -> OpenTelemetryConnector:
         """Update OpenTelemetry Connector
 
-        Updates the OpenTelemetry connector specified by ID.
+        Updates the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -1960,7 +1960,7 @@ class OpenTelemetryConnectorsApi:
     ) -> ApiResponse[OpenTelemetryConnector]:
         """Update OpenTelemetry Connector
 
-        Updates the OpenTelemetry connector specified by ID.
+        Updates the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param id: The connector ID. (required)
         :type id: str
@@ -2042,7 +2042,7 @@ class OpenTelemetryConnectorsApi:
     ) -> RESTResponseType:
         """Update OpenTelemetry Connector
 
-        Updates the OpenTelemetry connector specified by ID.
+        Updates the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
         :param id: The connector ID. (required)
         :type id: str

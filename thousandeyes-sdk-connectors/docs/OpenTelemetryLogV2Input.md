@@ -1,6 +1,6 @@
 # OpenTelemetryLogV2Input
 
-The sources and selectors for the operation.
+The data source for the log operation.
 
 ## Properties
 

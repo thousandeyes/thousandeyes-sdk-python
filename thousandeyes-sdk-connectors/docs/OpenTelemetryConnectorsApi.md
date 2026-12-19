@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**delete_open_telemetry_connector**](OpenTelemetryConnectorsApi.md#delete_open_telemetry_connector) | **DELETE** /connectors/opentelemetry/{id} | Delete OpenTelemetry Connector
 [**get_open_telemetry_connector**](OpenTelemetryConnectorsApi.md#get_open_telemetry_connector) | **GET** /connectors/opentelemetry/{id} | Retrieve OpenTelemetry Connector
 [**get_open_telemetry_connectors**](OpenTelemetryConnectorsApi.md#get_open_telemetry_connectors) | **GET** /connectors/opentelemetry | List OpenTelemetry Connectors
-[**list_open_telemetry_connector_operations**](OpenTelemetryConnectorsApi.md#list_open_telemetry_connector_operations) | **GET** /connectors/opentelemetry/{id}/operations | List assigned Operation IDs
+[**list_open_telemetry_connector_operations**](OpenTelemetryConnectorsApi.md#list_open_telemetry_connector_operations) | **GET** /connectors/opentelemetry/{id}/operations | Retrieve the assigned operation
 [**set_open_telemetry_connector_operations**](OpenTelemetryConnectorsApi.md#set_open_telemetry_connector_operations) | **PUT** /connectors/opentelemetry/{id}/operations | Replace assigned Operation
 [**update_open_telemetry_connector**](OpenTelemetryConnectorsApi.md#update_open_telemetry_connector) | **PUT** /connectors/opentelemetry/{id} | Update OpenTelemetry Connector
 
@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 Create OpenTelemetry Connector
 
-Creates a OpenTelemetry connector.
+Creates an OpenTelemetry connector.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -113,7 +113,7 @@ Name | Type | Description  | Notes
 
 Delete OpenTelemetry Connector
 
-Deletes the OpenTelemetry connector specified by ID. The associated operation is retained.
+Deletes the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  The associated operation is retained.
 
 ### Example
 
@@ -195,7 +195,7 @@ void (empty response body)
 
 Retrieve OpenTelemetry Connector
 
-Returns the OpenTelemetry connector specified by ID.
+Returns the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -280,7 +280,7 @@ Name | Type | Description  | Notes
 
 List OpenTelemetry Connectors
 
-Returns a list of OpenTelemetry connectors.
+Returns a list of OpenTelemetry connectors.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 
@@ -361,9 +361,9 @@ Name | Type | Description  | Notes
 # **list_open_telemetry_connector_operations**
 > OperationAssignments list_open_telemetry_connector_operations(id, aid=aid)
 
-List assigned Operation IDs
+Retrieve the assigned operation
 
-Returns the IDs of operations assigned to the connector.
+Returns the operation assigned to the connector, if any.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *View connectors and operations* permission (`INTEGRATIONS_ALL_READ`).  If a permission required for the request is missing, the API returns `403 Forbidden`.  Use `operations` for typed operation references. The deprecated `items` field contains IDs for compatibility with existing clients.
 
 ### Example
 
@@ -399,7 +399,7 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
     aid = '1234' # str | A unique identifier associated with your account group. You can retrieve your `AccountGroupId` from the `/account-groups` endpoint. Note that you must be assigned to the target account group. Specifying this parameter without being assigned to the target account group will result in an error response. (optional)
 
     try:
-        # List assigned Operation IDs
+        # Retrieve the assigned operation
         api_response = api_instance.list_open_telemetry_connector_operations(id, aid=aid)
         print("The response of OpenTelemetryConnectorsApi->list_open_telemetry_connector_operations:\n")
         pprint(api_response)
@@ -434,7 +434,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | A list of assigned operation IDs. |  -  |
+**200** | The operation assignment for the connector. |  -  |
 **400** | Bad Request |  -  |
 **401** | Unauthorized |  -  |
 **403** | Insufficient permissions to query endpoint |  -  |
@@ -448,7 +448,7 @@ Name | Type | Description  | Notes
 
 Replace assigned Operation
 
-Assigns an operation to the connector, replacing any existing assignment. An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
+Assigns an operation to the connector, replacing any existing assignment.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.  An empty list removes the assignment. Assignment changes leave enabled unchanged. Unassigned operations do not export data.
 
 ### Example
 
@@ -535,7 +535,7 @@ Name | Type | Description  | Notes
 
 Update OpenTelemetry Connector
 
-Updates the OpenTelemetry connector specified by ID.
+Updates the OpenTelemetry connector specified by ID.  **Required permissions**  For access requirements that apply to all API operations, see [API access and permissions](https://developer.cisco.com/docs/thousandeyes/v7/authentication/#api-access-and-permissions).  This operation requires the *Edit connectors and operations* permission (`INTEGRATIONS_ALL_UPDATE`).  This operation is unavailable when the `READ_ONLY` restriction applies.  If a permission required for the request is missing, the API returns `403 Forbidden`.
 
 ### Example
 

@@ -26,7 +26,7 @@ from thousandeyes_sdk.connectors._enum_values import enum_values
 
 class OpenTelemetryLogV2Input(BaseModel):
     """
-    The sources and selectors for the operation.
+    The data source for the log operation.
     """ # noqa: E501
     sources: Annotated[List[OpenTelemetryLogV2Source], Field(min_length=1, max_length=1)] = Field(description="The sources to export. Must contain only activity-log. activity-log uses account-group scope and does not use selectors. Exporting `activity-log` requires the *View activity log for all users in account group* permission (`AUDIT_USER_EVENTS_READ_ALL_USERS_IN_ACCOUNT`).")
     __properties: ClassVar[List[str]] = ["sources"]
