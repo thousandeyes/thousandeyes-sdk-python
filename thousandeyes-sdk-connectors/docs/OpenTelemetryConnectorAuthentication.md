@@ -16,6 +16,7 @@ The `type` property determines which type is used.
 
 ```python
 from thousandeyes_sdk.connectors.models.open_telemetry_connector_authentication import OpenTelemetryConnectorAuthentication
+from thousandeyes_sdk.connectors.models.basic_authentication import BasicAuthentication
 
 # Replace with a JSON object for OpenTelemetryConnectorAuthentication that includes all required properties
 json = "{}"
@@ -25,10 +26,16 @@ open_telemetry_connector_authentication_instance = OpenTelemetryConnectorAuthent
 print(open_telemetry_connector_authentication_instance.to_json())
 # the deserialized value is an instance of one of the types listed above
 print(type(open_telemetry_connector_authentication_instance.actual_instance).__name__)
+# read the fields through actual_instance; the wrapper has no fields of its own, so check the type first
+if isinstance(open_telemetry_connector_authentication_instance.actual_instance, BasicAuthentication):
+    print(open_telemetry_connector_authentication_instance.actual_instance.username)
 # wrap an instance of one of the types listed above
 open_telemetry_connector_authentication_wrapped = OpenTelemetryConnectorAuthentication(actual_instance=open_telemetry_connector_authentication_instance.actual_instance)
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 open_telemetry_connector_authentication_dict = open_telemetry_connector_authentication_instance.to_dict()
 # create an instance of OpenTelemetryConnectorAuthentication from a dict
 open_telemetry_connector_authentication_from_dict = OpenTelemetryConnectorAuthentication.from_dict(open_telemetry_connector_authentication_dict)

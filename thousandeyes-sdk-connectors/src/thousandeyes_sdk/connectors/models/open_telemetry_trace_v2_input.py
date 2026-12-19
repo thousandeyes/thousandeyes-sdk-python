@@ -18,17 +18,17 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from typing_extensions import Annotated
 from thousandeyes_sdk.connectors.models.open_telemetry_trace_v2_selectors import OpenTelemetryTraceV2Selectors
 from thousandeyes_sdk.connectors.models.open_telemetry_trace_v2_source import OpenTelemetryTraceV2Source
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.connectors._enum_values import enum_values
 
 class OpenTelemetryTraceV2Input(BaseModel):
     """
     The sources and selectors for the operation.
     """ # noqa: E501
-    sources: Annotated[List[OpenTelemetryTraceV2Source], Field(min_length=1)] = Field(description="The sources to export. At least one source is required. har and netpath use networkAppSyntheticsTests.")
+    sources: List[OpenTelemetryTraceV2Source] = Field(description="The sources to export. An empty list exports no data. har and netpath use networkAppSyntheticsTests. Nonempty test selections require either source.")
     selectors: Optional[OpenTelemetryTraceV2Selectors] = None
     __properties: ClassVar[List[str]] = ["sources", "selectors"]
 
@@ -54,7 +54,7 @@ class OpenTelemetryTraceV2Input(BaseModel):
         """Create an instance of OpenTelemetryTraceV2Input from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -62,24 +62,36 @@ class OpenTelemetryTraceV2Input(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of selectors
-        if self.selectors:
-            _dict['selectors'] = self.selectors.to_dict()
+        if "selectors" not in excluded_fields and self.selectors:
+            _dict['selectors'] = self.selectors.to_dict(**_nested_kwargs)
         # set to None if selectors (nullable) is None
         # and model_fields_set contains the field
         if self.selectors is None and "selectors" in self.model_fields_set:
             _dict['selectors'] = None
 
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

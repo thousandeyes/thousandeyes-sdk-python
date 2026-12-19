@@ -37,6 +37,9 @@ class V2MetricAttributeFilterName(str, Enum):
     HTTP_DOT_REQUEST_DOT_METHOD = 'http.request.method'
     HTTP_DOT_RESPONSE_DOT_STATUS_CODE = 'http.response.status_code'
     HTTP_DOT_ROUTE = 'http.route'
+    MEETING_DOT_APP = 'meeting.app'
+    MEETING_DOT_DOMAIN = 'meeting.domain'
+    MEETING_DOT_ID = 'meeting.id'
     NETWORK_DOT_AS_DOT_PATH = 'network.as.path'
     NETWORK_DOT_CARRIER_DOT_NAME = 'network.carrier.name'
     NETWORK_DOT_CELLULAR_DOT_GENERATION = 'network.cellular.generation'
@@ -56,6 +59,7 @@ class V2MetricAttributeFilterName(str, Enum):
     NETWORK_DOT_WIFI_DOT_SSID = 'network.wifi.ssid'
     SERVER_DOT_ADDRESS = 'server.address'
     SERVER_DOT_PORT = 'server.port'
+    SESSION_DOT_ID = 'session.id'
     SIP_DOT_RESPONSE_DOT_STATUS_CODE = 'sip.response.status_code'
     TARGET_DOT_TYPE = 'target.type'
     THOUSANDEYES_DOT_MONITOR_DOT_ID = 'thousandeyes.monitor.id'
@@ -96,9 +100,17 @@ class V2MetricAttributeFilterName(str, Enum):
     THOUSANDEYES_DOT_TEST_DOT_STEP = 'thousandeyes.test.step'
     THOUSANDEYES_DOT_TEST_DOT_TYPE = 'thousandeyes.test.type'
     THOUSANDEYES_DOT_TRIGGERING_DOT_AGENT_DOT_ID = 'thousandeyes.triggering.agent.id'
+    TLS_DOT_CIPHER = 'tls.cipher'
+    TLS_DOT_PROTOCOL_DOT_NAME = 'tls.protocol.name'
+    TLS_DOT_PROTOCOL_DOT_VERSION = 'tls.protocol.version'
     TRANSITION_DOT_TYPE = 'transition.type'
     URL_DOT_SCHEME = 'url.scheme'
     VPN_DOT_VENDOR = 'vpn.vendor'
+    WEBRTC_DOT_CANDIDATE_DOT_ID = 'webrtc.candidate.id'
+    WEBRTC_DOT_MEDIA_DOT_KIND = 'webrtc.media.kind'
+    WEBRTC_DOT_PEER_DOT_CONNECTION_DOT_ID = 'webrtc.peer.connection.id'
+    WEBRTC_DOT_QUALITY = 'webrtc.quality'
+    WEBRTC_DOT_TOPOLOGY = 'webrtc.topology'
     UNKNOWN = 'unknown'
 
     @classmethod
@@ -109,4 +121,4 @@ class V2MetricAttributeFilterName(str, Enum):
     @classmethod
     def _missing_(cls, value):
         """Handle unknown values"""
-        return cls.UNKNOWN
+        return cls('unknown')

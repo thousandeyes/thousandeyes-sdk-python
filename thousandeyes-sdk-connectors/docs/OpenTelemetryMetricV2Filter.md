@@ -6,9 +6,9 @@ Filters for the selected signal and data model version.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attributes_filter** | [**OpenTelemetryMetricV2AttributeExclusions**](OpenTelemetryMetricV2AttributeExclusions.md) |  | [optional]
-**test_types_filter** | [**OpenTelemetryTestTypesFilter**](OpenTelemetryTestTypesFilter.md) |  | [optional]
-**metrics_filter** | [**OpenTelemetryMetricV2MetricExclusions**](OpenTelemetryMetricV2MetricExclusions.md) |  | [optional]
+**attributes** | [**OpenTelemetryMetricV2AttributesFilter**](OpenTelemetryMetricV2AttributesFilter.md) |  | [optional]
+**test_types** | [**OpenTelemetryTestTypesFilter**](OpenTelemetryTestTypesFilter.md) |  | [optional]
+**metrics** | [**OpenTelemetryMetricV2MetricsFilter**](OpenTelemetryMetricV2MetricsFilter.md) |  | [optional]
 
 ## Example
 
@@ -22,7 +22,10 @@ open_telemetry_metric_v2_filter_instance = OpenTelemetryMetricV2Filter.from_json
 # print the JSON string representation of the object
 print(open_telemetry_metric_v2_filter_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 open_telemetry_metric_v2_filter_dict = open_telemetry_metric_v2_filter_instance.to_dict()
 # create an instance of OpenTelemetryMetricV2Filter from a dict
 open_telemetry_metric_v2_filter_from_dict = OpenTelemetryMetricV2Filter.from_dict(open_telemetry_metric_v2_filter_dict)

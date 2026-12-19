@@ -63,10 +63,10 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
   },
   "processors" : {
     "filter" : {
-      "attributesFilter" : {
+      "attributes" : {
         "exclude" : [ "agent.name" ]
       },
-      "metricsFilter" : {
+      "metrics" : {
         "exclude" : [ "http.metrics.availability" ]
       }
     }
@@ -424,10 +424,10 @@ with thousandeyes_sdk.core.ApiClient(configuration) as api_client:
   },
   "processors" : {
     "filter" : {
-      "attributesFilter" : {
+      "attributes" : {
         "exclude" : [ "agent.name" ]
       },
-      "metricsFilter" : {
+      "metrics" : {
         "exclude" : [ "http.metrics.availability" ]
       }
     }

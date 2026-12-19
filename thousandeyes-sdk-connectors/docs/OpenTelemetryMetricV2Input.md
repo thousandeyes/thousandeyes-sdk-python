@@ -6,7 +6,7 @@ The sources and selectors for the operation.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | The sources to export. At least one source is required. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result uses either test selector group; local-network uses endpointAgents. Selecting both with only test IDs exports no local-network data. |
+**sources** | [**List[OpenTelemetryMetricV2Source]**](OpenTelemetryMetricV2Source.md) | The sources to export. An empty list exports no data. web-rtc and connected-device use account-group scope and are not restricted by selectors. test-result requires at least one test ID or tag ID in either test selector group; local-network requires at least one endpointAgents.tagIds value. |
 **selectors** | [**OpenTelemetryMetricV2Selectors**](OpenTelemetryMetricV2Selectors.md) |  | [optional]
 
 ## Example
@@ -21,7 +21,10 @@ open_telemetry_metric_v2_input_instance = OpenTelemetryMetricV2Input.from_json(j
 # print the JSON string representation of the object
 print(open_telemetry_metric_v2_input_instance.to_json())
 
-# convert the object into a dict
+# convert the object into a dict; read-only fields are omitted
+# pass include_read_only=True to include read-only and null-valued fields
+# pass use_enum_values=True to get enum fields as plain values (strings or numbers)
+# This response view may include unset nulls and read-only fields; build update requests separately.
 open_telemetry_metric_v2_input_dict = open_telemetry_metric_v2_input_instance.to_dict()
 # create an instance of OpenTelemetryMetricV2Input from a dict
 open_telemetry_metric_v2_input_from_dict = OpenTelemetryMetricV2Input.from_dict(open_telemetry_metric_v2_input_dict)

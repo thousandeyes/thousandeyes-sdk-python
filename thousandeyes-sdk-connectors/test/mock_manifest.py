@@ -3524,13 +3524,13 @@ OPERATION_MANIFEST = {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -3581,13 +3581,13 @@ OPERATION_MANIFEST = {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -3832,13 +3832,13 @@ OPERATION_MANIFEST = {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -4080,13 +4080,13 @@ OPERATION_MANIFEST = {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -4137,13 +4137,13 @@ OPERATION_MANIFEST = {
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }

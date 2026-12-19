@@ -38,7 +38,13 @@ class V2MetricFilterName(str, Enum):
     FTP_DOT_CLIENT_DOT_REQUEST_DOT_DURATION = 'ftp.client.request.duration'
     FTP_DOT_SERVER_DOT_REQUEST_DOT_AVAILABILITY = 'ftp.server.request.availability'
     FTP_DOT_SERVER_DOT_THROUGHPUT = 'ftp.server.throughput'
+    HTTP_DOT_CLIENT_DOT_CONNECTION_DOT_DURATION = 'http.client.connection.duration'
+    HTTP_DOT_CLIENT_DOT_RECEIVE_DOT_DURATION = 'http.client.receive.duration'
     HTTP_DOT_CLIENT_DOT_REQUEST_DOT_DURATION = 'http.client.request.duration'
+    HTTP_DOT_CLIENT_DOT_REQUEST_DOT_TOTAL_DURATION = 'http.client.request.total_duration'
+    HTTP_DOT_CLIENT_DOT_RESPONSE_DOT_WIRE_DOT_SIZE = 'http.client.response.wire.size'
+    HTTP_DOT_CLIENT_DOT_TLS_DOT_HANDSHAKE_DOT_DURATION = 'http.client.tls.handshake.duration'
+    HTTP_DOT_CLIENT_DOT_WAIT_DOT_DURATION = 'http.client.wait.duration'
     HTTP_DOT_SERVER_DOT_REQUEST_DOT_AVAILABILITY = 'http.server.request.availability'
     HTTP_DOT_SERVER_DOT_REQUEST_DOT_DURATION = 'http.server.request.duration'
     HTTP_DOT_SERVER_DOT_REQUEST_DOT_THROUGHPUT = 'http.server.request.throughput'
@@ -53,6 +59,7 @@ class V2MetricFilterName(str, Enum):
     NETWORK_DOT_JITTER = 'network.jitter'
     NETWORK_DOT_LATENCY = 'network.latency'
     NETWORK_DOT_LOSS = 'network.loss'
+    NETWORK_DOT_ONE_WAY_LATENCY = 'network.one_way_latency'
     NETWORK_DOT_SCORE = 'network.score'
     NETWORK_DOT_SIGNAL_DOT_QUALITY = 'network.signal.quality'
     NETWORK_DOT_SIGNAL_DOT_RSCP = 'network.signal.rscp'
@@ -89,6 +96,12 @@ class V2MetricFilterName(str, Enum):
     WEB_DOT_TRANSACTION_DOT_COMPLETION = 'web.transaction.completion'
     WEB_DOT_TRANSACTION_DOT_DURATION = 'web.transaction.duration'
     WEB_DOT_TRANSACTION_DOT_ERRORS_DOT_COUNT = 'web.transaction.errors.count'
+    WEBRTC_DOT_OBSERVATION_DOT_COUNT = 'webrtc.observation.count'
+    WEBRTC_DOT_PACKETS_DOT_LOST = 'webrtc.packets.lost'
+    WEBRTC_DOT_SCORE_DOT_HEALTH = 'webrtc.score.health'
+    WEBRTC_DOT_SCORE_DOT_JITTER = 'webrtc.score.jitter'
+    WEBRTC_DOT_SCORE_DOT_LATENCY = 'webrtc.score.latency'
+    WEBRTC_DOT_SCORE_DOT_PACKET_LOSS = 'webrtc.score.packet_loss'
     UNKNOWN = 'unknown'
 
     @classmethod
@@ -99,4 +112,4 @@ class V2MetricFilterName(str, Enum):
     @classmethod
     def _missing_(cls, value):
         """Handle unknown values"""
-        return cls.UNKNOWN
+        return cls('unknown')

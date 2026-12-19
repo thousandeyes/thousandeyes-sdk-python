@@ -22,6 +22,7 @@ from thousandeyes_sdk.connectors.models.open_telemetry_endpoint_agent_selectors 
 from thousandeyes_sdk.connectors.models.open_telemetry_test_selectors import OpenTelemetryTestSelectors
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.connectors._enum_values import enum_values
 
 class OpenTelemetryMetricV2Selectors(BaseModel):
     """
@@ -54,7 +55,7 @@ class OpenTelemetryMetricV2Selectors(BaseModel):
         """Create an instance of OpenTelemetryMetricV2Selectors from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -62,25 +63,35 @@ class OpenTelemetryMetricV2Selectors(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
         # override the default output from pydantic by calling `to_dict()` of network_app_synthetics_tests
-        if self.network_app_synthetics_tests:
-            _dict['networkAppSyntheticsTests'] = self.network_app_synthetics_tests.to_dict()
+        if "network_app_synthetics_tests" not in excluded_fields and self.network_app_synthetics_tests:
+            _dict['networkAppSyntheticsTests'] = self.network_app_synthetics_tests.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of endpoint_experience_tests
-        if self.endpoint_experience_tests:
-            _dict['endpointExperienceTests'] = self.endpoint_experience_tests.to_dict()
+        if "endpoint_experience_tests" not in excluded_fields and self.endpoint_experience_tests:
+            _dict['endpointExperienceTests'] = self.endpoint_experience_tests.to_dict(**_nested_kwargs)
         # override the default output from pydantic by calling `to_dict()` of endpoint_agents
-        if self.endpoint_agents:
-            _dict['endpointAgents'] = self.endpoint_agents.to_dict()
+        if "endpoint_agents" not in excluded_fields and self.endpoint_agents:
+            _dict['endpointAgents'] = self.endpoint_agents.to_dict(**_nested_kwargs)
         # set to None if network_app_synthetics_tests (nullable) is None
         # and model_fields_set contains the field
         if self.network_app_synthetics_tests is None and "network_app_synthetics_tests" in self.model_fields_set:
@@ -96,6 +107,8 @@ class OpenTelemetryMetricV2Selectors(BaseModel):
         if self.endpoint_agents is None and "endpoint_agents" in self.model_fields_set:
             _dict['endpointAgents'] = None
 
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod

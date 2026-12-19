@@ -49,13 +49,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -104,13 +104,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -171,13 +171,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -262,13 +262,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -341,13 +341,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -423,13 +423,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -505,13 +505,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -587,13 +587,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -669,13 +669,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -918,13 +918,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1296,13 +1296,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1352,13 +1352,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1421,13 +1421,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1515,13 +1515,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1597,13 +1597,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1682,13 +1682,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1767,13 +1767,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1852,13 +1852,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }
@@ -1937,13 +1937,13 @@ class TestOpenTelemetryOperationsApiIntegration(IntegrationTestBase):
                   },
                   "processors" : {
                     "filter" : {
-                      "testTypesFilter" : {
+                      "testTypes" : {
                         "include" : [ "http-server" ]
                       },
-                      "attributesFilter" : {
+                      "attributes" : {
                         "exclude" : [ "agent.name" ]
                       },
-                      "metricsFilter" : {
+                      "metrics" : {
                         "exclude" : [ "http.metrics.availability" ]
                       }
                     }

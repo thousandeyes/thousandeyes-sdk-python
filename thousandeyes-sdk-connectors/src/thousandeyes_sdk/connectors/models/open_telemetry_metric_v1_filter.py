@@ -18,20 +18,21 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_attribute_exclusions import OpenTelemetryMetricV1AttributeExclusions
-from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_metric_exclusions import OpenTelemetryMetricV1MetricExclusions
+from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_attributes_filter import OpenTelemetryMetricV1AttributesFilter
+from thousandeyes_sdk.connectors.models.open_telemetry_metric_v1_metrics_filter import OpenTelemetryMetricV1MetricsFilter
 from thousandeyes_sdk.connectors.models.open_telemetry_test_types_filter import OpenTelemetryTestTypesFilter
 from typing import Optional, Set
 from typing_extensions import Self
+from thousandeyes_sdk.connectors._enum_values import enum_values
 
 class OpenTelemetryMetricV1Filter(BaseModel):
     """
     Filters for the selected signal and data model version.
     """ # noqa: E501
-    attributes_filter: Optional[OpenTelemetryMetricV1AttributeExclusions] = Field(default=None, alias="attributesFilter")
-    test_types_filter: Optional[OpenTelemetryTestTypesFilter] = Field(default=None, alias="testTypesFilter")
-    metrics_filter: Optional[OpenTelemetryMetricV1MetricExclusions] = Field(default=None, alias="metricsFilter")
-    __properties: ClassVar[List[str]] = ["attributesFilter", "testTypesFilter", "metricsFilter"]
+    attributes: Optional[OpenTelemetryMetricV1AttributesFilter] = None
+    test_types: Optional[OpenTelemetryTestTypesFilter] = Field(default=None, alias="testTypes")
+    metrics: Optional[OpenTelemetryMetricV1MetricsFilter] = None
+    __properties: ClassVar[List[str]] = ["attributes", "testTypes", "metrics"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -55,7 +56,7 @@ class OpenTelemetryMetricV1Filter(BaseModel):
         """Create an instance of OpenTelemetryMetricV1Filter from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, *, include_read_only: bool = False, use_enum_values: bool = False) -> Dict[str, Any]:
         """Return the dictionary representation of the model using alias.
 
         This has the following differences from calling pydantic's
@@ -63,40 +64,52 @@ class OpenTelemetryMetricV1Filter(BaseModel):
 
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
-          are ignored.
+          are ignored. With `include_read_only=True`, all fields with value
+          `None` are included.
+
+        Enum fields are enum members by default. With `use_enum_values=True` they are replaced by their
+        plain values (strings or numbers), including nested models, lists and maps. Which fields are
+        present, null values, secrets and datetimes are not affected by it.
         """
         excluded_fields: Set[str] = set([
         ])
+        if not include_read_only:
+            excluded_fields.update([
+            ])
 
         _dict = self.model_dump(
             by_alias=True,
             exclude=excluded_fields,
-            exclude_none=True,
+            exclude_none=not include_read_only,
         )
-        # override the default output from pydantic by calling `to_dict()` of attributes_filter
-        if self.attributes_filter:
-            _dict['attributesFilter'] = self.attributes_filter.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of test_types_filter
-        if self.test_types_filter:
-            _dict['testTypesFilter'] = self.test_types_filter.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of metrics_filter
-        if self.metrics_filter:
-            _dict['metricsFilter'] = self.metrics_filter.to_dict()
-        # set to None if attributes_filter (nullable) is None
+        # nested models only receive the keyword when it is opted in, so subclasses overriding to_dict() without it keep working
+        _nested_kwargs: Dict[str, Any] = {"include_read_only": True} if include_read_only else {}
+        # override the default output from pydantic by calling `to_dict()` of attributes
+        if "attributes" not in excluded_fields and self.attributes:
+            _dict['attributes'] = self.attributes.to_dict(**_nested_kwargs)
+        # override the default output from pydantic by calling `to_dict()` of test_types
+        if "test_types" not in excluded_fields and self.test_types:
+            _dict['testTypes'] = self.test_types.to_dict(**_nested_kwargs)
+        # override the default output from pydantic by calling `to_dict()` of metrics
+        if "metrics" not in excluded_fields and self.metrics:
+            _dict['metrics'] = self.metrics.to_dict(**_nested_kwargs)
+        # set to None if attributes (nullable) is None
         # and model_fields_set contains the field
-        if self.attributes_filter is None and "attributes_filter" in self.model_fields_set:
-            _dict['attributesFilter'] = None
+        if self.attributes is None and "attributes" in self.model_fields_set:
+            _dict['attributes'] = None
 
-        # set to None if test_types_filter (nullable) is None
+        # set to None if test_types (nullable) is None
         # and model_fields_set contains the field
-        if self.test_types_filter is None and "test_types_filter" in self.model_fields_set:
-            _dict['testTypesFilter'] = None
+        if self.test_types is None and "test_types" in self.model_fields_set:
+            _dict['testTypes'] = None
 
-        # set to None if metrics_filter (nullable) is None
+        # set to None if metrics (nullable) is None
         # and model_fields_set contains the field
-        if self.metrics_filter is None and "metrics_filter" in self.model_fields_set:
-            _dict['metricsFilter'] = None
+        if self.metrics is None and "metrics" in self.model_fields_set:
+            _dict['metrics'] = None
 
+        if use_enum_values:
+            _dict = enum_values(_dict)
         return _dict
 
     @classmethod
@@ -110,8 +123,8 @@ class OpenTelemetryMetricV1Filter(BaseModel):
 
         _obj = cls.model_validate({
             **obj,
-            "attributesFilter": OpenTelemetryMetricV1AttributeExclusions.from_dict(obj["attributesFilter"]) if obj.get("attributesFilter") is not None else None,
-            "testTypesFilter": OpenTelemetryTestTypesFilter.from_dict(obj["testTypesFilter"]) if obj.get("testTypesFilter") is not None else None,
-            "metricsFilter": OpenTelemetryMetricV1MetricExclusions.from_dict(obj["metricsFilter"]) if obj.get("metricsFilter") is not None else None
+            "attributes": OpenTelemetryMetricV1AttributesFilter.from_dict(obj["attributes"]) if obj.get("attributes") is not None else None,
+            "testTypes": OpenTelemetryTestTypesFilter.from_dict(obj["testTypes"]) if obj.get("testTypes") is not None else None,
+            "metrics": OpenTelemetryMetricV1MetricsFilter.from_dict(obj["metrics"]) if obj.get("metrics") is not None else None
         })
         return _obj
